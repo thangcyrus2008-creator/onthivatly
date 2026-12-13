@@ -807,8 +807,8 @@ const PART_INFO = {
   2: { name: "PHẦN 2. TRẮC NGHIỆM ĐÚNG / SAI", desc: "Chọn Đúng hoặc Sai cho từng ý a, b, c, d. Thang điểm chuẩn Bộ GD: đúng 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ." },
   3: { name: "PHẦN 3. TRẮC NGHIỆM TRẢ LỜI NGẮN", desc: "Nhập giá trị số vào ô đáp án (chấp nhận cả dấu phẩy hoặc dấu chấm thập phân)." },
   4: {
-    name: "PHẦN 4. TỰ LUẬN (NHẬP ĐÁP SỐ TỪNG Ý — CHẤM TỰ ĐỘNG)",
-    desc: "Quy cách nhập đáp án: Chỉ nhập giá trị số (đơn vị đã ghi sẵn sau ô) • Số thập phân dùng dấu phẩy (,) hoặc dấu chấm (.) đều hợp lệ (vd: 0,72 hoặc 0.72) • Làm tròn đúng theo gợi ý dưới mỗi ô. Nộp bài/kiểm tra xong sẽ hiện đủ lời giải tự luận chuẩn bài thi."
+    name: "PHẦN 4. TỰ LUẬN (NHẬP ĐÁP SỐ — CHẤM TỰ ĐỘNG)",
+    desc: "Làm ra giấy rồi chỉ nhập đáp số vào từng ô bên dưới (không cần gõ bài giải). Chỉ nhập giá trị số theo đúng đơn vị ghi sau ô; số thập phân dùng dấu phẩy (,) hoặc dấu chấm (.) đều được chấm đúng."
   }
 };
 
@@ -1631,20 +1631,15 @@ function renderQuestionContent(q, displayIdx, isQuizizz) {
     }).join("");
 
     const checkBtnHtml = (isQuizizz || state.config.instant) && !showResult
-      ? `<div style="margin-top:10px"><button class="btn btn-primary" onclick="checkTFOrShort('${q.id}')">✓ Kiểm tra đáp án Tự luận</button></div>`
+      ? `<div style="margin-top:10px"><button class="btn btn-primary" onclick="checkTFOrShort('${q.id}')">✓ Kiểm tra đáp số</button></div>`
       : "";
 
     bodyHtml = `
       <div class="essay-guide">
-        <b>Lưu ý cách nhập:</b> Chỉ nhập <b>số</b> (không ghi kèm đơn vị vì đơn vị chuẩn đã cố định bên phải). Số thập phân chấp nhận cả <b>dấu phẩy (,)</b> lẫn <b>dấu chấm (.)</b>.
+        <b>Cách nhập đáp số:</b> Chỉ nhập <b>giá trị số</b> (không ghi đơn vị vì đơn vị chuẩn đã cố định sau ô) • Số thập phân dùng <b>dấu phẩy (,)</b> hoặc <b>dấu chấm (.)</b> đều chấm đúng.
       </div>
       <div class="essay-fields">${fieldsHtml}</div>
       ${checkBtnHtml}
-      <details class="essay-scratch">
-        <summary>📝 Mở khung nháp trình bày tự luận (tùy chọn)</summary>
-        <textarea class="essay-box" placeholder="Ghi tóm tắt, công thức hoặc các bước giải nháp của bạn tại đây..."
-          oninput="inputEssay('${q.id}', this.value)">${(obj.text || "").replace(/</g,"&lt;")}</textarea>
-      </details>
     `;
   }
 

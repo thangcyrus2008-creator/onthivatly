@@ -652,9 +652,163 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 }
 @media print { .sticky-shell, .subj-bar, #homeView { display: none !important; } }
 
+
+/* ===== AUTH LOGIN GATE & ADMIN PANEL ===== */
+.auth-gate {
+  position: fixed; inset: 0; z-index: 950;
+  background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; overflow-y: auto;
+}
+.auth-gate.hidden { display: none !important; }
+.auth-card {
+  width: 100%; max-width: 470px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 26px 24px; box-shadow: var(--shadow-lg);
+}
+.auth-logo {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--primary); color: #fff; font-weight: 800; font-size: 20px;
+  display: grid; place-items: center; margin-bottom: 12px;
+}
+.auth-card h2 { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.auth-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+.auth-ip-pill {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 12px; font-size: 12.8px; color: var(--text); margin-bottom: 14px;
+}
+.auth-ip-pill b { color: var(--primary); font-family: Consolas, monospace; }
+.auth-field { margin-bottom: 12px; }
+.auth-field label { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.auth-input {
+  width: 100%; padding: 11px 13px; border: 1.5px solid var(--border-strong);
+  border-radius: 9px; font-size: 15px; outline: none; background: #fff; color: var(--text);
+}
+.auth-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+.auth-msg {
+  border-radius: 9px; padding: 10px 12px; font-size: 13.2px; line-height: 1.48;
+  margin-bottom: 12px; display: none;
+}
+.auth-msg.err { display: block; background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err); }
+.auth-msg.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
+.auth-msg.info { display: block; background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary); }
+.auth-note {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+  font-size: 12.2px; color: var(--muted); line-height: 1.55;
+}
+.user-chip {
+  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-size: 12.5px; color: #E2E8F0;
+}
+.user-chip-badge {
+  background: rgba(59,130,246,.22); border: 1px solid rgba(96,165,250,.45);
+  color: #DBEAFE; padding: 3px 9px; border-radius: 999px; font-weight: 700;
+}
+.user-chip-badge.adm { background: rgba(245,158,11,.24); border-color: rgba(251,191,36,.6); color: #FEF3C7; }
+.adm-btn {
+  border: 1px solid #F59E0B; background: #B45309; color: #fff;
+  font-weight: 700; font-size: 12.5px; padding: 5px 11px; border-radius: 7px; cursor: pointer;
+}
+.adm-btn:hover { background: #D97706; }
+.logout-btn {
+  border: 1px solid rgba(255,255,255,.22); background: transparent; color: #CBD5E1;
+  font-size: 12px; padding: 4px 9px; border-radius: 7px; cursor: pointer;
+}
+.logout-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* Admin Modal */
+.adm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.adm-stat {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 9px 10px; text-align: center;
+}
+.adm-stat .v { font-size: 18px; font-weight: 800; color: var(--primary); }
+.adm-stat .k { font-size: 11.8px; color: var(--muted); font-weight: 600; }
+.adm-tbl-wrap { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 9px; }
+.adm-tbl { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+.adm-tbl th, .adm-tbl td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+.adm-tbl th { position: sticky; top: 0; background: var(--surface-2); color: var(--text); font-weight: 700; z-index: 2; }
+.adm-tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11.2px; font-weight: 700; }
+.adm-tag.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.adm-tag.wait { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.adm-tag.err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+.adm-tag.adm { background: var(--flag-bg); color: var(--flag); border: 1px solid var(--flag-border); }
+.adm-code {
+  font-family: Consolas, monospace; font-size: 12px; background: #0F172A; color: #E2E8F0;
+  padding: 10px 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; margin: 8px 0;
+}
+@media (max-width: 700px) { .adm-stats { grid-template-columns: repeat(2, 1fr); } }
+@media print { .auth-gate { display: none !important; } }
+
 </style>
 </head>
 <body>
+
+<!-- ==================== AUTH LOGIN GATE ==================== -->
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <div class="auth-logo">11</div>
+    <h2>Đăng nhập ôn tập Lớp 11</h2>
+    <p class="auth-sub">Nhập đúng <b>Họ và tên</b> trong danh sách lớp để truy cập trọn bộ 5 môn ôn tập Cuối HK1 (không phân biệt chữ hoa/thường).</p>
+
+    <div class="auth-ip-pill">
+      <span>🌐 IP mạng hiện tại: <b id="loginIpVal">Đang xác định...</b></span>
+      <span id="loginSyncBadge" class="adm-tag wait">Cục bộ</span>
+    </div>
+
+    <div id="authMsg" class="auth-msg"></div>
+
+    <div class="auth-field">
+      <label for="authNameInput">Họ và tên học sinh:</label>
+      <input type="text" id="authNameInput" class="auth-input" placeholder="Ví dụ: cần văn hiếu hoặc Cần Văn Hiếu..." autocomplete="off"
+             oninput="onAuthNameInput()" onkeydown="if(event.key==='Enter') handleAuthLogin()">
+    </div>
+
+    <div class="auth-field hidden" id="authPinBox">
+      <label for="authPinInput">🔐 Mã PIN Quản trị viên (Nguyễn Minh Thắng):</label>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input type="password" id="authPinInput" name="lop11_adm_pin" class="auth-input" autocomplete="new-password" placeholder="Nhập mã PIN Admin (mặc định: 2026)"
+               onkeydown="if(event.key==='Enter') handleAuthLogin()">
+        <button type="button" class="btn btn-icon" style="flex-shrink:0;padding:10px 12px" title="Hiện/ẩn mã PIN" onclick="const i=document.getElementById('authPinInput');i.type=i.type==='password'?'text':'password'">👁️</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnAuthSubmit" style="width:100%;padding:11px;font-size:15px" onclick="handleAuthLogin()">
+      ✓ Xác nhận &amp; Vào ôn tập
+    </button>
+
+    <div class="auth-note">
+      • <b>Quy định khóa IP mạng:</b> Khi đăng nhập lần đầu, tên của bạn sẽ được gắn cố định với <b>địa chỉ IP mạng hiện tại</b>. Các máy cùng dùng chung mạng nhà đó vẫn đăng nhập được; người ở mạng/IP khác nhập lại tên này sẽ bị từ chối.<br>
+      • Nếu đổi mạng hoặc cần đăng nhập lại trên mạng mới, hãy liên hệ Admin <b>Nguyễn Minh Thắng</b> để reset IP.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ADMIN PANEL ==================== -->
+<div class="modal-backdrop" id="modalAdmin" onclick="backdropClose(event,'modalAdmin')">
+  <div class="modal" style="max-width:920px">
+    <div class="modal-head">
+      <h3>🛡️ Bảng Quản trị Hệ thống — Admin Nguyễn Minh Thắng</h3>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn btn-sm" onclick="adminRefreshCloud()">🔄 Đồng bộ lại</button>
+        <button class="btn btn-sm" onclick="closeModal('modalAdmin')">✕ Đóng</button>
+      </div>
+    </div>
+
+    <div class="adm-stats" id="admStats"></div>
+
+    <div class="ftabs" id="admTabs">
+      <button class="ftab active" onclick="renderAdminTab('users')">👥 Học sinh &amp; Reset IP</button>
+      <button class="ftab" onclick="renderAdminTab('add')">➕ Thêm tên mới</button>
+      <button class="ftab" onclick="renderAdminTab('ips')">🚫 Chặn / Bỏ chặn IP lạ</button>
+      <button class="ftab" onclick="renderAdminTab('cloud')">☁️ Đồng bộ toàn lớp &amp; PIN</button>
+    </div>
+
+    <div id="admTabBody"></div>
+  </div>
+</div>
+
 
 <!-- SINGLE STICKY HEADER SHELL (NEVER OVERLAPS) -->
 <div class="sticky-shell">
@@ -668,7 +822,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <button class="subj-btn" id="navSINH" onclick="openSubject('sinh')">🧬 Sinh học 11 (72)</button>
         <button class="subj-btn" id="navEN" onclick="openSubject('en')">🇬🇧 Tiếng Anh 11 (107)</button>
       </div>
-      <div style="font-size:12px;color:#94A3B8">Ôn tập Lớp 11 — Cuối HK1 • Đổi môn bất cứ lúc nào</div>
+      <div class="user-chip" id="authUserBar"></div>
     </div>
   </nav>
 
@@ -2268,10 +2422,696 @@ document.addEventListener("keydown", e => {
 });
 window.addEventListener("beforeunload", e => { if (isProctorLocked()) { e.preventDefault(); e.returnValue = ""; } });
 
+
+// ==================== AUTH, IP BINDING & ADMIN PANEL ====================
+// (Tùy chọn) Dán link Firebase Realtime Database miễn phí vào đây để khóa IP đồng bộ thời gian thực trên GitHub Pages cho toàn lớp!
+// Ví dụ: const DEFAULT_CLOUD_DB_URL = "https://lop11-ontap-default-rtdb.asia-southeast1.firebasedatabase.app";
+const DEFAULT_CLOUD_DB_URL = "https://thang-cyrus-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+const DEFAULT_WHITELIST = ["Cần Văn Hiếu", "Doãn Thị Khánh Huyền", "Đậu Thiên An", "Hoàng Lê Na", "Lê Quốc Chung", "Lê Thuỳ Trang", "Lê Văn Hợp", "Lê Văn Trung", "Lê Xuân Kiên", "Nguyễn Bá Huỳnh", "Nguyễn Bá Tuấn", "Nguyễn Đình Bảo", "Nguyễn Hoàng Mạnh", "Nguyễn Hữu Xuân Bắc", "Nguyễn Khánh Linh", "Nguyễn Kiều Linh", "Nguyễn Minh Hoàn", "Nguyễn Minh Thắng", "Nguyễn Ngọc Vân Khánh", "Nguyễn Phi Bảo Nhi", "Nguyễn Sỹ Bảo", "Nguyễn Thảo My", "Nguyễn Thảo Nhi", "Nguyễn Thị Hà Vy", "Nguyễn Thị Kim Anh", "Nguyễn Thị Quỳnh Diệp", "Nguyễn Thị Tâm", "Nguyễn Thị Xuân Mai", "Nguyễn Trần An Đông", "Nguyễn Trần Trung Kiên", "Nguyễn Văn Gia Bảo", "Nguyễn Văn Thành", "Nguyễn Xuân Khánh Huy", "Phạm Hải Châu", "Phạm Thị Thục Nhi", "Phạm Thị Trà My", "Phan Thị Ái Linh", "Trần Hải Khánh", "Trần Thanh Tuyền", "Trịnh Anh Minh", "Trương Thị Thơm", "Uông Viết Nhân", "Võ Mạnh Dũng", "Vương Đình Kiên", "Vương Huyền Trang", "Vương Thị Yến Nhi", "Trần Viết Trấn Thành"];
+const ADMIN_DISPLAY_NAME = "Nguyễn Minh Thắng";
+const AUTH_DB_LS_KEY = "lop11_auth_db_v1";
+const AUTH_SESSION_LS_KEY = "lop11_auth_session_v1";
+const AUTH_DEVICE_LS_KEY = "lop11_device_id_v1";
+const AUTH_CLOUD_URL_KEY = "lop11_cloud_db_url_v1";
+
+let currentClientIP = "Đang xác định...";
+let currentDeviceId = "";
+let currentSession = null; // { key, name, isAdmin, ip, loginAt }
+let authDB = null;
+let currentAdminTab = "users";
+let adminSearchText = "";
+let adminFilterMode = "all";
+
+function normNameKey(str) {
+  if (!str) return "";
+  return String(str)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/Đ/g, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+const ADMIN_KEY = normNameKey(ADMIN_DISPLAY_NAME);
+
+function getOrCreateDeviceId() {
+  let id = "";
+  try { id = localStorage.getItem(AUTH_DEVICE_LS_KEY) || ""; } catch(e) {}
+  if (!id) {
+    id = "DEV-" + Math.random().toString(36).slice(2, 7).toUpperCase() + "-" + Date.now().toString(36).slice(-4).toUpperCase();
+    try { localStorage.setItem(AUTH_DEVICE_LS_KEY, id); } catch(e) {}
+  }
+  return id;
+}
+
+function getCloudUrl() {
+  let saved = "";
+  try { saved = localStorage.getItem(AUTH_CLOUD_URL_KEY) || ""; } catch(e) {}
+  const raw = (saved || DEFAULT_CLOUD_DB_URL || "").trim().replace(/\/+$/, "");
+  return raw;
+}
+
+function buildDefaultAuthDB() {
+  const users = {};
+  DEFAULT_WHITELIST.forEach(name => {
+    const k = normNameKey(name);
+    users[k] = {
+      key: k,
+      name,
+      isAdmin: k === ADMIN_KEY,
+      boundIp: "",
+      boundDeviceId: "",
+      boundAt: "",
+      lastSeen: "",
+      loginCount: 0
+    };
+  });
+  return {
+    version: 1,
+    adminPin: "2026",
+    oneNamePerIp: false,
+    users,
+    blockedIPs: {},
+    logs: []
+  };
+}
+
+function mergeDefaultUsersIntoDB(db) {
+  if (!db || typeof db !== "object") db = buildDefaultAuthDB();
+  if (!db.users || typeof db.users !== "object") db.users = {};
+  if (!db.blockedIPs || typeof db.blockedIPs !== "object") db.blockedIPs = {};
+  if (!Array.isArray(db.logs)) db.logs = [];
+  if (!db.adminPin) db.adminPin = "2026";
+  if (db.oneNamePerIp === undefined) db.oneNamePerIp = false;
+  // Ensure Admin always exists
+  if (!db.users[ADMIN_KEY]) {
+    db.users[ADMIN_KEY] = { key: ADMIN_KEY, name: ADMIN_DISPLAY_NAME, isAdmin: true, boundIp: "", boundDeviceId: "", boundAt: "", lastSeen: "", loginCount: 0 };
+  } else {
+    db.users[ADMIN_KEY].isAdmin = true;
+  }
+  return db;
+}
+
+function loadAuthDBLocal() {
+  const raw = loadJSON(AUTH_DB_LS_KEY, null);
+  return mergeDefaultUsersIntoDB(raw || buildDefaultAuthDB());
+}
+
+function saveAuthDBLocal() {
+  saveJSON(AUTH_DB_LS_KEY, authDB);
+}
+
+async function syncFromCloud() {
+  const url = getCloudUrl();
+  const badge = document.getElementById("loginSyncBadge");
+  if (!url || typeof fetch !== "function") {
+    if (badge) { badge.className = "adm-tag wait"; badge.textContent = "Lưu cục bộ"; }
+    return false;
+  }
+  try {
+    const resp = await fetch(url + "/lop11_auth.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    if (data && data.users) {
+      authDB = mergeDefaultUsersIntoDB(data);
+      saveAuthDBLocal();
+    } else {
+      await pushToCloud();
+    }
+    if (badge) { badge.className = "adm-tag ok"; badge.textContent = "☁️ Đã đồng bộ Cloud"; }
+    return true;
+  } catch(e) {
+    if (badge) { badge.className = "adm-tag err"; badge.textContent = "⚠️ Lỗi Cloud (dùng cục bộ)"; }
+    return false;
+  }
+}
+
+async function pushToCloud() {
+  saveAuthDBLocal();
+  const url = getCloudUrl();
+  if (!url || typeof fetch !== "function") return false;
+  try {
+    const resp = await fetch(url + "/lop11_auth.json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(authDB)
+    });
+    return resp.ok;
+  } catch(e) { return false; }
+}
+
+async function detectPublicIP() {
+  currentDeviceId = getOrCreateDeviceId();
+  const endpoints = [
+    async () => { const r = await fetch("https://api.ipify.org?format=json"); const j = await r.json(); return j.ip; },
+    async () => { const r = await fetch("https://api64.ipify.org?format=json"); const j = await r.json(); return j.ip; },
+    async () => { const r = await fetch("https://ipwho.is/"); const j = await r.json(); return j.ip; }
+  ];
+  if (typeof fetch === "function") {
+    for (const fn of endpoints) {
+      try {
+        const ip = await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej("timeout"), 3500))]);
+        if (ip && typeof ip === "string" && ip.length >= 7) {
+          currentClientIP = ip.trim();
+          updateIpDisplay();
+          return currentClientIP;
+        }
+      } catch(e) {}
+    }
+  }
+  currentClientIP = "LOCAL-" + currentDeviceId;
+  updateIpDisplay();
+  return currentClientIP;
+}
+
+function updateIpDisplay() {
+  const el = document.getElementById("loginIpVal");
+  if (el) el.textContent = currentClientIP;
+}
+
+function nowVnStr() {
+  const d = new Date();
+  return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " " + d.toLocaleDateString("vi-VN");
+}
+
+function appendAccessLog(ip, inputName, status, detail) {
+  authDB.logs = authDB.logs || [];
+  authDB.logs.unshift({ time: nowVnStr(), ip, name: inputName, status, detail });
+  if (authDB.logs.length > 120) authDB.logs = authDB.logs.slice(0, 120);
+}
+
+function showAuthMsg(type, htmlMsg) {
+  const el = document.getElementById("authMsg");
+  if (!el) return;
+  el.className = "auth-msg " + type;
+  el.innerHTML = htmlMsg;
+}
+
+function onAuthNameInput() {
+  const inp = document.getElementById("authNameInput");
+  const pinBox = document.getElementById("authPinBox");
+  if (!inp || !pinBox) return;
+  const k = normNameKey(inp.value);
+  pinBox.classList.toggle("hidden", k !== ADMIN_KEY);
+}
+
+function evaluateAuthAttempt(rawName, pinInput, ip, devId) {
+  const ipStr = ip || currentClientIP || ("LOCAL-" + devId);
+  const k = normNameKey(rawName);
+  if (!k) return { ok: false, type: "err", msg: "Vui lòng nhập họ và tên của bạn!" };
+
+  // 1. Check blocked IP (Admin with correct PIN can still bypass so Admin never locks self out!)
+  const isBlocked = !!(authDB.blockedIPs && authDB.blockedIPs[ipStr]);
+  if (isBlocked && !(k === ADMIN_KEY && String(pinInput || "").trim() === String(authDB.adminPin))) {
+    appendAccessLog(ipStr, rawName.trim(), "blocked", "IP nằm trong danh sách chặn");
+    return { ok: false, type: "err", msg: `⛔ <b>Địa chỉ IP mạng của bạn (<code>${ipStr}</code>) đã bị Quản trị viên chặn truy cập!</b>` };
+  }
+
+  // 2. Check whitelist
+  const user = authDB.users[k];
+  if (!user) {
+    appendAccessLog(ipStr, rawName.trim(), "unknown", "Tên không có trong danh sách lớp");
+    return { ok: false, type: "err", msg: `✕ Không tìm thấy tên <b>“${rawName.trim()}”</b> trong danh sách lớp. Vui lòng kiểm tra lại chính tả hoặc nhờ Admin <b>${ADMIN_DISPLAY_NAME}</b> thêm tên.` };
+  }
+
+  // 3. Admin login check
+  if (user.isAdmin) {
+    const pin = String(pinInput || "").trim();
+    if (!pin) return { ok: false, type: "info", needPin: true, msg: `🔐 Tài khoản <b>${user.name} (Admin)</b> — Vui lòng nhập mã PIN Quản trị viên để đăng nhập.` };
+    if (pin !== String(authDB.adminPin)) {
+      appendAccessLog(ipStr, user.name, "bad_pin", "Nhập sai mã PIN Admin");
+      return { ok: false, type: "err", needPin: true, msg: "✕ Mã PIN Quản trị viên chưa đúng!" };
+    }
+    user.boundIp = ipStr;
+    user.boundDeviceId = devId;
+    if (!user.boundAt) user.boundAt = nowVnStr();
+    user.lastSeen = nowVnStr();
+    user.loginCount = (user.loginCount || 0) + 1;
+    appendAccessLog(ipStr, user.name, "admin_ok", "Đăng nhập Quản trị viên");
+    return { ok: true, user, msg: `🛡️ Chào Admin <b>${user.name}</b>! Đã kết nối từ IP <code>${ipStr}</code>.` };
+  }
+
+  // 4. Student login & Home-IP locking
+  if (!user.boundIp) {
+    // Optional strict 1-IP-1-name check if Admin enabled it
+    if (authDB.oneNamePerIp) {
+      const other = Object.values(authDB.users).find(u => !u.isAdmin && u.key !== user.key && u.boundIp === ipStr);
+      if (other) {
+        appendAccessLog(ipStr, user.name, "ip_taken", `IP đã gắn cho ${other.name}`);
+        return { ok: false, type: "err", msg: `⛔ Địa chỉ IP mạng <code>${ipStr}</code> đã được đăng kí cho <b>${other.name}</b>. Không thể dùng IP này đăng kí thêm tên khác!` };
+      }
+    }
+    user.boundIp = ipStr;
+    user.boundDeviceId = devId;
+    user.boundAt = nowVnStr();
+    user.lastSeen = nowVnStr();
+    user.loginCount = (user.loginCount || 0) + 1;
+    appendAccessLog(ipStr, user.name, "bound_new", "Gắn cố định IP mạng lần đầu");
+    return {
+      ok: true, user, firstBind: true,
+      msg: `✅ Xác nhận <b>${user.name}</b>! Đã gắn cố định với IP mạng <b>${ipStr}</b> — các máy dùng chung mạng nhà này sẽ luôn vào được, mạng/IP khác nhập lại tên này sẽ bị chặn.`
+    };
+  }
+
+  // Already bound -> allow if same home network IP OR same physical deviceId
+  if (user.boundIp === ipStr || (devId && user.boundDeviceId === devId)) {
+    user.lastSeen = nowVnStr();
+    user.loginCount = (user.loginCount || 0) + 1;
+    appendAccessLog(ipStr, user.name, "ok", "Đăng nhập hợp lệ trên IP mạng đã đăng kí");
+    return {
+      ok: true, user,
+      msg: `✅ Chào mừng trở lại, <b>${user.name}</b>! (IP mạng hợp lệ: <b>${ipStr}</b>)`
+    };
+  }
+
+  // Different IP trying to reuse an already claimed name -> BLOCK & LOG strange IP!
+  appendAccessLog(ipStr, user.name, "dup_other_ip", `Từ chối — tên đã gắn IP ${user.boundIp}`);
+  return {
+    ok: false, type: "err",
+    msg: `⛔ Tên <b>${user.name}</b> đã được sử dụng và khóa vào địa chỉ IP mạng khác! Mỗi tên chỉ được đăng kí 1 lần.<br>Liên hệ Admin <b>${ADMIN_DISPLAY_NAME}</b> để reset IP nếu bạn đổi mạng.`
+  };
+}
+
+async function handleAuthLogin() {
+  const btn = document.getElementById("btnAuthSubmit");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang kiểm tra..."; }
+  await syncFromCloud();
+  if (!currentClientIP || currentClientIP === "Đang xác định...") await detectPublicIP();
+
+  const rawName = (document.getElementById("authNameInput") || {}).value || "";
+  const pinVal = (document.getElementById("authPinInput") || {}).value || "";
+  const res = evaluateAuthAttempt(rawName, pinVal, currentClientIP, currentDeviceId);
+
+  if (btn) { btn.disabled = false; btn.textContent = "✓ Xác nhận & Vào ôn tập"; }
+  await pushToCloud();
+
+  if (!res.ok) {
+    if (res.needPin) {
+      const pb = document.getElementById("authPinBox");
+      if (pb) pb.classList.remove("hidden");
+    }
+    showAuthMsg(res.type || "err", res.msg);
+    playTone(false);
+    return;
+  }
+
+  currentSession = {
+    key: res.user.key,
+    name: res.user.name,
+    isAdmin: !!res.user.isAdmin,
+    ip: currentClientIP,
+    loginAt: nowVnStr()
+  };
+  saveJSON(AUTH_SESSION_LS_KEY, currentSession);
+  enterAppAfterAuth(res.msg);
+}
+
+function enterAppAfterAuth(welcomeHtml) {
+  const gate = document.getElementById("authGate");
+  if (gate) gate.classList.add("hidden");
+  renderUserHeaderChip();
+  if (welcomeHtml) {
+    const plain = welcomeHtml.replace(/<[^>]+>/g, "");
+    showToast(plain);
+  }
+}
+
+function renderUserHeaderChip() {
+  const box = document.getElementById("authUserBar");
+  if (!box) return;
+  if (!currentSession) { box.innerHTML = ""; return; }
+  const admBtn = currentSession.isAdmin
+    ? `<button class="adm-btn" onclick="openAdminPanel()">🛡️ Quản trị Admin</button>` : "";
+  box.innerHTML = `
+    <span class="user-chip-badge ${currentSession.isAdmin ? 'adm' : ''}">${currentSession.isAdmin ? '👑 Admin: ' : '👤 '}${currentSession.name}</span>
+    <span style="font-size:11.5px;color:#94A3B8;font-family:Consolas,monospace" title="IP mạng hiện tại">IP: ${currentClientIP}</span>
+    ${admBtn}
+    <button class="logout-btn" onclick="logoutAuth()">Đăng xuất</button>
+  `;
+}
+
+function logoutAuth() {
+  if (isProctorLocked()) { showToast("🛡️ Không thể đăng xuất khi đang bật Thi nghiêm túc!"); return; }
+  currentSession = null;
+  try { localStorage.removeItem(AUTH_SESSION_LS_KEY); } catch(e) {}
+  const gate = document.getElementById("authGate");
+  if (gate) gate.classList.remove("hidden");
+  const inp = document.getElementById("authNameInput");
+  const pin = document.getElementById("authPinInput");
+  if (inp) inp.value = "";
+  if (pin) pin.value = "";
+  onAuthNameInput();
+  showAuthMsg("info", "Đã đăng xuất. Nhập lại tên trong danh sách lớp để tiếp tục.");
+  renderUserHeaderChip();
+}
+
+// ==================== ADMIN PANEL FUNCTIONS ====================
+function openAdminPanel() {
+  if (!currentSession || !currentSession.isAdmin) { alert("Chỉ Quản trị viên Nguyễn Minh Thắng mới có quyền truy cập!"); return; }
+  openModal("modalAdmin");
+  renderAdminStats();
+  renderAdminTab(currentAdminTab || "users");
+}
+
+async function adminRefreshCloud() {
+  await syncFromCloud();
+  renderAdminStats();
+  renderAdminTab(currentAdminTab);
+  showToast("🔄 Đã đồng bộ dữ liệu mới nhất!");
+}
+
+function renderAdminStats() {
+  const list = Object.values(authDB.users);
+  const boundCnt = list.filter(u => !u.isAdmin && u.boundIp).length;
+  const freeCnt = list.filter(u => !u.isAdmin && !u.boundIp).length;
+  const blkCnt = Object.keys(authDB.blockedIPs || {}).length;
+  const el = document.getElementById("admStats");
+  if (el) {
+    el.innerHTML = `
+      <div class="adm-stat"><div class="v">${list.length}</div><div class="k">Tổng thành viên</div></div>
+      <div class="adm-stat"><div class="v" style="color:var(--ok)">${boundCnt}</div><div class="k">Đã gắn IP</div></div>
+      <div class="adm-stat"><div class="v" style="color:var(--muted)">${freeCnt}</div><div class="k">Chưa đăng kí</div></div>
+      <div class="adm-stat"><div class="v" style="color:var(--err)">${blkCnt}</div><div class="k">IP đang bị chặn</div></div>
+    `;
+  }
+}
+
+function renderAdminTab(tab) {
+  currentAdminTab = tab;
+  const tabKeys = ["users", "add", "ips", "cloud"];
+  document.querySelectorAll("#admTabs .ftab").forEach((b, i) => b.classList.toggle("active", tabKeys[i] === tab));
+  const body = document.getElementById("admTabBody");
+  if (!body) return;
+  renderAdminStats();
+
+  if (tab === "users") {
+    const q = normNameKey(adminSearchText);
+    const list = Object.values(authDB.users)
+      .sort((a, b) => (b.isAdmin ? 1 : 0) - (a.isAdmin ? 1 : 0) || a.name.localeCompare(b.name, "vi"))
+      .filter(u => {
+        if (adminFilterMode === "bound" && !u.boundIp) return false;
+        if (adminFilterMode === "free" && u.boundIp) return false;
+        if (q && !normNameKey(u.name).includes(q) && !(u.boundIp || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+    const rows = list.map((u, idx) => {
+      const st = u.isAdmin
+        ? `<span class="adm-tag adm">👑 Admin</span>`
+        : (u.boundIp ? `<span class="adm-tag ok">✓ Đã gắn IP</span>` : `<span class="adm-tag wait">Chưa dùng</span>`);
+      const ipCell = u.boundIp ? `<code style="font-weight:700;color:var(--primary)">${u.boundIp}</code>` : `<span style="color:var(--muted)">—</span>`;
+      const actions = u.isAdmin ? `<span style="font-size:11.5px;color:var(--muted)">Tài khoản chủ</span>` : `
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          ${u.boundIp ? `<button class="btn btn-sm" onclick="adminResetUserIP('${u.key}')">↺ Reset IP</button>` : ""}
+          ${u.boundIp && !authDB.blockedIPs[u.boundIp] ? `<button class="btn btn-sm" style="color:var(--err)" onclick="adminBlockIP('${u.boundIp}','Chặn từ tài khoản ${u.name.replace(/'/g,"")}')">🚫 Chặn IP</button>` : ""}
+          <button class="btn btn-sm" style="color:var(--err)" onclick="adminDeleteUser('${u.key}')">🗑️</button>
+        </div>`;
+      return `<tr><td>${idx+1}</td><td><b>${u.name}</b></td><td>${st}</td><td>${ipCell}</td><td style="font-size:11.8px;color:var(--muted)">${u.lastSeen || "—"}</td><td>${actions}</td></tr>`;
+    }).join("");
+    body.innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <input class="cfg-input" style="width:220px" placeholder="Tìm theo tên hoặc IP..." value="${adminSearchText.replace(/"/g,'&quot;')}" oninput="adminSearchText=this.value;renderAdminTab('users')">
+          <button class="btn btn-sm ${adminFilterMode==='all'?'btn-primary':''}" onclick="adminFilterMode='all';renderAdminTab('users')">Tất cả</button>
+          <button class="btn btn-sm ${adminFilterMode==='bound'?'btn-primary':''}" onclick="adminFilterMode='bound';renderAdminTab('users')">Đã gắn IP</button>
+          <button class="btn btn-sm ${adminFilterMode==='free'?'btn-primary':''}" onclick="adminFilterMode='free';renderAdminTab('users')">Chưa dùng</button>
+        </div>
+        <button class="btn btn-sm" style="color:var(--err)" onclick="adminResetAllIPs()">↺ Reset IP tất cả học sinh</button>
+      </div>
+      <div class="adm-tbl-wrap">
+        <table class="adm-tbl">
+          <thead><tr><th>#</th><th>Họ và tên</th><th>Trạng thái</th><th>IP mạng đã gắn</th><th>Truy cập cuối</th><th>Thao tác</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px">Không có kết quả phù hợp.</td></tr>`}</tbody>
+        </table>
+      </div>
+    `;
+  } else if (tab === "add") {
+    body.innerHTML = `
+      <div class="cfg-group">
+        <label class="cfg-lbl">Nhập tên học sinh mới cần thêm (có thể nhập nhiều tên, mỗi dòng 1 tên):</label>
+        <textarea id="admAddNamesInput" class="cfg-input" rows="5" style="width:100%;font-family:inherit;line-height:1.6" placeholder="Ví dụ:&#10;Nguyễn Văn A&#10;Trần Thị B"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+          <button class="btn btn-primary" onclick="adminAddNames()">➕ Thêm vào danh sách lớp</button>
+          <span style="font-size:12.5px;color:var(--muted)">Hệ thống tự kiểm tra trùng tên (không phân biệt hoa/thường &amp; dấu).</span>
+        </div>
+      </div>
+    `;
+  } else if (tab === "ips") {
+    const blockedEntries = Object.entries(authDB.blockedIPs || {});
+    const blkRows = blockedEntries.map(([ip, info], i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><code style="color:var(--err);font-weight:700">${ip}</code></td>
+        <td>${info.reason || "IP lạ bị chặn"}</td>
+        <td style="font-size:11.8px;color:var(--muted)">${info.at || "—"}</td>
+        <td><button class="btn btn-sm" style="color:var(--ok)" onclick="adminUnblockIP('${ip}')">✓ Bỏ chặn</button></td>
+      </tr>`).join("");
+
+    const logRows = (authDB.logs || []).slice(0, 40).map((lg, i) => {
+      const isBad = ["dup_other_ip", "unknown", "blocked", "bad_pin", "ip_taken"].includes(lg.status);
+      const isBlk = !!(authDB.blockedIPs && authDB.blockedIPs[lg.ip]);
+      const act = isBlk
+        ? `<button class="btn btn-sm" style="color:var(--ok)" onclick="adminUnblockIP('${lg.ip}')">✓ Bỏ chặn</button>`
+        : `<button class="btn btn-sm" style="color:var(--err)" onclick="adminBlockIP('${lg.ip}','Chặn từ nhật ký (${(lg.name||"").replace(/'/g,"")})')">🚫 Chặn IP</button>`;
+      return `<tr>
+        <td style="font-size:11.5px;color:var(--muted)">${lg.time}</td>
+        <td><code style="font-weight:700">${lg.ip}</code></td>
+        <td><b>${lg.name}</b></td>
+        <td><span class="adm-tag ${isBad?'err':'ok'}">${lg.detail}</span></td>
+        <td>${lg.ip !== currentClientIP ? act : '<span style="font-size:11.5px;color:var(--muted)">IP hiện tại</span>'}</td>
+      </tr>`;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="cfg-group">
+        <label class="cfg-lbl">🚫 Chặn thủ công một địa chỉ IP lạ:</label>
+        <div class="cfg-row">
+          <input id="admManualIp" class="cfg-input" style="width:200px" placeholder="Nhập IP, vd: 113.161.12.5">
+          <input id="admManualReason" class="cfg-input" style="width:240px" placeholder="Lí do chặn (tùy chọn)">
+          <button class="btn btn-primary" onclick="adminBlockManual()">🚫 Chặn IP này</button>
+        </div>
+      </div>
+
+      <div style="font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--err)">Danh sách IP đang bị chặn (${blockedEntries.length}):</div>
+      <div class="adm-tbl-wrap" style="max-height:170px;margin-bottom:14px">
+        <table class="adm-tbl">
+          <thead><tr><th>#</th><th>Địa chỉ IP</th><th>Lí do</th><th>Thời gian chặn</th><th>Thao tác</th></tr></thead>
+          <tbody>${blkRows || `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:12px">Chưa có IP nào bị chặn.</td></tr>`}</tbody>
+        </table>
+      </div>
+
+      <div style="font-size:13.5px;font-weight:700;margin-bottom:6px">📋 Nhật ký truy cập &amp; Phát hiện IP lạ gần đây:</div>
+      <div class="adm-tbl-wrap" style="max-height:210px">
+        <table class="adm-tbl">
+          <thead><tr><th>Thời gian</th><th>IP mạng</th><th>Tên đã nhập</th><th>Kết quả</th><th>Xử lí IP</th></tr></thead>
+          <tbody>${logRows || `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:12px">Chưa có lượt truy cập nào.</td></tr>`}</tbody>
+        </table>
+      </div>
+    `;
+  } else if (tab === "cloud") {
+    const curUrl = getCloudUrl();
+    body.innerHTML = `
+      <div class="cfg-group">
+        <label class="cfg-lbl">☁️ Đồng bộ khóa IP toàn lớp qua Firebase Realtime Database (Miễn phí cho GitHub Pages):</label>
+        <p style="font-size:12.8px;color:var(--muted);margin-bottom:8px;line-height:1.5">
+          Vì GitHub Pages là web tĩnh, để <b>khóa IP &amp; reset IP có hiệu lực ngay trên máy của cả 47 học sinh</b>, bạn chỉ cần tạo 1 dự án miễn phí tại <b>console.firebase.google.com</b> → bật <b>Realtime Database</b> (chọn Start in test mode) → copy đường link database dán vào ô dưới (hoặc dán vào dòng <code>DEFAULT_CLOUD_DB_URL</code> trong file <code>index.html</code> rồi upload lại GitHub):
+        </p>
+        <div class="cfg-row">
+          <input id="admCloudUrl" class="cfg-input" style="flex:1;min-width:260px" placeholder="https://ten-project-default-rtdb.asia-southeast1.firebasedatabase.app" value="${curUrl.replace(/"/g,'&quot;')}">
+          <button class="btn btn-primary" onclick="adminSaveCloudUrl()">💾 Lưu &amp; Đồng bộ</button>
+        </div>
+      </div>
+
+      <div class="cfg-group">
+        <label class="cfg-lbl">🔐 Bảo mật &amp; Quy tắc khóa IP:</label>
+        <div class="cfg-row" style="margin-bottom:10px">
+          <span style="font-size:13px">Mã PIN Admin hiện tại:</span>
+          <input id="admNewPin" class="cfg-input" style="width:150px" value="${String(authDB.adminPin).replace(/"/g,'&quot;')}">
+          <button class="btn btn-sm btn-primary" onclick="adminChangePin()">Đổi mã PIN</button>
+        </div>
+        <label class="chk-pill">
+          <input type="checkbox" ${authDB.oneNamePerIp ? "checked" : ""} onchange="adminToggleOneNamePerIp(this.checked)">
+          Khóa chặt 1 IP mạng chỉ được đăng kí tối đa 1 tên (tắt nếu học sinh có thể dùng chung Wi-Fi trường)
+        </label>
+      </div>
+
+      <div class="cfg-group">
+        <label class="cfg-lbl">💾 Sao lưu / Khôi phục nhanh danh sách &amp; IP:</label>
+        <div class="cfg-row">
+          <button class="btn btn-sm" onclick="adminExportJSON()">⬇️ Xuất file sao lưu (.json)</button>
+          <button class="btn btn-sm" onclick="document.getElementById('admImportFile').click()">⬆️ Nhập file sao lưu</button>
+          <input type="file" id="admImportFile" accept=".json" class="hidden" onchange="adminImportJSON(event)">
+        </div>
+      </div>
+    `;
+  }
+}
+
+async function adminResetUserIP(key) {
+  const u = authDB.users[key];
+  if (!u || u.isAdmin) return;
+  if (!confirm(`Reset địa chỉ IP của "${u.name}" để bạn ấy có thể đăng nhập lại trên IP/máy mới?`)) return;
+  const oldIp = u.boundIp;
+  u.boundIp = ""; u.boundDeviceId = ""; u.boundAt = "";
+  appendAccessLog(currentClientIP, u.name, "reset", `Admin đã reset IP cũ (${oldIp})`);
+  await pushToCloud();
+  renderAdminTab("users");
+  showToast(`↺ Đã reset IP cho ${u.name}!`);
+}
+
+async function adminResetAllIPs() {
+  if (!confirm("Bạn có chắc muốn RESET toàn bộ địa chỉ IP đã gắn của tất cả học sinh không?")) return;
+  Object.values(authDB.users).forEach(u => {
+    if (!u.isAdmin) { u.boundIp = ""; u.boundDeviceId = ""; u.boundAt = ""; }
+  });
+  appendAccessLog(currentClientIP, "TẤT CẢ", "reset", "Admin reset IP toàn lớp");
+  await pushToCloud();
+  renderAdminTab("users");
+  showToast("↺ Đã reset IP cho toàn bộ danh sách!");
+}
+
+async function adminDeleteUser(key) {
+  const u = authDB.users[key];
+  if (!u || u.isAdmin) return;
+  if (!confirm(`Xóa "${u.name}" khỏi danh sách được phép truy cập?`)) return;
+  delete authDB.users[key];
+  appendAccessLog(currentClientIP, u.name, "delete", "Admin xóa tên khỏi danh sách");
+  await pushToCloud();
+  renderAdminTab("users");
+  showToast(`🗑️ Đã xóa ${u.name}.`);
+}
+
+async function adminAddNames() {
+  const ta = document.getElementById("admAddNamesInput");
+  if (!ta) return;
+  const lines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) { alert("Vui lòng nhập ít nhất 1 tên!"); return; }
+  let added = 0, skipped = 0;
+  lines.forEach(name => {
+    const k = normNameKey(name);
+    if (!k) return;
+    if (authDB.users[k]) { skipped++; return; }
+    authDB.users[k] = { key: k, name, isAdmin: false, boundIp: "", boundDeviceId: "", boundAt: "", lastSeen: "", loginCount: 0 };
+    added++;
+  });
+  appendAccessLog(currentClientIP, `+${added} tên`, "add", `Admin thêm ${added} thành viên mới`);
+  await pushToCloud();
+  ta.value = "";
+  renderAdminStats();
+  showToast(`➕ Đã thêm ${added} tên mới${skipped ? ` (bỏ qua ${skipped} tên đã có)` : ""}!`);
+  renderAdminTab("users");
+}
+
+async function adminBlockIP(ip, reason) {
+  const cleanIp = String(ip || "").trim();
+  if (!cleanIp) return;
+  if (cleanIp === currentClientIP && !confirm("Đây là IP hiện tại của chính bạn! Bạn có chắc muốn chặn?")) return;
+  authDB.blockedIPs[cleanIp] = { reason: reason || "Admin chặn thủ công", at: nowVnStr() };
+  appendAccessLog(cleanIp, "ADMIN", "blocked", `Đã chặn IP (${reason || "thủ công"})`);
+  await pushToCloud();
+  renderAdminTab(currentAdminTab);
+  showToast(`🚫 Đã chặn IP ${cleanIp}!`);
+}
+
+function adminBlockManual() {
+  const ip = (document.getElementById("admManualIp") || {}).value || "";
+  const reason = (document.getElementById("admManualReason") || {}).value || "";
+  if (!ip.trim()) { alert("Vui lòng nhập địa chỉ IP cần chặn!"); return; }
+  adminBlockIP(ip.trim(), reason.trim() || "IP lạ bị chặn bởi Admin");
+}
+
+async function adminUnblockIP(ip) {
+  if (!authDB.blockedIPs || !authDB.blockedIPs[ip]) return;
+  delete authDB.blockedIPs[ip];
+  appendAccessLog(ip, "ADMIN", "unblocked", "Admin bỏ chặn IP");
+  await pushToCloud();
+  renderAdminTab("ips");
+  showToast(`✓ Đã bỏ chặn IP ${ip}!`);
+}
+
+async function adminSaveCloudUrl() {
+  const val = ((document.getElementById("admCloudUrl") || {}).value || "").trim().replace(/\/+$/, "");
+  try { localStorage.setItem(AUTH_CLOUD_URL_KEY, val); } catch(e) {}
+  if (!val) { showToast("Đã chuyển về chế độ lưu cục bộ."); return; }
+  const ok = await pushToCloud();
+  if (ok) showToast("☁️ Kết nối & đồng bộ Firebase Realtime Database thành công!");
+  else alert("Không kết nối được tới URL Firebase này. Hãy kiểm tra lại đường link và bật quyền đọc/ghi (Test Mode) trong Realtime Database.");
+}
+
+async function adminChangePin() {
+  const v = ((document.getElementById("admNewPin") || {}).value || "").trim();
+  if (v.length < 3) { alert("Mã PIN cần ít nhất 3 kí tự!"); return; }
+  authDB.adminPin = v;
+  await pushToCloud();
+  showToast("🔐 Đã cập nhật mã PIN Admin mới!");
+}
+
+async function adminToggleOneNamePerIp(val) {
+  authDB.oneNamePerIp = !!val;
+  await pushToCloud();
+  showToast(val ? "Đã bật chế độ: 1 IP tối đa 1 tên." : "Đã tắt chế độ khóa 1 IP/1 tên (cho phép dùng chung Wi-Fi trường).");
+}
+
+function adminExportJSON() {
+  const blob = new Blob([JSON.stringify(authDB, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "lop11-danh-sach-ip-backup.json";
+  a.click();
+}
+
+function adminImportJSON(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      authDB = mergeDefaultUsersIntoDB(parsed);
+      await pushToCloud();
+      renderAdminTab(currentAdminTab);
+      showToast("✓ Đã khôi phục danh sách & dữ liệu IP thành công!");
+    } catch(err) { alert("File JSON không hợp lệ!"); }
+  };
+  r.readAsText(f);
+}
+
+async function initAuthSystem() {
+  authDB = loadAuthDBLocal();
+  currentDeviceId = getOrCreateDeviceId();
+  await Promise.all([detectPublicIP(), syncFromCloud()]);
+
+  // Try restoring previous valid session automatically
+  const savedSess = loadJSON(AUTH_SESSION_LS_KEY, null);
+  if (savedSess && savedSess.key && authDB.users[savedSess.key]) {
+    const u = authDB.users[savedSess.key];
+    const blocked = !!(authDB.blockedIPs && authDB.blockedIPs[currentClientIP]);
+    if (u.isAdmin) {
+      currentSession = Object.assign(savedSess, { ip: currentClientIP });
+      enterAppAfterAuth();
+      return;
+    }
+    if (!blocked && u.boundIp && (u.boundIp === currentClientIP || u.boundDeviceId === currentDeviceId)) {
+      currentSession = Object.assign(savedSess, { ip: currentClientIP });
+      enterAppAfterAuth();
+      return;
+    }
+  }
+  // Otherwise show login gate
+  const gate = document.getElementById("authGate");
+  if (gate) gate.classList.remove("hidden");
+  if (authDB.blockedIPs && authDB.blockedIPs[currentClientIP]) {
+    showAuthMsg("err", `⛔ Địa chỉ IP mạng của bạn (<code>${currentClientIP}</code>) đang bị Quản trị viên chặn truy cập!`);
+  }
+}
+
+
 // ==================== INIT ====================
 (function init() {
   renderHubStats();
   updateTopSubjNav();
+  initAuthSystem();
 })();
 </script>
 </body>

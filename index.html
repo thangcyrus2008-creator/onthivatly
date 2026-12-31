@@ -741,6 +741,136 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 @media (max-width: 700px) { .adm-stats { grid-template-columns: repeat(2, 1fr); } }
 @media print { .auth-gate { display: none !important; } }
 
+
+/* ===== MULTIPLAYER ARENA & VOICE CHAT ===== */
+.arena-wrap { max-width: 1120px; margin: 22px auto 48px; padding: 0 18px; }
+.arena-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.arena-hero {
+  border-left: 5px solid var(--primary);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.arena-hero h1 { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.arena-hero p { font-size: 13.8px; color: var(--muted); max-width: 620px; }
+.arena-join-box {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.arena-code-input {
+  width: 165px; padding: 10px 12px; border: 1.8px solid var(--border-strong);
+  border-radius: 9px; font-size: 17px; font-weight: 800; letter-spacing: 3px;
+  text-align: center; font-family: Consolas, monospace; outline: none;
+}
+.arena-code-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,.14); }
+.arena-grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.room-list { display: flex; flex-direction: column; gap: 9px; max-height: 430px; overflow-y: auto; }
+.room-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px;
+}
+.room-row:hover { border-color: var(--primary-border); }
+.room-code-badge {
+  font-family: Consolas, monospace; font-size: 16px; font-weight: 800; letter-spacing: 2px;
+  color: var(--primary); background: var(--primary-soft); border: 1px solid var(--primary-border);
+  padding: 4px 10px; border-radius: 8px;
+}
+.big-code-box {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #0F172A; color: #FFFFFF; padding: 9px 16px; border-radius: 10px;
+  font-family: Consolas, monospace; font-size: 24px; font-weight: 800; letter-spacing: 5px;
+}
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.team-box {
+  border-radius: 12px; padding: 14px 16px; border: 1.5px solid var(--border); background: var(--surface-2);
+}
+.team-box.team-a { border-top: 4px solid #1D4ED8; }
+.team-box.team-b { border-top: 4px solid #0F172A; }
+.team-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+  font-size: 15px; font-weight: 800;
+}
+.team-score { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.team-member {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 10px; margin-bottom: 6px; font-size: 13.5px;
+}
+.team-member.active-turn {
+  border-color: var(--primary); background: var(--primary-soft);
+  box-shadow: 0 0 0 2px rgba(29,78,216,.15); font-weight: 700;
+}
+.voice-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  border-radius: 11px; padding: 11px 15px; margin-bottom: 14px;
+  border: 1.5px solid var(--border); background: var(--surface-2);
+}
+.voice-bar.voice-locked {
+  background: var(--err-bg); border-color: var(--err-border); color: var(--err);
+}
+.voice-bar.voice-open {
+  background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok);
+}
+.mic-btn-on {
+  background: #15803D !important; color: #fff !important; border-color: #166534 !important;
+}
+.mic-btn-muted {
+  background: #B91C1C !important; color: #fff !important; border-color: #991B1B !important;
+}
+.turn-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 13px 16px; border-radius: 11px; margin-bottom: 14px;
+  background: var(--primary-soft); border: 1.5px solid var(--primary-border);
+}
+.turn-banner.my-turn {
+  background: #1D4ED8; color: #fff; border-color: #1E40AF;
+}
+.turn-timer {
+  font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums;
+  padding: 4px 12px; border-radius: 8px; background: rgba(255,255,255,.92); color: var(--primary);
+}
+.turn-timer.low { color: #B91C1C; animation: pulseTimer .7s infinite; }
+@keyframes pulseTimer { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+.arena-subj-banner {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  background: #0F172A; color: #fff; margin-bottom: 10px;
+}
+.arena-lb-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+.preset-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 8px; }
+
+/* TikTok-style Evolving Streak Badges */
+.streak-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 12.5px;
+  line-height: 1.2; white-space: nowrap; transition: all .2s;
+}
+.streak-pill.sm { padding: 2px 7px; font-size: 11.2px; }
+.streak-t0 { background: #E2E8F0; color: #64748B; }
+.streak-t1 { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.streak-t3 { background: linear-gradient(135deg, #FF9800, #FF5722); color: #fff; box-shadow: 0 2px 8px rgba(255,87,34,.35); }
+.streak-t5 { background: linear-gradient(135deg, #FE2C55, #FF0050); color: #fff; box-shadow: 0 2px 10px rgba(254,44,85,.42); animation: streakPop 1.4s infinite; }
+.streak-t7 { background: linear-gradient(135deg, #9333EA, #EC4899); color: #fff; box-shadow: 0 2px 12px rgba(147,51,234,.45); animation: streakPop 1.2s infinite; }
+.streak-t10 { background: linear-gradient(135deg, #D97706, #FACC15, #F59E0B); color: #1E1B08; box-shadow: 0 2px 14px rgba(245,158,11,.52); animation: streakPop 1.0s infinite; }
+.streak-t15 {
+  background: linear-gradient(90deg, #06B6D4, #3B82F6, #A855F7, #FE2C55, #F59E0B);
+  background-size: 240% 240%; color: #fff;
+  box-shadow: 0 2px 16px rgba(168,85,247,.55);
+  animation: streakRainbow 2.2s linear infinite, streakPop 1.0s infinite;
+}
+@keyframes streakPop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+@keyframes streakRainbow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.streak-legend {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 11.8px; color: var(--muted); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .arena-grid2, .team-grid, .arena-lb-grid { grid-template-columns: 1fr; }
+}
+@media print { #arenaView { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -822,6 +952,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <button class="subj-btn" id="navSINH" onclick="openSubject('sinh')">🧬 Sinh học 11 (72)</button>
         <button class="subj-btn" id="navEN" onclick="openSubject('en')">🇬🇧 Tiếng Anh 11 (107)</button>
         <button class="subj-btn hidden" id="navTIN" onclick="openSubject('tin')">💻 Tin học 11 (52)</button>
+        <button class="subj-btn" id="navARENA" style="border-color:#60A5FA;background:rgba(37,99,235,.32);color:#fff" onclick="openArena()">⚔️ Đấu trường</button>
       </div>
       <div class="user-chip" id="authUserBar"></div>
     </div>
@@ -1015,6 +1146,14 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
     </article>
   </div>
 
+  <div class="hub-feats" style="border-left:5px solid var(--primary);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:15.5px;font-weight:800;color:var(--primary)">⚔️ Đấu trường Trực tuyến — Thi cặp 1v1, 1v2, 2v2, Chia 2 đội &amp; Mở Mic nói chuyện</div>
+      <div style="font-size:13.2px;color:var(--muted);margin-top:3px">Ai cũng có thể tạo phòng nhận mã 6 chữ số • Chọn nhiều môn (trộn hoặc lần lượt) • Tự động khóa âm thanh người đang trả lời để chống nhắc bài!</div>
+    </div>
+    <button class="btn btn-primary" style="padding:10px 18px;font-size:14px" onclick="openArena()">⚔️ Vào Đấu trường ngay →</button>
+  </div>
+
   <div class="hub-feats">
     <div style="font-size:13px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.3px">Tính năng tích hợp sẵn cho cả 2 môn</div>
     <div class="hub-feat-grid">
@@ -1065,6 +1204,119 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 
   <main id="quizizzView" class="qz-wrap hidden"></main>
 </div>
+
+
+<!-- ==================== ARENA VIEW (ĐẤU TRƯỜNG & VOICE CHAT) ==================== -->
+<section id="arenaView" class="arena-wrap hidden">
+  <!-- Hidden container for remote WebRTC audio streams -->
+  <div id="arenaAudioSink" style="display:none"></div>
+
+  <!-- SUB-VIEW 1: ARENA HUB (TẠO PHÒNG / NHẬP MÃ 6 SỐ / DANH SÁCH PHÒNG) -->
+  <div id="arenaHub">
+    <div class="arena-card arena-hero">
+      <div>
+        <h1>⚔️ Đấu trường Trực tuyến — Thi cặp, Chia đội &amp; Sân chơi Lớp 11</h1>
+        <p>Tạo phòng <b>1v1, 1v2, 2v2, 3v3</b> hoặc tùy chỉnh số người mỗi đội, ghép cặp ngẫu nhiên, thi luân phiên <b>không trùng câu hỏi</b> và mở <b>Mic nói chuyện</b> (tự động khóa âm thanh người đang trả lời để chống nhắc đáp án!).</p>
+      </div>
+      <div class="arena-join-box">
+        <input type="text" id="arenaJoinCode" class="arena-code-input" maxlength="6" placeholder="Mã 6 số"
+               onkeydown="if(event.key==='Enter') arenaJoinByCode()">
+        <button class="btn btn-primary" style="padding:11px 16px" onclick="arenaJoinByCode()">🚀 Vào phòng</button>
+      </div>
+    </div>
+
+    <div class="arena-grid2">
+      <!-- CREATE ROOM PANEL -->
+      <div class="arena-card" style="margin-bottom:0">
+        <h3 style="font-size:16.5px;font-weight:800;margin-bottom:12px;color:var(--primary)">➕ Tạo phòng Đấu trường mới</h3>
+
+        <div class="cfg-group">
+          <label class="cfg-lbl">1. Hình thức phòng thi:</label>
+          <div class="cfg-row">
+            <label class="chk-pill"><input type="radio" name="arMode" value="team" checked onchange="syncArenaCreateUI()"> ⚔️ Đấu 2 đội luân phiên (có Mic)</label>
+            <label class="chk-pill"><input type="radio" name="arMode" value="leaderboard" onchange="syncArenaCreateUI()"> 🏆 Sân chơi Bảng thành tích (tự do)</label>
+          </div>
+        </div>
+
+        <div class="cfg-group" id="arTeamConfigBox">
+          <label class="cfg-lbl">2. Số người mỗi đội (chọn nhanh hoặc tự nhập):</label>
+          <div class="preset-chip-row">
+            <button type="button" class="btn btn-sm btn-soft" onclick="setArenaSize(1,1)">1 vs 1</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="setArenaSize(1,2)">1 vs 2</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="setArenaSize(2,2)">2 vs 2</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="setArenaSize(3,3)">3 vs 3</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="setArenaSize(5,5)">5 vs 5</button>
+          </div>
+          <div class="cfg-row">
+            <span style="font-size:13px">Đội A:</span>
+            <input type="number" id="arSizeA" class="cfg-input" style="width:72px" min="1" max="20" value="2">
+            <span style="font-size:13px;font-weight:700">VS</span>
+            <span style="font-size:13px">Đội B:</span>
+            <input type="number" id="arSizeB" class="cfg-input" style="width:72px" min="1" max="20" value="2">
+            <span style="font-size:13px;color:var(--muted)">Thời gian/câu:</span>
+            <select id="arSecPerQ" class="cfg-select">
+              <option value="20">20 giây</option>
+              <option value="30" selected>30 giây</option>
+              <option value="45">45 giây</option>
+              <option value="60">60 giây</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <label class="cfg-lbl">3. Chọn các môn thi (tích 1 hoặc nhiều môn):</label>
+          <div class="cfg-row" id="arSubjChecks"></div>
+          <div class="cfg-row" style="margin-top:8px">
+            <span style="font-size:13px;color:var(--muted)">Số câu mỗi môn:</span>
+            <select id="arPerSubj" class="cfg-select">
+              <option value="4">4 câu / môn</option>
+              <option value="6" selected>6 câu / môn</option>
+              <option value="10">10 câu / môn</option>
+              <option value="15">15 câu / môn</option>
+              <option value="20">20 câu / môn</option>
+              <option value="999">Toàn bộ câu TN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <label class="cfg-lbl">4. Thứ tự môn thi (khi chọn từ 2 môn trở lên):</label>
+          <div class="cfg-row">
+            <label class="chk-pill"><input type="radio" name="arOrder" value="shuffle" checked> 🔀 Trộn lẫn tất cả các môn</label>
+            <label class="chk-pill"><input type="radio" name="arOrder" value="sequential"> 📚 Không trộn (hết môn này tự chuyển môn kế tiếp)</label>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <label class="cfg-lbl">5. Vai trò của bạn trong phòng:</label>
+          <div class="cfg-row">
+            <label class="chk-pill"><input type="checkbox" id="arHostPlays" checked> ✅ Chính mình trực tiếp tham gia thi đấu (bỏ tích để làm Trọng tài / Mở nhiều phòng)</label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;padding:11px;font-size:14.5px" onclick="arenaCreateRoom()">
+          ⚔️ Tạo phòng &amp; Nhận mã 6 số
+        </button>
+      </div>
+
+      <!-- ACTIVE ROOMS LIST -->
+      <div class="arena-card" style="margin-bottom:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h3 style="font-size:16.5px;font-weight:800;color:var(--text)">📋 Các phòng đang mở</h3>
+          <button class="btn btn-sm" onclick="arenaRefreshRoomList()">🔄 Làm mới</button>
+        </div>
+        <p style="font-size:12.8px;color:var(--muted);margin-bottom:10px">Bấm <b>Vào phòng</b> hoặc nhập mã 6 số ở góc trên. Admin có thể mở song song nhiều phòng và quản lí tất cả phòng tại đây.</p>
+        <div class="room-list" id="arenaRoomList">
+          <div style="text-align:center;color:var(--muted);padding:30px">Đang tải danh sách phòng...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB-VIEW 2: ROOM STAGE (LOBBY / PLAYING / FINISHED) -->
+  <div id="arenaRoomStage" class="hidden"></div>
+</section>
+
 
 <!-- MODAL: CONFIG & SHUFFLE -->
 <div class="modal-backdrop" id="modalConfig" onclick="backdropClose(event,'modalConfig')">
@@ -1415,7 +1667,7 @@ function updateSubjectVisibility() {
 }
 
 function updateTopSubjNav() {
-  const map = { home: "navHome", toan: "navTOAN", vl: "navVL", hh: "navHH", sinh: "navSINH", en: "navEN", tin: "navTIN" };
+  const map = { home: "navHome", toan: "navTOAN", vl: "navVL", hh: "navHH", sinh: "navSINH", en: "navEN", tin: "navTIN", arena: "navARENA" };
   Object.entries(map).forEach(([k, id]) => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("active", currentView === k);
@@ -1428,6 +1680,7 @@ function openHome() {
     playTone(false);
     return;
   }
+  if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
   if (activeSubj) saveState();
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   currentView = "home";
@@ -1446,6 +1699,7 @@ function openSubject(key, forcedMode) {
     showToast("🔒 Bạn không có quyền truy cập môn học này!");
     return;
   }
+  if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
   if (currentView === key && !forcedMode) return;
   if (isProctorLocked()) {
     showToast("🛡️ Đang bật Thi nghiêm túc — hãy nộp bài hoặc tắt chế độ nghiêm túc trước khi đổi môn!");
@@ -2805,7 +3059,9 @@ function renderUserHeaderChip() {
 
 function logoutAuth() {
   if (isProctorLocked()) { showToast("🛡️ Không thể đăng xuất khi đang bật Thi nghiêm túc!"); return; }
-  if (currentView === "tin") openHome();
+  if (typeof arenaRoomCode !== "undefined" && arenaRoomCode && typeof arenaLeaveRoom === "function") arenaLeaveRoom(false);
+  if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
+  if (currentView === "tin" || currentView === "arena") openHome();
   currentSession = null;
   try { localStorage.removeItem(AUTH_SESSION_LS_KEY); } catch(e) {}
   if (typeof updateSubjectVisibility === "function") updateSubjectVisibility();
@@ -3157,6 +3413,1210 @@ async function initAuthSystem() {
   if (authDB.blockedIPs && authDB.blockedIPs[currentClientIP]) {
     showAuthMsg("err", `⛔ Địa chỉ IP mạng của bạn (<code>${currentClientIP}</code>) đang bị Quản trị viên chặn truy cập!`);
   }
+}
+
+
+// ==================== ARENA MULTIPLAYER + WEBRTC VOICE ENGINE ====================
+let arenaRoomCode = null;
+let arenaRoomData = null;
+let arenaPollHandle = null;
+let arenaHubPollHandle = null;
+let arenaTurnTickHandle = null;
+let arenaLastRenderedSig = "";
+let arenaAdvancingLock = false;
+
+// Leaderboard mode local play state
+let lbPlayIdx = 0;
+let lbAnswered = {};
+
+// WebRTC Voice state
+let rtcLocalStream = null;
+let rtcMicEnabled = false;
+let rtcPeers = {}; // { peerKey: { pc, audioEl, offered, iceSent: 0 } }
+let rtcSignalPollHandle = null;
+let rtcProcessedSignals = new Set();
+const RTC_CONFIG = {
+  iceServers: [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "stun:stun1.l.google.com:19302" }
+  ]
+};
+
+function arenaBaseUrl() {
+  const u = getCloudUrl();
+  return u || "";
+}
+
+async function fbGet(path) {
+  const base = arenaBaseUrl();
+  if (!base || typeof fetch !== "function") return null;
+  try {
+    const r = await fetch(base + path + ".json", { cache: "no-store" });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch(e) { return null; }
+}
+
+async function fbPut(path, data) {
+  const base = arenaBaseUrl();
+  if (!base || typeof fetch !== "function") return false;
+  try {
+    const r = await fetch(base + path + ".json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
+async function fbPatch(path, data) {
+  const base = arenaBaseUrl();
+  if (!base || typeof fetch !== "function") return false;
+  try {
+    const r = await fetch(base + path + ".json", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
+async function fbDelete(path) {
+  const base = arenaBaseUrl();
+  if (!base || typeof fetch !== "function") return false;
+  try {
+    const r = await fetch(base + path + ".json", { method: "DELETE" });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
+// ==================== ARENA PURE LOGIC (UNIT TESTABLE) ====================
+function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal) {
+  const rng = mulberry32(Number(seedVal) || 777);
+  const seen = new Set();
+  const orderedSubjBlocks = [];
+
+  for (const sk of subjKeys) {
+    const sObj = SUBJECTS[sk];
+    if (!sObj || !Array.isArray(sObj.bank)) continue;
+    const mcqs = sObj.bank.filter(q => q.part === 1 && !seen.has(sk + ":" + q.id));
+    const picked = seededShuffle(mcqs, rng).slice(0, Math.min(perSubj, mcqs.length));
+    const refs = picked.map(q => {
+      seen.add(sk + ":" + q.id);
+      return { subj: sk, qid: q.id };
+    });
+    orderedSubjBlocks.push(refs);
+  }
+
+  let flat = [];
+  if (orderMode === "shuffle") {
+    flat = seededShuffle(orderedSubjBlocks.flat(), rng);
+  } else {
+    // Sequential: finish all questions of subject 1, then subject 2, etc.
+    orderedSubjBlocks.forEach(blk => flat.push(...blk));
+  }
+  return flat;
+}
+
+function splitRandomTeams(playerKeys, sizeA, sizeB, seedVal) {
+  const rng = mulberry32(Number(seedVal) || Date.now());
+  const shuffled = seededShuffle(playerKeys.slice(), rng);
+  let teamA = [], teamB = [];
+  const total = shuffled.length;
+  if (total === 0) return { teamA, teamB };
+  if (total === 1) return { teamA: [shuffled[0]], teamB: [] };
+
+  // Respect requested ratio sizeA : sizeB cleanly
+  let targetA = Math.min(sizeA, total - 1);
+  if (sizeA + sizeB !== total) {
+    targetA = Math.max(1, Math.min(total - 1, Math.round(total * (sizeA / (sizeA + sizeB)))));
+  }
+  teamA = shuffled.slice(0, targetA);
+  teamB = shuffled.slice(targetA);
+  return { teamA, teamB };
+}
+
+function getTurnInfo(teamA, teamB, qIdx) {
+  const aLen = (teamA || []).length;
+  const bLen = (teamB || []).length;
+  if (aLen === 0 && bLen === 0) return { team: "A", playerKey: null, roundIdx: 0 };
+  if (bLen === 0) return { team: "A", playerKey: teamA[qIdx % aLen], roundIdx: Math.floor(qIdx / aLen) };
+  if (aLen === 0) return { team: "B", playerKey: teamB[qIdx % bLen], roundIdx: Math.floor(qIdx / bLen) };
+  const isA = (qIdx % 2 === 0);
+  const idxInTeam = Math.floor(qIdx / 2) % (isA ? aLen : bLen);
+  return {
+    team: isA ? "A" : "B",
+    playerKey: isA ? teamA[idxInTeam] : teamB[idxInTeam],
+    roundIdx: Math.floor(qIdx / 2)
+  };
+}
+
+// ==================== TIKTOK-STYLE STREAK TIERS & BONUS ====================
+function getStreakTier(n) {
+  const s = Math.max(0, Number(n) || 0);
+  if (s >= 15) return { tier: 15, cls: "streak-t15", icon: "💎🔥", name: "Cầu vồng Huyền thoại", bonus: 100 };
+  if (s >= 10) return { tier: 10, cls: "streak-t10", icon: "👑🔥", name: "Vàng Kim", bonus: 80 };
+  if (s >= 7)  return { tier: 7,  cls: "streak-t7",  icon: "⚡🔥", name: "Tím Neon", bonus: 60 };
+  if (s >= 5)  return { tier: 5,  cls: "streak-t5",  icon: "🔥",   name: "Hồng Đỏ TikTok", bonus: 40 };
+  if (s >= 3)  return { tier: 3,  cls: "streak-t3",  icon: "🔥",   name: "Cam Lửa", bonus: 20 };
+  if (s >= 1)  return { tier: 1,  cls: "streak-t1",  icon: "🔥",   name: "Khởi động", bonus: 0 };
+  return { tier: 0, cls: "streak-t0", icon: "—", name: "Chưa có chuỗi", bonus: 0 };
+}
+
+function renderStreakBadge(n, small) {
+  const s = Math.max(0, Number(n) || 0);
+  const t = getStreakTier(s);
+  if (s === 0) return `<span class="streak-pill ${small?'sm ':''}streak-t0">Chuỗi: 0</span>`;
+  return `<span class="streak-pill ${small?'sm ':''}${t.cls}" title="Mốc ${t.name} (+${t.bonus}đ thưởng/câu)">${t.icon} Chuỗi ${s}${!small && t.bonus ? ` (+${t.bonus}đ)` : ""}</span>`;
+}
+
+function computeVoicePolicy(roomStatus, roomMode, activePlayerKey, myKey, peerKey) {
+  // Returns { allowHearPeer: bool, allowSendToPeer: bool }
+  if (roomStatus !== "playing" || roomMode !== "team" || !activePlayerKey) {
+    return { allowHearPeer: true, allowSendToPeer: true };
+  }
+  // If I am the active player -> I cannot hear ANYONE and I don't send audio
+  if (myKey === activePlayerKey) {
+    return { allowHearPeer: false, allowSendToPeer: false };
+  }
+  // If the peer is the active player -> do NOT send audio to them and mute them
+  if (peerKey === activePlayerKey) {
+    return { allowHearPeer: false, allowSendToPeer: false };
+  }
+  // Neither me nor peer is the active player -> FREE TO TALK TOGETHER!
+  return { allowHearPeer: true, allowSendToPeer: true };
+}
+
+// ==================== OPEN / CLOSE ARENA VIEW ====================
+function openArena() {
+  if (isProctorLocked()) {
+    showToast("🛡️ Đang bật Thi nghiêm túc — hãy nộp bài hoặc tắt chế độ nghiêm túc trước khi vào Đấu trường!");
+    playTone(false);
+    return;
+  }
+  if (activeSubj) saveState();
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  currentView = "arena";
+  activeSubj = null;
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("appTopbar").classList.add("hidden");
+  document.getElementById("arenaView").classList.remove("hidden");
+  document.title = "⚔️ Đấu trường Trực tuyến — Lớp 11";
+  updateTopSubjNav();
+  renderArenaSubjectCheckboxes();
+  syncArenaCreateUI();
+
+  if (arenaRoomCode) {
+    document.getElementById("arenaHub").classList.add("hidden");
+    document.getElementById("arenaRoomStage").classList.remove("hidden");
+  } else {
+    document.getElementById("arenaHub").classList.remove("hidden");
+    document.getElementById("arenaRoomStage").classList.add("hidden");
+    arenaRefreshRoomList();
+    if (arenaHubPollHandle) clearInterval(arenaHubPollHandle);
+    arenaHubPollHandle = setInterval(() => {
+      if (currentView === "arena" && !arenaRoomCode) arenaRefreshRoomList();
+    }, 5000);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function hideArenaViewIfOpen() {
+  const el = document.getElementById("arenaView");
+  if (el) el.classList.add("hidden");
+  if (arenaHubPollHandle) { clearInterval(arenaHubPollHandle); arenaHubPollHandle = null; }
+}
+
+function setArenaSize(a, b) {
+  const ea = document.getElementById("arSizeA");
+  const eb = document.getElementById("arSizeB");
+  if (ea) ea.value = a;
+  if (eb) eb.value = b;
+}
+
+function syncArenaCreateUI() {
+  const modeEl = document.querySelector('input[name="arMode"]:checked');
+  const mode = modeEl ? modeEl.value : "team";
+  const box = document.getElementById("arTeamConfigBox");
+  if (box) box.classList.toggle("hidden", mode !== "team");
+}
+
+function renderArenaSubjectCheckboxes() {
+  const box = document.getElementById("arSubjChecks");
+  if (!box) return;
+  const list = ["toan", "vl", "hh", "sinh", "en", "tin"].filter(k => canAccessSubject(k));
+  const icons = { toan: "📐", vl: "⚡", hh: "🧪", sinh: "🧬", en: "🇬🇧", tin: "💻" };
+  box.innerHTML = list.map((k, idx) => {
+    const s = SUBJECTS[k];
+    const mcqCnt = s.bank.filter(q => q.part === 1).length;
+    return `<label class="chk-pill"><input type="checkbox" class="ar-subj-chk" value="${k}" ${idx < 2 ? "checked" : ""}> ${icons[k]} ${s.name} (${mcqCnt} TN)</label>`;
+  }).join("");
+}
+
+// ==================== ROOM CREATION, LISTING & JOINING ====================
+async function arenaRefreshRoomList() {
+  const el = document.getElementById("arenaRoomList");
+  if (!el) return;
+  if (!arenaBaseUrl()) {
+    el.innerHTML = `<div style="text-align:center;color:var(--err);padding:20px">⚠️ Chưa kết nối Firebase Cloud URL nên chưa thể mở phòng Đấu trường trực tuyến.</div>`;
+    return;
+  }
+  const idx = await fbGet("/lop11_arena_index") || {};
+  const rooms = Object.values(idx).filter(r => r && r.code).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  if (!rooms.length) {
+    el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:32px">Chưa có phòng nào đang mở. Hãy tạo phòng mới ở bên trái!</div>`;
+    return;
+  }
+  const isAdm = !!(currentSession && currentSession.isAdmin);
+  const myKey = currentSession ? currentSession.key : "";
+  el.innerHTML = rooms.map(r => {
+    const stMap = { waiting: `<span class="adm-tag ok">Đang chờ</span>`, playing: `<span class="adm-tag adm">⚔️ Đang đấu</span>`, finished: `<span class="adm-tag wait">Đã xong</span>` };
+    const modeLbl = r.mode === "team" ? `⚔️ ${r.sizeA}v${r.sizeB}` : `🏆 Bảng thành tích`;
+    const subjsTxt = (r.subjects || []).map(k => (SUBJECTS[k] ? SUBJECTS[k].badge : k)).join(" + ");
+    const canDel = isAdm || r.hostKey === myKey;
+    return `
+      <div class="room-row">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="room-code-badge">${r.code}</span>
+            ${stMap[r.status] || ""}
+            <span class="pill">${modeLbl}</span>
+            <span class="pill">👥 ${r.playerCount || 0}${r.mode === "team" ? "/" + (r.sizeA + r.sizeB) : ""}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted)">
+            Chủ phòng: <b>${r.hostName}</b> • Môn: <b>${subjsTxt}</b> (${r.orderMode === "shuffle" ? "Trộn" : "Lần lượt"})
+          </div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-primary" onclick="arenaJoinRoom('${r.code}')">Vào phòng →</button>
+          ${canDel ? `<button class="btn btn-sm" style="color:var(--err)" title="Xóa phòng" onclick="arenaDeleteRoom('${r.code}')">🗑️</button>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+async function arenaCreateRoom() {
+  if (!currentSession) { alert("Vui lòng đăng nhập trước!"); return; }
+  if (!arenaBaseUrl()) { alert("Cần kết nối Firebase Cloud để tạo phòng trực tuyến!"); return; }
+
+  const mode = (document.querySelector('input[name="arMode"]:checked') || {}).value || "team";
+  const sizeA = Math.max(1, Math.min(20, parseInt((document.getElementById("arSizeA") || {}).value, 10) || 2));
+  const sizeB = Math.max(1, Math.min(20, parseInt((document.getElementById("arSizeB") || {}).value, 10) || 2));
+  const secPerQ = parseInt((document.getElementById("arSecPerQ") || {}).value, 10) || 30;
+  const perSubj = parseInt((document.getElementById("arPerSubj") || {}).value, 10) || 6;
+  const orderMode = (document.querySelector('input[name="arOrder"]:checked') || {}).value || "shuffle";
+  const hostPlays = !!(document.getElementById("arHostPlays") || {}).checked;
+  const selectedSubjs = Array.from(document.querySelectorAll(".ar-subj-chk:checked")).map(c => c.value);
+
+  if (!selectedSubjs.length) { alert("Vui lòng tích chọn ít nhất 1 môn học!"); return; }
+
+  const seed = Math.floor(100000 + Math.random() * 900000);
+  const code = String(seed);
+  const qList = buildArenaQuestionList(selectedSubjs, perSubj, orderMode, seed);
+  if (!qList.length) { alert("Không tìm thấy câu hỏi phù hợp!"); return; }
+
+  const players = {};
+  if (hostPlays) {
+    players[currentSession.key] = {
+      key: currentSession.key, name: currentSession.name,
+      joinedAt: Date.now(), score: 0, correct: 0, done: 0, streak: 0, bestStreak: 0, finishedMs: 0, micOn: false
+    };
+  }
+  const spectators = {};
+  if (!hostPlays) {
+    spectators[currentSession.key] = { key: currentSession.key, name: currentSession.name, isHost: true, micOn: false };
+  }
+
+  const roomObj = {
+    code,
+    mode,
+    status: "waiting",
+    hostKey: currentSession.key,
+    hostName: currentSession.name,
+    hostPlays,
+    sizeA, sizeB, secPerQ,
+    subjects: selectedSubjs,
+    perSubj, orderMode,
+    seed,
+    questions: qList,
+    players,
+    spectators,
+    teamA: [], teamB: [],
+    turnIdx: 0,
+    turnStartedAt: 0,
+    turnReveal: null,
+    answers: {},
+    scores: { A: 0, B: 0 },
+    streaks: { A: 0, B: 0 },
+    bestStreaks: { A: 0, B: 0 },
+    createdAtMs: Date.now()
+  };
+
+  const indexObj = {
+    code, mode, status: "waiting",
+    hostKey: currentSession.key, hostName: currentSession.name,
+    sizeA, sizeB, subjects: selectedSubjs, orderMode,
+    playerCount: Object.keys(players).length,
+    createdAtMs: roomObj.createdAtMs
+  };
+
+  const ok = await fbPut("/lop11_arena/" + code, roomObj);
+  if (!ok) { alert("Không tạo được phòng trên Firebase. Vui lòng kiểm tra mạng!"); return; }
+  await fbPut("/lop11_arena_index/" + code, indexObj);
+  showToast(`⚔️ Đã tạo phòng ${code}! Gửi mã 6 số này cho bạn bè vào nhé.`);
+  await arenaJoinRoom(code);
+}
+
+async function arenaJoinByCode() {
+  const code = ((document.getElementById("arenaJoinCode") || {}).value || "").replace(/\D/g, "").trim();
+  if (code.length !== 6) { alert("Vui lòng nhập đủ mã phòng gồm 6 chữ số!"); return; }
+  await arenaJoinRoom(code);
+}
+
+async function arenaJoinRoom(code) {
+  if (!currentSession) { alert("Vui lòng đăng nhập trước!"); return; }
+  const room = await fbGet("/lop11_arena/" + code);
+  if (!room || !room.code) {
+    alert(`Không tìm thấy phòng có mã ${code}! Hãy kiểm tra lại mã 6 số.`);
+    return;
+  }
+
+  // Check tin học access if room includes tin
+  if ((room.subjects || []).includes("tin") && !canAccessSubject("tin")) {
+    alert("🔒 Phòng này có chứa môn Tin học 11 (chỉ dành riêng cho tài khoản được cấp quyền).");
+    return;
+  }
+
+  const myKey = currentSession.key;
+  const players = room.players || {};
+  const spectators = room.spectators || {};
+  const alreadyPlayer = !!players[myKey];
+  const alreadySpec = !!spectators[myKey];
+  const isHostSpec = (room.hostKey === myKey && !room.hostPlays);
+
+  if (!alreadyPlayer && !alreadySpec) {
+    const maxP = room.mode === "team" ? (room.sizeA + room.sizeB) : 999;
+    const canJoinAsPlayer = !isHostSpec && room.status === "waiting" && Object.keys(players).length < maxP;
+    if (canJoinAsPlayer) {
+      players[myKey] = {
+        key: myKey, name: currentSession.name,
+        joinedAt: Date.now(), score: 0, correct: 0, done: 0, streak: 0, bestStreak: 0, finishedMs: 0, micOn: false
+      };
+      await fbPut(`/lop11_arena/${code}/players/${myKey}`, players[myKey]);
+      await fbPatch(`/lop11_arena_index/${code}`, { playerCount: Object.keys(players).length });
+    } else if (room.mode === "leaderboard" && room.status === "playing") {
+      // Late joiners in leaderboard mode can still play!
+      players[myKey] = {
+        key: myKey, name: currentSession.name,
+        joinedAt: Date.now(), score: 0, correct: 0, done: 0, streak: 0, bestStreak: 0, finishedMs: 0, micOn: false
+      };
+      await fbPut(`/lop11_arena/${code}/players/${myKey}`, players[myKey]);
+      await fbPatch(`/lop11_arena_index/${code}`, { playerCount: Object.keys(players).length });
+    } else {
+      spectators[myKey] = { key: myKey, name: currentSession.name, isHost: room.hostKey === myKey, micOn: false };
+      await fbPut(`/lop11_arena/${code}/spectators/${myKey}`, spectators[myKey]);
+    }
+  }
+
+  arenaRoomCode = code;
+  arenaRoomData = await fbGet("/lop11_arena/" + code);
+  arenaLastRenderedSig = "";
+  lbPlayIdx = 0; lbAnswered = {};
+
+  document.getElementById("arenaHub").classList.add("hidden");
+  document.getElementById("arenaRoomStage").classList.remove("hidden");
+  startArenaSyncLoop();
+  renderArenaRoom();
+}
+
+async function arenaLeaveRoom(keepOpenForAdmin) {
+  stopArenaVoiceAll();
+  if (arenaPollHandle) { clearInterval(arenaPollHandle); arenaPollHandle = null; }
+  if (arenaTurnTickHandle) { clearInterval(arenaTurnTickHandle); arenaTurnTickHandle = null; }
+  if (arenaRoomCode && arenaRoomData && currentSession && !keepOpenForAdmin) {
+    const myKey = currentSession.key;
+    if (arenaRoomData.status === "waiting" && arenaRoomData.players && arenaRoomData.players[myKey]) {
+      await fbDelete(`/lop11_arena/${arenaRoomCode}/players/${myKey}`);
+      const cnt = Math.max(0, Object.keys(arenaRoomData.players).length - 1);
+      await fbPatch(`/lop11_arena_index/${arenaRoomCode}`, { playerCount: cnt });
+    }
+    if (arenaRoomData.spectators && arenaRoomData.spectators[myKey]) {
+      await fbDelete(`/lop11_arena/${arenaRoomCode}/spectators/${myKey}`);
+    }
+  }
+  arenaRoomCode = null;
+  arenaRoomData = null;
+  arenaLastRenderedSig = "";
+  document.getElementById("arenaRoomStage").classList.add("hidden");
+  document.getElementById("arenaHub").classList.remove("hidden");
+  arenaRefreshRoomList();
+}
+
+async function arenaDeleteRoom(code) {
+  if (!confirm(`Xóa hoàn toàn phòng ${code}?`)) return;
+  if (arenaRoomCode === code) await arenaLeaveRoom(true);
+  await fbDelete("/lop11_arena/" + code);
+  await fbDelete("/lop11_arena_index/" + code);
+  await fbDelete("/lop11_arena_rtc/" + code);
+  showToast(`🗑️ Đã xóa phòng ${code}.`);
+  arenaRefreshRoomList();
+}
+
+function startArenaSyncLoop() {
+  if (arenaPollHandle) clearInterval(arenaPollHandle);
+  if (arenaTurnTickHandle) clearInterval(arenaTurnTickHandle);
+
+  arenaPollHandle = setInterval(async () => {
+    if (!arenaRoomCode || currentView !== "arena") return;
+    const latest = await fbGet("/lop11_arena/" + arenaRoomCode);
+    if (!latest) {
+      showToast("Phòng đã được chủ phòng đóng.");
+      arenaLeaveRoom(true);
+      return;
+    }
+    arenaRoomData = latest;
+    // Auto-advance turn when timer expired (host or active player triggers safely)
+    checkArenaTurnTimeout();
+    // Keep WebRTC mesh & voice isolation strictly synced!
+    syncArenaVoicePeers();
+    updateVoiceIsolation();
+    renderArenaRoom();
+  }, 1100);
+
+  arenaTurnTickHandle = setInterval(() => {
+    updateArenaTurnTimerUI();
+  }, 300);
+}
+
+// ==================== START MATCH & RANDOM TEAM SPLIT ====================
+async function arenaShuffleAndStart() {
+  const r = arenaRoomData;
+  if (!r || !currentSession) return;
+  if (r.hostKey !== currentSession.key && !currentSession.isAdmin) return;
+  const pKeys = Object.keys(r.players || {});
+  if (r.mode === "team") {
+    if (pKeys.length < 2) { alert("Cần ít nhất 2 người tham gia trong phòng để chia 2 đội thi đấu!"); return; }
+    const { teamA, teamB } = splitRandomTeams(pKeys, r.sizeA, r.sizeB, Date.now());
+    await fbPatch("/lop11_arena/" + r.code, {
+      status: "playing",
+      teamA, teamB,
+      turnIdx: 0,
+      turnStartedAt: Date.now(),
+      turnReveal: null,
+      scores: { A: 0, B: 0 },
+      streaks: { A: 0, B: 0 },
+      bestStreaks: { A: 0, B: 0 },
+      answers: {}
+    });
+    await fbPatch("/lop11_arena_index/" + r.code, { status: "playing", playerCount: pKeys.length });
+    showToast("🎲 Đã chia 2 đội ngẫu nhiên & bắt đầu trận đấu!");
+  } else {
+    if (pKeys.length < 1) { alert("Chưa có người chơi nào trong phòng!"); return; }
+    await fbPatch("/lop11_arena/" + r.code, {
+      status: "playing",
+      turnStartedAt: Date.now()
+    });
+    await fbPatch("/lop11_arena_index/" + r.code, { status: "playing", playerCount: pKeys.length });
+    showToast("🏆 Đã bắt đầu Sân chơi Bảng thành tích!");
+  }
+}
+
+async function arenaHostJoinToggle() {
+  const r = arenaRoomData;
+  if (!r || !currentSession || r.status !== "waiting") return;
+  const myKey = currentSession.key;
+  const inP = !!(r.players && r.players[myKey]);
+  if (inP) {
+    await fbDelete(`/lop11_arena/${r.code}/players/${myKey}`);
+    await fbPut(`/lop11_arena/${r.code}/spectators/${myKey}`, { key: myKey, name: currentSession.name, isHost: true, micOn: rtcMicEnabled });
+  } else {
+    await fbDelete(`/lop11_arena/${r.code}/spectators/${myKey}`);
+    await fbPut(`/lop11_arena/${r.code}/players/${myKey}`, {
+      key: myKey, name: currentSession.name, joinedAt: Date.now(), score: 0, correct: 0, done: 0, streak: 0, bestStreak: 0, finishedMs: 0, micOn: rtcMicEnabled
+    });
+  }
+  const latest = await fbGet("/lop11_arena/" + r.code);
+  if (latest) {
+    arenaRoomData = latest;
+    await fbPatch(`/lop11_arena_index/${r.code}`, { playerCount: Object.keys(latest.players || {}).length });
+    renderArenaRoom();
+  }
+}
+
+// ==================== ANSWERING & TURN ADVANCEMENT ====================
+function lookupArenaQuestion(ref) {
+  if (!ref) return null;
+  const s = SUBJECTS[ref.subj];
+  if (!s) return null;
+  return s.bank.find(q => q.id === ref.qid) || null;
+}
+
+async function arenaSubmitTeamAnswer(optIdx) {
+  const r = arenaRoomData;
+  if (!r || r.status !== "playing" || r.mode !== "team" || r.turnReveal || arenaAdvancingLock) return;
+  const turn = getTurnInfo(r.teamA, r.teamB, r.turnIdx);
+  const myKey = currentSession ? currentSession.key : "";
+  if (turn.playerKey !== myKey && optIdx !== -1) return;
+
+  arenaAdvancingLock = true;
+  const ref = r.questions[r.turnIdx];
+  const q = lookupArenaQuestion(ref);
+  const ok = (optIdx >= 0 && q && optIdx === q.ans);
+
+  const newStreaks = { A: (r.streaks && r.streaks.A) || 0, B: (r.streaks && r.streaks.B) || 0 };
+  const newBestStreaks = { A: (r.bestStreaks && r.bestStreaks.A) || 0, B: (r.bestStreaks && r.bestStreaks.B) || 0 };
+  const prevTeamTier = getStreakTier(newStreaks[turn.team]).tier;
+
+  if (ok) {
+    newStreaks[turn.team] += 1;
+    if (newStreaks[turn.team] > newBestStreaks[turn.team]) newBestStreaks[turn.team] = newStreaks[turn.team];
+  } else {
+    newStreaks[turn.team] = 0;
+  }
+  const curTeamTier = getStreakTier(newStreaks[turn.team]);
+  const bonusPts = ok ? curTeamTier.bonus : 0;
+  const pts = ok ? (100 + bonusPts) : 0;
+  const milestoneUp = ok && curTeamTier.tier > prevTeamTier && curTeamTier.tier >= 3;
+
+  const newScores = { A: (r.scores && r.scores.A) || 0, B: (r.scores && r.scores.B) || 0 };
+  newScores[turn.team] += pts;
+
+  const pObj = (r.players && r.players[turn.playerKey]) || { score: 0, correct: 0, done: 0, streak: 0, bestStreak: 0 };
+  const pNewScore = (pObj.score || 0) + pts;
+  const pNewCorrect = (pObj.correct || 0) + (ok ? 1 : 0);
+  const pNewDone = (pObj.done || 0) + 1;
+  const pNewStreak = ok ? ((pObj.streak || 0) + 1) : 0;
+  const pNewBestStreak = Math.max(pObj.bestStreak || 0, pNewStreak);
+
+  const reveal = {
+    qIdx: r.turnIdx,
+    playerKey: turn.playerKey,
+    playerName: pObj.name || turn.playerKey,
+    team: turn.team,
+    chosen: optIdx,
+    correctAns: q ? q.ans : -1,
+    ok, pts, bonusPts,
+    teamStreak: newStreaks[turn.team],
+    milestoneName: milestoneUp ? curTeamTier.name : "",
+    at: Date.now()
+  };
+
+  playTone(ok);
+  await fbPatch(`/lop11_arena/${r.code}`, { scores: newScores, streaks: newStreaks, bestStreaks: newBestStreaks, turnReveal: reveal });
+  await fbPatch(`/lop11_arena/${r.code}/players/${turn.playerKey}`, {
+    score: pNewScore, correct: pNewCorrect, done: pNewDone, streak: pNewStreak, bestStreak: pNewBestStreak
+  });
+
+  // Advance to next question after 2.4s reveal
+  setTimeout(async () => {
+    await arenaAdvanceTurn(r.code, r.turnIdx);
+    arenaAdvancingLock = false;
+  }, 2400);
+}
+
+async function arenaAdvanceTurn(code, fromIdx) {
+  const latest = await fbGet("/lop11_arena/" + code);
+  if (!latest || latest.status !== "playing" || latest.turnIdx !== fromIdx) return;
+  const nextIdx = fromIdx + 1;
+  if (nextIdx >= (latest.questions || []).length) {
+    await fbPatch("/lop11_arena/" + code, { status: "finished", turnReveal: null });
+    await fbPatch("/lop11_arena_index/" + code, { status: "finished" });
+  } else {
+    await fbPatch("/lop11_arena/" + code, {
+      turnIdx: nextIdx,
+      turnStartedAt: Date.now(),
+      turnReveal: null
+    });
+  }
+}
+
+function checkArenaTurnTimeout() {
+  const r = arenaRoomData;
+  if (!r || r.status !== "playing" || r.mode !== "team" || !r.turnStartedAt || arenaAdvancingLock) return;
+  const myKey = currentSession ? currentSession.key : "";
+  const turn = getTurnInfo(r.teamA, r.teamB, r.turnIdx);
+  const canDrive = (myKey === turn.playerKey || myKey === r.hostKey || (currentSession && currentSession.isAdmin));
+  if (!canDrive) return;
+
+  if (r.turnReveal) {
+    if (Date.now() - (r.turnReveal.at || 0) > 3200) {
+      arenaAdvanceTurn(r.code, r.turnIdx);
+    }
+    return;
+  }
+  const elapsed = (Date.now() - r.turnStartedAt) / 1000;
+  if (elapsed >= (r.secPerQ || 30) + 1) {
+    arenaSubmitTeamAnswer(-1);
+  }
+}
+
+function updateArenaTurnTimerUI() {
+  const el = document.getElementById("arenaTurnTimer");
+  const r = arenaRoomData;
+  if (!el || !r || r.status !== "playing" || r.mode !== "team") return;
+  if (r.turnReveal) { el.textContent = "Đang chuyển..."; el.classList.remove("low"); return; }
+  const rem = Math.max(0, Math.ceil((r.secPerQ || 30) - (Date.now() - (r.turnStartedAt || Date.now())) / 1000));
+  el.textContent = rem + "s";
+  el.classList.toggle("low", rem <= 5);
+}
+
+// Leaderboard mode answering
+async function arenaSubmitLbAnswer(optIdx) {
+  const r = arenaRoomData;
+  if (!r || !currentSession || r.mode !== "leaderboard") return;
+  const myKey = currentSession.key;
+  if (!r.players || !r.players[myKey]) return;
+  if (lbAnswered[lbPlayIdx] !== undefined) return;
+  const ref = r.questions[lbPlayIdx];
+  const q = lookupArenaQuestion(ref);
+  if (!q) return;
+  const ok = (optIdx === q.ans);
+  lbAnswered[lbPlayIdx] = { chosen: optIdx, ok };
+  playTone(ok);
+
+  const curP = r.players[myKey];
+  const doneCnt = Object.keys(lbAnswered).length;
+  const correctCnt = Object.values(lbAnswered).filter(x => x.ok).length;
+  const newStreak = ok ? ((curP.streak || 0) + 1) : 0;
+  const newBestStreak = Math.max(curP.bestStreak || 0, newStreak);
+  const addPts = ok ? (100 + getStreakTier(newStreak).bonus) : 0;
+  const newScore = (curP.score || 0) + addPts;
+  const finMs = doneCnt >= r.questions.length ? (Date.now() - (r.turnStartedAt || Date.now())) : 0;
+
+  await fbPatch(`/lop11_arena/${r.code}/players/${myKey}`, {
+    score: newScore, correct: correctCnt, done: doneCnt, streak: newStreak, bestStreak: newBestStreak, finishedMs: finMs
+  });
+  arenaLastRenderedSig = "";
+  renderArenaRoom();
+}
+
+function arenaLbNext() {
+  if (!arenaRoomData) return;
+  if (lbPlayIdx < arenaRoomData.questions.length - 1) {
+    lbPlayIdx++;
+    arenaLastRenderedSig = "";
+    renderArenaRoom();
+  }
+}
+
+// ==================== WEBRTC VOICE CHAT + DOUBLE-LAYER ANTI-COACHING ====================
+async function toggleArenaMic() {
+  if (!arenaRoomCode || !currentSession) return;
+  if (!rtcMicEnabled) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert("Trình duyệt không hỗ trợ Micro (cần mở qua HTTPS như GitHub Pages để bật mic).");
+      return;
+    }
+    try {
+      rtcLocalStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      rtcMicEnabled = true;
+      await setMyMicFlag(true);
+      startRtcSignalPolling();
+      syncArenaVoicePeers();
+      updateVoiceIsolation();
+      showToast("🎤 Đã bật Micro! Mọi người trong phòng (trừ người đang làm bài) có thể nghe bạn nói.");
+    } catch(err) {
+      alert("Không thể mở Micro! Hãy cấp quyền Microphone cho trình duyệt rồi thử lại.");
+    }
+  } else {
+    if (rtcLocalStream) {
+      rtcLocalStream.getTracks().forEach(t => t.stop());
+      rtcLocalStream = null;
+    }
+    rtcMicEnabled = false;
+    await setMyMicFlag(false);
+    Object.values(rtcPeers).forEach(p => {
+      try {
+        p.pc.getSenders().forEach(s => { if (s.track && s.track.kind === "audio") s.replaceTrack(null).catch(()=>{}); });
+      } catch(e) {}
+    });
+    showToast("🔇 Đã tắt Micro.");
+  }
+  arenaLastRenderedSig = "";
+  renderArenaRoom();
+}
+
+async function setMyMicFlag(on) {
+  if (!arenaRoomCode || !arenaRoomData || !currentSession) return;
+  const k = currentSession.key;
+  if (arenaRoomData.players && arenaRoomData.players[k]) {
+    await fbPatch(`/lop11_arena/${arenaRoomCode}/players/${k}`, { micOn: on });
+  } else if (arenaRoomData.spectators && arenaRoomData.spectators[k]) {
+    await fbPatch(`/lop11_arena/${arenaRoomCode}/spectators/${k}`, { micOn: on });
+  }
+}
+
+function getAllRoomParticipantKeys(r) {
+  const s = new Set();
+  Object.keys(r.players || {}).forEach(k => s.add(k));
+  Object.keys(r.spectators || {}).forEach(k => s.add(k));
+  return Array.from(s);
+}
+
+function ensurePeerConnection(peerKey) {
+  if (rtcPeers[peerKey]) return rtcPeers[peerKey];
+  if (typeof RTCPeerConnection !== "function") return null;
+  const pc = new RTCPeerConnection(RTC_CONFIG);
+  const audioEl = document.createElement("audio");
+  audioEl.autoplay = true;
+  audioEl.playsInline = true;
+  const sink = document.getElementById("arenaAudioSink");
+  if (sink) sink.appendChild(audioEl);
+
+  const entry = { pc, audioEl, offered: false };
+  rtcPeers[peerKey] = entry;
+
+  if (rtcLocalStream) {
+    rtcLocalStream.getAudioTracks().forEach(track => pc.addTrack(track, rtcLocalStream));
+  } else {
+    pc.addTransceiver("audio", { direction: "recvonly" });
+  }
+
+  pc.ontrack = (ev) => {
+    if (ev.streams && ev.streams[0]) {
+      audioEl.srcObject = ev.streams[0];
+      audioEl.play().catch(() => {});
+      updateVoiceIsolation();
+    }
+  };
+
+  pc.onicecandidate = (ev) => {
+    if (ev.candidate && arenaRoomCode && currentSession) {
+      const id = "ice_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      fbPut(`/lop11_arena_rtc/${arenaRoomCode}/${peerKey}/${id}`, {
+        from: currentSession.key, type: "ice", candidate: ev.candidate.toJSON()
+      });
+    }
+  };
+
+  return entry;
+}
+
+function syncArenaVoicePeers() {
+  const r = arenaRoomData;
+  if (!r || !currentSession) return;
+  const myKey = currentSession.key;
+  const allKeys = getAllRoomParticipantKeys(r);
+  const anyMic = Object.values(r.players || {}).some(p => p.micOn) || Object.values(r.spectators || {}).some(p => p.micOn) || rtcMicEnabled;
+  if (!anyMic) return;
+
+  startRtcSignalPolling();
+  allKeys.forEach(async (pk) => {
+    if (pk === myKey) return;
+    const entry = ensurePeerConnection(pk);
+    if (!entry) return;
+    // Update outgoing audio track if we turned mic on after peer was created
+    if (rtcLocalStream && rtcMicEnabled) {
+      const track = rtcLocalStream.getAudioTracks()[0];
+      const hasSender = entry.pc.getSenders().some(s => s.track && s.track.kind === "audio");
+      if (track && !hasSender) {
+        try {
+          const emptySender = entry.pc.getSenders().find(s => !s.track);
+          if (emptySender) await emptySender.replaceTrack(track);
+          else entry.pc.addTrack(track, rtcLocalStream);
+        } catch(e) {}
+      }
+    }
+    // Deterministic initiator: smaller key sends offer
+    if (myKey < pk && !entry.offered && entry.pc.signalingState === "stable") {
+      entry.offered = true;
+      try {
+        const offer = await entry.pc.createOffer({ offerToReceiveAudio: true });
+        await entry.pc.setLocalDescription(offer);
+        const id = "off_" + Date.now();
+        await fbPut(`/lop11_arena_rtc/${arenaRoomCode}/${pk}/${id}`, {
+          from: myKey, type: "offer", sdp: offer.sdp
+        });
+      } catch(e) { entry.offered = false; }
+    }
+  });
+}
+
+function startRtcSignalPolling() {
+  if (rtcSignalPollHandle) return;
+  rtcSignalPollHandle = setInterval(async () => {
+    if (!arenaRoomCode || !currentSession) return;
+    const myKey = currentSession.key;
+    const inbox = await fbGet(`/lop11_arena_rtc/${arenaRoomCode}/${myKey}`);
+    if (!inbox || typeof inbox !== "object") return;
+    for (const [sigId, msg] of Object.entries(inbox)) {
+      if (rtcProcessedSignals.has(sigId) || !msg || !msg.from) continue;
+      rtcProcessedSignals.add(sigId);
+      const entry = ensurePeerConnection(msg.from);
+      if (!entry) continue;
+      try {
+        if (msg.type === "offer") {
+          await entry.pc.setRemoteDescription({ type: "offer", sdp: msg.sdp });
+          const ans = await entry.pc.createAnswer();
+          await entry.pc.setLocalDescription(ans);
+          await fbPut(`/lop11_arena_rtc/${arenaRoomCode}/${msg.from}/ans_${Date.now()}`, {
+            from: myKey, type: "answer", sdp: ans.sdp
+          });
+        } else if (msg.type === "answer" && entry.pc.signalingState === "have-local-offer") {
+          await entry.pc.setRemoteDescription({ type: "answer", sdp: msg.sdp });
+        } else if (msg.type === "ice" && msg.candidate) {
+          await entry.pc.addIceCandidate(msg.candidate);
+        }
+      } catch(e) {}
+      fbDelete(`/lop11_arena_rtc/${arenaRoomCode}/${myKey}/${sigId}`);
+    }
+    updateVoiceIsolation();
+  }, 1000);
+}
+
+function updateVoiceIsolation() {
+  const r = arenaRoomData;
+  if (!r || !currentSession) return;
+  const myKey = currentSession.key;
+  const activeKey = (r.status === "playing" && r.mode === "team" && !r.turnReveal)
+    ? getTurnInfo(r.teamA, r.teamB, r.turnIdx).playerKey
+    : null;
+  const myTrack = (rtcLocalStream && rtcMicEnabled) ? rtcLocalStream.getAudioTracks()[0] : null;
+
+  Object.entries(rtcPeers).forEach(([peerKey, entry]) => {
+    const pol = computeVoicePolicy(r.status, r.mode, activeKey, myKey, peerKey);
+    // Layer 1: Receiver mute on <audio>
+    if (entry.audioEl) {
+      entry.audioEl.muted = !pol.allowHearPeer;
+      entry.audioEl.volume = pol.allowHearPeer ? 1.0 : 0.0;
+    }
+    // Layer 2: Sender track block (no audio packets leave sender to active player!)
+    try {
+      const targetTrack = pol.allowSendToPeer ? myTrack : null;
+      entry.pc.getSenders().forEach(s => {
+        if (s.track !== targetTrack && (!s.track || s.track.kind === "audio")) {
+          s.replaceTrack(targetTrack).catch(() => {});
+        }
+      });
+    } catch(e) {}
+  });
+}
+
+function stopArenaVoiceAll() {
+  if (rtcSignalPollHandle) { clearInterval(rtcSignalPollHandle); rtcSignalPollHandle = null; }
+  if (rtcLocalStream) { rtcLocalStream.getTracks().forEach(t => t.stop()); rtcLocalStream = null; }
+  rtcMicEnabled = false;
+  Object.values(rtcPeers).forEach(entry => {
+    try { entry.pc.close(); } catch(e) {}
+    try { if (entry.audioEl) entry.audioEl.remove(); } catch(e) {}
+  });
+  rtcPeers = {};
+  rtcProcessedSignals.clear();
+}
+
+// ==================== RENDER ARENA ROOM STAGE ====================
+function renderArenaRoom() {
+  const stage = document.getElementById("arenaRoomStage");
+  const r = arenaRoomData;
+  if (!stage || !r || !currentSession) return;
+
+  const myKey = currentSession.key;
+  const isHost = (r.hostKey === myKey || currentSession.isAdmin);
+  const sig = JSON.stringify({
+    st: r.status, ti: r.turnIdx, rev: r.turnReveal, sc: r.scores, strk: r.streaks,
+    p: Object.values(r.players || {}).map(x => [x.key, x.score, x.done, x.streak, x.micOn]),
+    sp: Object.keys(r.spectators || {}),
+    tA: r.teamA, tB: r.teamB, mic: rtcMicEnabled, lbIdx: lbPlayIdx, lbA: lbAnswered[lbPlayIdx]
+  });
+  if (sig === arenaLastRenderedSig) return;
+  arenaLastRenderedSig = sig;
+
+  const subjsTxt = (r.subjects || []).map(k => SUBJECTS[k] ? SUBJECTS[k].name : k).join(" • ");
+  const activeKey = (r.status === "playing" && r.mode === "team" && !r.turnReveal)
+    ? getTurnInfo(r.teamA, r.teamB, r.turnIdx).playerKey : null;
+  const isMeActive = (activeKey === myKey);
+
+  // Voice status bar HTML
+  let voiceCls = "voice-bar";
+  let voiceMsg = "🎙️ Kênh thoại Đấu trường — Bật Mic để nói chuyện trực tiếp với cả 2 đội.";
+  if (r.status === "playing" && r.mode === "team" && activeKey) {
+    if (isMeActive) {
+      voiceCls += " voice-locked";
+      voiceMsg = "🔇 <b>ĐẾN LƯỢT BẠN LÀM BÀI:</b> Hệ thống đã tự động khóa âm thanh từ tất cả mọi người (chống nhắc đáp án)!";
+    } else {
+      voiceCls += " voice-open";
+      const actName = (r.players && r.players[activeKey] && r.players[activeKey].name) || "";
+      voiceMsg = `🗣️ <b>Kênh thoại đang mở cho những người không làm bài:</b> Bạn có thể nói chuyện tự do — <b>${actName}</b> đang làm bài sẽ KHÔNG nghe thấy!`;
+    }
+  }
+  const micList = [
+    ...Object.values(r.players || {}).filter(p => p.micOn).map(p => p.name),
+    ...Object.values(r.spectators || {}).filter(p => p.micOn).map(p => p.name)
+  ];
+  const voiceHtml = `
+    <div class="${voiceCls}">
+      <div style="font-size:13.2px;line-height:1.45">
+        ${voiceMsg}
+        ${micList.length ? `<div style="font-size:12px;margin-top:3px;opacity:.85">Đang bật mic: <b>${micList.join(", ")}</b></div>` : ""}
+      </div>
+      <button class="btn ${rtcMicEnabled ? (isMeActive ? 'mic-btn-muted' : 'mic-btn-on') : ''}" onclick="toggleArenaMic()">
+        ${rtcMicEnabled ? (isMeActive ? "🔇 Mic tạm khóa (đang làm bài)" : "🎤 Đang mở Mic (Bấm để tắt)") : "🎤 Mở Mic nói chuyện"}
+      </button>
+    </div>`;
+
+  // Header bar of room
+  const headHtml = `
+    <div class="arena-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="big-code-box" title="Mã phòng 6 chữ số">${r.code}</div>
+        <div>
+          <div style="font-size:15.5px;font-weight:800;color:var(--text)">
+            ${r.mode === "team" ? `⚔️ Đấu đội luân phiên (${r.sizeA} vs ${r.sizeB})` : "🏆 Sân chơi Tập thể — Bảng thành tích"}
+          </div>
+          <div style="font-size:12.8px;color:var(--muted)">
+            Chủ phòng: <b>${r.hostName}</b> • Môn: <b>${subjsTxt}</b> • ${(r.questions||[]).length} câu (${r.orderMode === "shuffle" ? "Trộn môn" : "Hết môn tự chuyển"})
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-soft" onclick="navigator.clipboard && navigator.clipboard.writeText('${r.code}'); showToast('📋 Đã copy mã phòng ${r.code}!')">📋 Copy mã</button>
+        ${isHost ? `<button class="btn btn-sm" onclick="arenaLeaveRoom(true)">📋 Tạo / Xem phòng khác</button>` : ""}
+        ${isHost ? `<button class="btn btn-sm" style="color:var(--err)" onclick="arenaDeleteRoom('${r.code}')">🗑️ Đóng phòng</button>` : ""}
+        <button class="btn btn-sm" onclick="arenaLeaveRoom(false)">← Rời phòng</button>
+      </div>
+    </div>`;
+
+  // ===== CASE 1: WAITING LOBBY =====
+  if (r.status === "waiting") {
+    const pArr = Object.values(r.players || {});
+    const spArr = Object.values(r.spectators || {});
+    const maxP = r.mode === "team" ? (r.sizeA + r.sizeB) : 999;
+    const isFull = r.mode === "team" && pArr.length >= maxP;
+    const iAmInP = !!(r.players && r.players[myKey]);
+
+    stage.innerHTML = headHtml + voiceHtml + `
+      <div class="arena-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <div>
+            <h3 style="font-size:16.5px;font-weight:800">👥 Phòng chờ (${pArr.length}${r.mode === "team" ? " / " + maxP : ""} người chơi) ${isFull ? '<span class="adm-tag ok">✓ Đã đủ người!</span>' : ''}</h3>
+            <p style="font-size:13px;color:var(--muted)">Khi bấm Bắt đầu, hệ thống sẽ tự động <b>tách ngẫu nhiên thành 2 đội</b> và luân phiên từng câu hỏi không trùng lặp.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${isHost ? `<button class="btn btn-sm" onclick="arenaHostJoinToggle()">${iAmInP ? "👁️ Chuyển sang làm Trọng tài" : "🎮 Tham gia làm người chơi"}</button>` : ""}
+            ${isHost ? `<button class="btn btn-primary" onclick="arenaShuffleAndStart()">${r.mode === "team" ? "🎲 Chia 2 đội ngẫu nhiên &amp; Bắt đầu" : "🚀 Bắt đầu Sân chơi"}</button>` : `<span class="pill pill-blue">⏳ Chờ chủ phòng ${r.hostName} bắt đầu...</span>`}
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px">
+          ${pArr.map((p, i) => `<div class="team-member"><span><b>${i+1}.</b> ${p.name} ${p.key === r.hostKey ? '👑' : ''}</span><span>${p.micOn ? '🎤' : ''}</span></div>`).join("") || `<div style="color:var(--muted)">Chưa có người chơi nào.</div>`}
+        </div>
+        ${spArr.length ? `<div style="margin-top:12px;font-size:12.8px;color:var(--muted)">👁️ Trọng tài / Quan sát viên: <b>${spArr.map(s => s.name).join(", ")}</b></div>` : ""}
+      </div>`;
+    return;
+  }
+
+  // ===== CASE 2: PLAYING — TEAM TURN-BASED BATTLE =====
+  if (r.status === "playing" && r.mode === "team") {
+    const turn = getTurnInfo(r.teamA, r.teamB, r.turnIdx);
+    const ref = r.questions[r.turnIdx];
+    const q = lookupArenaQuestion(ref);
+    const subjObj = SUBJECTS[ref.subj];
+    const actPlayer = (r.players && r.players[turn.playerKey]) || { name: turn.playerKey };
+    const letters = ["A", "B", "C", "D"];
+
+    // Detect sequential subject switch!
+    const prevRef = r.turnIdx > 0 ? r.questions[r.turnIdx - 1] : null;
+    const justSwitchedSubj = (r.orderMode === "sequential" && prevRef && prevRef.subj !== ref.subj);
+
+    const renderTeamList = (keys, teamId) => keys.map((k, idx) => {
+      const p = (r.players && r.players[k]) || { name: k, score: 0, correct: 0, streak: 0 };
+      const isAct = (turn.playerKey === k);
+      const pBadge = (p.streak || 0) > 0 ? renderStreakBadge(p.streak, true) : "";
+      return `<div class="team-member ${isAct ? 'active-turn' : ''}">
+        <span>${isAct ? '🎯 ' : ''}<b>#${idx+1}</b> ${p.name} ${p.micOn ? (isAct ? '🔇' : '🎤') : ''}</span>
+        <span style="display:inline-flex;align-items:center;gap:6px">${pBadge}<span style="font-weight:800;color:var(--primary)">${p.score || 0} đ</span></span>
+      </div>`;
+    }).join("");
+
+    const rev = r.turnReveal;
+    const optsHtml = q ? `<div class="opts-grid ${q.opts.some(o => o.length > 44) ? 'single-col' : ''}">` +
+      q.opts.map((opt, idx) => {
+        let cls = "opt-item";
+        if (rev) {
+          cls += " locked";
+          if (idx === rev.correctAns) cls += " correct";
+          else if (idx === rev.chosen) cls += " wrong";
+        } else if (!isMeActive) {
+          cls += " locked";
+        }
+        const click = (!rev && isMeActive) ? `onclick="arenaSubmitTeamAnswer(${idx})"` : "";
+        return `<div class="${cls}" ${click}><div class="opt-key">${letters[idx]}</div><div class="opt-text">${opt}</div></div>`;
+      }).join("") + `</div>` : "";
+
+    const imgHtml = (q && q.img && subjObj && subjObj.images && subjObj.images[q.img])
+      ? `<div class="q-img-wrap"><img src="${subjObj.images[q.img]}" alt="Hình minh họa"></div>` : "";
+
+    const revBanner = rev ? `
+      <div class="qz-feedback ${rev.ok ? 'ok' : 'err'}" style="margin-top:12px">
+        <span>${rev.ok
+          ? `✓ CHÍNH XÁC! ${rev.playerName} mang về <b>+${rev.pts}đ</b>${rev.bonusPts ? ` (gồm +${rev.bonusPts}đ thưởng chuỗi)` : ""} cho Đội ${rev.team}! ${rev.milestoneName ? `🎉 <b>LÊN MỐC LỬA ${rev.milestoneName.toUpperCase()} (Chuỗi ${rev.teamStreak})!</b>` : ""}`
+          : (rev.chosen === -1 ? `⏱️ Hết giờ! Đáp án đúng là ${letters[rev.correctAns]} (Đội ${rev.team} mất chuỗi).` : `✕ Chưa đúng! Đáp án đúng là ${letters[rev.correctAns]} (Đội ${rev.team} mất chuỗi).`)} Đang chuyển lượt...</span>
+      </div>` : "";
+
+    const strA = (r.streaks && r.streaks.A) || 0, strB = (r.streaks && r.streaks.B) || 0;
+    const legendHtml = `
+      <div class="streak-legend">
+        <b>🔥 Mốc đổi màu chuỗi (kiểu TikTok):</b>
+        <span class="streak-pill sm streak-t1">🔥 1–2</span>
+        <span class="streak-pill sm streak-t3">🔥 3+ Cam (+20đ)</span>
+        <span class="streak-pill sm streak-t5">🔥 5+ Hồng TikTok (+40đ)</span>
+        <span class="streak-pill sm streak-t7">⚡🔥 7+ Tím Neon (+60đ)</span>
+        <span class="streak-pill sm streak-t10">👑🔥 10+ Vàng Kim (+80đ)</span>
+        <span class="streak-pill sm streak-t15">💎🔥 15+ Cầu vồng (+100đ)</span>
+      </div>`;
+
+    stage.innerHTML = headHtml + voiceHtml + legendHtml + `
+      <div class="team-grid">
+        <div class="team-box team-a">
+          <div class="team-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="color:#1D4ED8">🔵 ĐỘI A (${(r.teamA||[]).length})</span>
+              ${renderStreakBadge(strA, false)}
+            </div>
+            <span class="team-score" style="color:#1D4ED8">${(r.scores && r.scores.A) || 0} đ</span>
+          </div>
+          ${renderTeamList(r.teamA || [], "A")}
+        </div>
+        <div class="team-box team-b">
+          <div class="team-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="color:#0F172A">⚫ ĐỘI B (${(r.teamB||[]).length})</span>
+              ${renderStreakBadge(strB, false)}
+            </div>
+            <span class="team-score" style="color:#0F172A">${(r.scores && r.scores.B) || 0} đ</span>
+          </div>
+          ${renderTeamList(r.teamB || [], "B")}
+        </div>
+      </div>
+
+      <div class="turn-banner ${isMeActive ? 'my-turn' : ''}">
+        <div>
+          <div style="font-size:12.5px;opacity:.9">Câu ${r.turnIdx + 1} / ${r.questions.length} • Lượt của Đội ${turn.team}</div>
+          <div style="font-size:17px;font-weight:800">
+            ${isMeActive ? "🎯 ĐẾN LƯỢT BẠN TRẢ LỜI — HÃY CHỌN ĐÁP ÁN!" : `⏳ Đang là lượt của: ${actPlayer.name} (Đội ${turn.team})`}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="turn-timer" id="arenaTurnTimer">${r.secPerQ}s</div>
+          ${isHost ? `<button class="btn btn-sm" onclick="arenaAdvanceTurn('${r.code}',${r.turnIdx})">⏭️ Bỏ qua câu</button>` : ""}
+        </div>
+      </div>
+
+      ${justSwitchedSubj ? `<div class="auth-msg info" style="display:block">📚 Đã hoàn thành môn trước — Tự động chuyển sang môn: <b>${subjObj.name}</b>!</div>` : ""}
+
+      <div class="arena-card">
+        <div class="arena-subj-banner">📘 Môn: ${subjObj ? subjObj.name : ref.subj} • Câu ${r.turnIdx + 1}/${r.questions.length}</div>
+        <div class="q-stem">${q ? q.q : ""}</div>
+        ${imgHtml}
+        ${optsHtml}
+        ${revBanner}
+      </div>`;
+    updateArenaTurnTimerUI();
+    return;
+  }
+
+  // ===== CASE 3: PLAYING — CLASS LEADERBOARD MODE =====
+  if (r.status === "playing" && r.mode === "leaderboard") {
+    const pArr = Object.values(r.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0) || (a.finishedMs || 9e9) - (b.finishedMs || 9e9));
+    const iAmPlayer = !!(r.players && r.players[myKey]);
+    const ref = r.questions[lbPlayIdx];
+    const q = lookupArenaQuestion(ref);
+    const subjObj = ref ? SUBJECTS[ref.subj] : null;
+    const ansState = lbAnswered[lbPlayIdx];
+    const letters = ["A", "B", "C", "D"];
+
+    let playHtml = "";
+    if (!iAmPlayer) {
+      playHtml = `<div class="arena-card"><h3>👁️ Chế độ Quan sát / Trọng tài</h3><p style="color:var(--muted);margin-top:6px">Bạn đang theo dõi trực tiếp Bảng thành tích của phòng <b>${r.code}</b>. Có thể bấm nút <b>🏁 Kết thúc sân chơi</b> bất cứ lúc nào.</p>${isHost ? `<button class="btn btn-primary" style="margin-top:12px" onclick="fbPatch('/lop11_arena/${r.code}',{status:'finished'});fbPatch('/lop11_arena_index/${r.code}',{status:'finished'})">🏁 Kết thúc &amp; Chốt Bảng thành tích</button>` : ""}</div>`;
+    } else if (Object.keys(lbAnswered).length >= r.questions.length && ansState) {
+      const me = r.players[myKey];
+      playHtml = `<div class="arena-card" style="text-align:center;padding:30px">
+        <div style="font-size:36px">🎉</div>
+        <h2 style="margin:8px 0">Bạn đã hoàn thành ${r.questions.length} câu!</h2>
+        <p style="font-size:16px">Điểm của bạn: <b style="color:var(--primary)">${me.score} điểm</b> (${me.correct}/${r.questions.length} câu đúng)</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px">Theo dõi thứ hạng trực tiếp ở Bảng thành tích bên phải.</p>
+      </div>`;
+    } else if (q) {
+      const optsHtml = `<div class="opts-grid ${q.opts.some(o => o.length > 44) ? 'single-col' : ''}">` +
+        q.opts.map((opt, idx) => {
+          let cls = "opt-item";
+          if (ansState) {
+            cls += " locked";
+            if (idx === q.ans) cls += " correct";
+            else if (idx === ansState.chosen) cls += " wrong";
+          }
+          return `<div class="${cls}" ${ansState ? "" : `onclick="arenaSubmitLbAnswer(${idx})"`}><div class="opt-key">${letters[idx]}</div><div class="opt-text">${opt}</div></div>`;
+        }).join("") + `</div>`;
+      const imgHtml = (q.img && subjObj && subjObj.images && subjObj.images[q.img]) ? `<div class="q-img-wrap"><img src="${subjObj.images[q.img]}" alt="Hình minh họa"></div>` : "";
+      playHtml = `
+        <div class="arena-card">
+          <div class="arena-subj-banner">📘 ${subjObj.name} • Câu ${lbPlayIdx + 1} / ${r.questions.length}</div>
+          <div class="q-stem">${q.q}</div>
+          ${imgHtml}
+          ${optsHtml}
+          ${ansState ? `<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:${ansState.ok?'var(--ok)':'var(--err)'}">${ansState.ok ? '✓ Chính xác (+100đ)!' : '✕ Chưa đúng! Đáp án: ' + letters[q.ans]}</span>${lbPlayIdx < r.questions.length - 1 ? `<button class="btn btn-primary" onclick="arenaLbNext()">Câu tiếp theo →</button>` : ""}</div>` : ""}
+        </div>`;
+    }
+
+    const lbRows = pArr.map((p, i) => `
+      <tr style="${p.key === myKey ? 'background:var(--primary-soft);font-weight:700' : ''}">
+        <td><b>#${i+1}</b></td>
+        <td>${p.name} ${(p.streak||0) > 0 ? renderStreakBadge(p.streak, true) : ""}</td>
+        <td style="color:var(--primary);font-weight:800">${p.score || 0}</td>
+        <td>${p.done || 0}/${r.questions.length}</td>
+      </tr>`).join("");
+
+    stage.innerHTML = headHtml + voiceHtml + `
+      <div class="arena-lb-grid">
+        <div>${playHtml}</div>
+        <div class="arena-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="font-size:15.5px;font-weight:800">🏆 Bảng thành tích trực tiếp</h3>
+            ${isHost ? `<button class="btn btn-sm" onclick="fbPatch('/lop11_arena/${r.code}',{status:'finished'});fbPatch('/lop11_arena_index/${r.code}',{status:'finished'})">🏁 Chốt bảng</button>` : ""}
+          </div>
+          <table class="adm-tbl">
+            <thead><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th><th>Tiến độ</th></tr></thead>
+            <tbody>${lbRows}</tbody>
+          </table>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // ===== CASE 4: FINISHED =====
+  const sA = (r.scores && r.scores.A) || 0, sB = (r.scores && r.scores.B) || 0;
+  const bA = (r.bestStreaks && r.bestStreaks.A) || 0, bB = (r.bestStreaks && r.bestStreaks.B) || 0;
+  let winTxt = "🏆 KẾT QUẢ BẢNG THÀNH TÍCH";
+  if (r.mode === "team") {
+    winTxt = sA > sB ? `🏆 ĐỘI A CHIẾN THẮNG (${sA} – ${sB})!` : (sB > sA ? `🏆 ĐỘI B CHIẾN THẮNG (${sB} – ${sA})!` : `🤝 HÒA NHAU (${sA} – ${sB})!`);
+  }
+  const teamStreakSummary = r.mode === "team"
+    ? `<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0 14px">
+         <span class="pill pill-blue">🔵 Đội A: <b>${sA} đ</b> • Chuỗi max: ${renderStreakBadge(bA, true)}</span>
+         <span class="pill">⚫ Đội B: <b>${sB} đ</b> • Chuỗi max: ${renderStreakBadge(bB, true)}</span>
+       </div>` : "";
+  const allRank = Object.values(r.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+  const rankRows = allRank.map((p, i) => {
+    const tTag = r.mode === "team" ? ((r.teamA || []).includes(p.key) ? "🔵 Đội A" : "⚫ Đội B") : "—";
+    return `<tr><td><b>#${i+1}</b></td><td><b>${p.name}</b></td><td>${tTag}</td><td style="color:var(--primary);font-weight:800">${p.score || 0} đ</td><td>${p.correct || 0}/${p.done || 0}</td><td>${renderStreakBadge(p.bestStreak || 0, true)}</td></tr>`;
+  }).join("");
+
+  stage.innerHTML = headHtml + voiceHtml + `
+    <div class="arena-card" style="text-align:center">
+      <div style="font-size:40px">🏆</div>
+      <h2 style="font-size:23px;font-weight:900;color:var(--primary);margin:6px 0">${winTxt}</h2>
+      ${teamStreakSummary}
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px">Trận đấu đã kết thúc — kênh thoại đã mở lại hoàn toàn cho cả 2 đội!</p>
+      <table class="adm-tbl" style="max-width:740px;margin:0 auto 18px">
+        <thead><tr><th>Hạng</th><th>Học sinh</th><th>Đội</th><th>Điểm</th><th>Đúng/Lượt</th><th>Chuỗi max</th></tr></thead>
+        <tbody>${rankRows}</tbody>
+      </table>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="arenaLeaveRoom(false)">← Về sảnh Đấu trường</button>
+      </div>
+    </div>`;
 }
 
 

@@ -866,6 +866,52 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
   border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; margin-bottom: 12px;
 }
 
+/* Arena Live Chat Box (persistent DOM so typing never loses focus) */
+.arena-chat-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); margin-top: 14px;
+}
+.arena-chat-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.arena-chat-msgs {
+  height: 210px; overflow-y: auto; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px;
+}
+.chat-msg {
+  font-size: 13.2px; line-height: 1.45; padding: 6px 10px; border-radius: 8px;
+  background: #fff; border: 1px solid var(--border);
+}
+.chat-msg.team-only {
+  background: #EFF6FF; border-color: #BFDBFE;
+}
+.chat-msg.team-b-only {
+  background: #F1F5F9; border-color: #CBD5E1;
+}
+.chat-meta {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.6px; margin-bottom: 2px;
+}
+.chat-scope-tag {
+  font-size: 10.6px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+}
+.chat-scope-tag.all { background: #E2E8F0; color: #334155; }
+.chat-scope-tag.teamA { background: #1D4ED8; color: #fff; }
+.chat-scope-tag.teamB { background: #0F172A; color: #fff; }
+.arena-chat-form {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.arena-chat-input {
+  flex: 1; min-width: 190px; padding: 9px 12px; border: 1.5px solid var(--border-strong);
+  border-radius: 8px; font-size: 13.8px; outline: none;
+}
+.arena-chat-input:focus { border-color: var(--primary); }
+.chat-locked-notice {
+  background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err);
+  border-radius: 9px; padding: 16px; text-align: center; font-size: 13.5px; font-weight: 700;
+}
+
 @media (max-width: 900px) {
   .arena-grid2, .team-grid, .arena-lb-grid { grid-template-columns: 1fr; }
 }
@@ -1255,27 +1301,35 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
             <input type="number" id="arSizeB" class="cfg-input" style="width:72px" min="1" max="20" value="2">
             <span style="font-size:13px;color:var(--muted)">Thời gian/câu:</span>
             <select id="arSecPerQ" class="cfg-select">
-              <option value="20">20 giây</option>
-              <option value="30" selected>30 giây</option>
+              <option value="30">30 giây</option>
               <option value="45">45 giây</option>
-              <option value="60">60 giây</option>
+              <option value="60" selected>60 giây</option>
+              <option value="90">90 giây</option>
+              <option value="120">120 giây</option>
+              <option value="0">Không giới hạn</option>
             </select>
           </div>
         </div>
 
         <div class="cfg-group">
-          <label class="cfg-lbl">3. Chọn các môn thi (tích theo thứ tự bạn muốn thi):</label>
+          <label class="cfg-lbl">3. Chọn các môn thi (tích theo đúng thứ tự muốn làm):</label>
           <div class="cfg-row" id="arSubjChecks"></div>
           <div id="arSubjOrderPreview" style="font-size:12.2px;color:var(--primary);font-weight:600;margin-top:6px"></div>
           <div class="cfg-row" style="margin-top:8px">
+            <span style="font-size:13px;font-weight:600">Các dạng câu hỏi:</span>
+            <label class="chk-pill"><input type="checkbox" class="ar-part-chk" value="1" checked> Phần 1: Trắc nghiệm</label>
+            <label class="chk-pill"><input type="checkbox" class="ar-part-chk" value="2" checked> Phần 2: Đúng/Sai</label>
+            <label class="chk-pill"><input type="checkbox" class="ar-part-chk" value="3" checked> Phần 3: Trả lời ngắn</label>
+            <label class="chk-pill"><input type="checkbox" class="ar-part-chk" value="4" checked> Phần 4: Tự luận</label>
+          </div>
+          <div class="cfg-row" style="margin-top:8px">
             <span style="font-size:13px;color:var(--muted)">Số câu mỗi môn:</span>
             <select id="arPerSubj" class="cfg-select">
-              <option value="4">4 câu / môn</option>
-              <option value="6" selected>6 câu / môn</option>
+              <option value="9999" selected>Toàn bộ đề cương (Làm hết 100% câu của mỗi môn)</option>
               <option value="10">10 câu / môn</option>
-              <option value="15">15 câu / môn</option>
               <option value="20">20 câu / môn</option>
-              <option value="999">Toàn bộ câu TN</option>
+              <option value="30">30 câu / môn</option>
+              <option value="50">50 câu / môn</option>
             </select>
           </div>
         </div>
@@ -1283,9 +1337,9 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <div class="cfg-group">
           <label class="cfg-lbl">4. Thứ tự môn &amp; câu hỏi:</label>
           <div class="cfg-row" style="flex-direction:column;align-items:flex-start;gap:6px">
-            <label class="chk-pill"><input type="radio" name="arOrder" value="shuffle" checked> 🔀 Trộn lẫn tất cả các môn với nhau</label>
-            <label class="chk-pill"><input type="radio" name="arOrder" value="sequential"> 📚 Không trộn (đúng thứ tự câu từng môn — hết môn này mới chuyển sang môn tiếp theo)</label>
-            <label class="chk-pill"><input type="radio" name="arOrder" value="seq_shuffle_inner"> 🎯 Hết môn này mới qua môn tiếp theo (chỉ đảo câu bên trong từng môn, KHÔNG trộn lẫn môn)</label>
+            <label class="chk-pill"><input type="radio" name="arOrder" value="sequential" checked> 📚 Không trộn — Làm hết toàn bộ đề môn này rồi mới tự chuyển sang môn tiếp theo (đúng thứ tự Phần 1 → 2 → 3 → 4)</label>
+            <label class="chk-pill"><input type="radio" name="arOrder" value="seq_shuffle_inner"> 🎯 Hết toàn bộ đề môn này mới qua môn tiếp theo (chỉ đảo câu bên trong từng môn, KHÔNG trộn lẫn môn)</label>
+            <label class="chk-pill"><input type="radio" name="arOrder" value="shuffle"> 🔀 Trộn lẫn tất cả các môn với nhau</label>
           </div>
         </div>
 
@@ -1317,6 +1371,33 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 
   <!-- SUB-VIEW 2: ROOM STAGE (LOBBY / PLAYING / FINISHED) -->
   <div id="arenaRoomStage" class="hidden"></div>
+
+  <!-- PERSISTENT LIVE CHAT BOX (NEVER LOSES INPUT FOCUS WHILE POLLING) -->
+  <div id="arenaChatWrap" class="arena-chat-card hidden">
+    <div class="arena-chat-head">
+      <div style="font-size:14.5px;font-weight:800;color:var(--text)">💬 Khung Chat phòng đấu</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span style="font-size:12px;color:var(--muted)">Chế độ gửi:</span>
+        <select id="arenaChatScope" class="cfg-select" style="padding:4px 8px;font-size:12.5px">
+          <option value="all">🌐 Tất cả mọi người (2 đội đều thấy)</option>
+          <option value="team" id="optChatTeamOnly">🔒 Chỉ đội của mình thấy</option>
+        </select>
+      </div>
+    </div>
+    <div id="arenaChatLockedBox" class="chat-locked-notice hidden">
+      🔒 ĐẾN LƯỢT BẠN TRẢ LỜI — Khung chat tạm ẩn để chống nhắc đáp án (sẽ mở lại ngay khi hết lượt)!
+    </div>
+    <div id="arenaChatOpenBox">
+      <div class="arena-chat-msgs" id="arenaChatMsgs">
+        <div style="color:var(--muted);text-align:center;font-size:12.8px;margin:auto">Chưa có tin nhắn nào. Hãy gửi lời chào!</div>
+      </div>
+      <div class="arena-chat-form">
+        <input type="text" id="arenaChatInput" class="arena-chat-input" maxlength="260"
+               placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter') arenaSendChat()">
+        <button class="btn btn-primary" onclick="arenaSendChat()">📨 Gửi</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 
@@ -3431,6 +3512,16 @@ let arenaAdvancingLock = false;
 let lbPlayIdx = 0;
 let lbAnswered = {};
 
+// Draft answers for active player on Part 2 (TF), Part 3 (Short), Part 4 (Essay)
+let arenaDraftKey = "";
+let arenaDraftTF = {};
+let arenaDraftShort = "";
+let arenaDraftEssay = {};
+
+// Live Chat state
+let arenaChatList = [];
+let arenaLastChatSig = "";
+
 // WebRTC Voice state
 let rtcLocalStream = null;
 let rtcMicEnabled = false;
@@ -3497,21 +3588,26 @@ async function fbDelete(path) {
 // ==================== ARENA PURE LOGIC (UNIT TESTABLE) ====================
 let arenaSelectedSubjOrder = [];
 
-function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal) {
+function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal, allowedParts) {
   const rng = mulberry32(Number(seedVal) || 777);
   const seen = new Set();
+  const partSet = new Set(Array.isArray(allowedParts) && allowedParts.length ? allowedParts.map(Number) : [1, 2, 3, 4]);
   const orderedSubjBlocks = [];
 
   for (const sk of subjKeys) {
     const sObj = SUBJECTS[sk];
     if (!sObj || !Array.isArray(sObj.bank)) continue;
-    const mcqs = sObj.bank.filter(q => q.part === 1 && !seen.has(sk + ":" + q.id));
-    // Strictly preserve original question order when orderMode === "sequential" (Không trộn)!
-    const sourceList = (orderMode === "sequential") ? mcqs : seededShuffle(mcqs, rng);
-    const picked = sourceList.slice(0, Math.min(perSubj, sourceList.length));
+    // Collect ALL allowed parts (1: MCQ, 2: TF, 3: Short, 4: Essay) in exact Part 1->2->3->4 order!
+    let pool = [];
+    for (const p of [1, 2, 3, 4]) {
+      if (!partSet.has(p)) continue;
+      const grp = sObj.bank.filter(q => q.part === p && !seen.has(sk + ":" + q.id));
+      pool.push(...(orderMode === "sequential" ? grp : seededShuffle(grp, rng)));
+    }
+    const picked = pool.slice(0, Math.min(perSubj, pool.length));
     const refs = picked.map((q, idx) => {
       seen.add(sk + ":" + q.id);
-      return { subj: sk, qid: q.id, subjIdx: idx + 1, subjTotal: picked.length };
+      return { subj: sk, qid: q.id, part: q.part, subjIdx: idx + 1, subjTotal: picked.length };
     });
     orderedSubjBlocks.push(refs);
   }
@@ -3520,11 +3616,61 @@ function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal) {
   if (orderMode === "shuffle") {
     flat = seededShuffle(orderedSubjBlocks.flat(), rng);
   } else {
-    // Both "sequential" (no shuffle at all) and "seq_shuffle_inner" (shuffle only inside each subject)
-    // strictly finish all questions of subject 1 before moving to subject 2!
+    // Strictly finish ALL questions of Subject 1 before starting Subject 2!
     orderedSubjBlocks.forEach(blk => flat.push(...blk));
   }
   return flat;
+}
+
+function evaluateArenaAnswer(q, payload) {
+  // Unified evaluator for ALL 4 parts in Arena (returns { ok, status, ratio, correctText })
+  if (!q) return { ok: false, status: "err", ratio: 0, correctText: "" };
+  const letters = ["A", "B", "C", "D"];
+  if (q.part === 1) {
+    const idx = typeof payload === "number" ? payload : -1;
+    const ok = idx === q.ans;
+    return { ok, status: ok ? "ok" : "err", ratio: ok ? 1 : 0, correctText: letters[q.ans] };
+  }
+  if (q.part === 2) {
+    const obj = (payload && typeof payload === "object") ? payload : {};
+    let rightCnt = 0;
+    q.stmts.forEach((st, i) => { if (obj[i] === st.a) rightCnt++; });
+    const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+    const ratio = scoreMap[rightCnt];
+    const ok = rightCnt === 4;
+    const status = ok ? "ok" : (rightCnt === 0 ? "err" : "part");
+    const corr = q.stmts.map((st, i) => `${"abcd"[i]}) ${st.a ? "Đ" : "S"}`).join(" – ");
+    return { ok, status, ratio, rightCnt, correctText: corr };
+  }
+  if (q.part === 3) {
+    const raw = payload === null || payload === undefined ? "" : String(payload);
+    const ok = !!normalizeNumStr(raw) && isMathMatch(raw, q.ans, q.tol || 1e-6);
+    const corr = (q.primaryAns || q.ans[0]) + (q.unit ? " " + q.unit : "");
+    return { ok, status: ok ? "ok" : "err", ratio: ok ? 1 : 0, correctText: corr };
+  }
+  if (q.part === 4) {
+    const vals = (payload && typeof payload === "object") ? payload : {};
+    const fields = q.fields || [];
+    if (!fields.length) return { ok: false, status: "err", ratio: 0, correctText: "" };
+    let rightCnt = 0;
+    fields.forEach((f, i) => {
+      const raw = vals[i];
+      if (f.type === "choice") {
+        if (typeof raw === "string" && f.ans.includes(raw)) rightCnt++;
+      } else if (f.type === "text") {
+        const nt = String(raw || "").trim().replace(/\s+/g, "").toUpperCase();
+        if (nt && f.ans.some(a => String(a).trim().replace(/\s+/g, "").toUpperCase() === nt)) rightCnt++;
+      } else {
+        if (normalizeNumStr(raw) && isMathMatch(raw, f.ans, f.tol || 1e-6)) rightCnt++;
+      }
+    });
+    const ratio = Math.round((rightCnt / fields.length) * 100) / 100;
+    const ok = rightCnt === fields.length;
+    const status = ok ? "ok" : (rightCnt === 0 ? "err" : "part");
+    const corr = fields.map(f => `${f.primaryAns}${f.unit ? " " + f.unit : ""}`).join(" | ");
+    return { ok, status, ratio, rightCnt, totalFields: fields.length, correctText: corr };
+  }
+  return { ok: false, status: "err", ratio: 0, correctText: "" };
 }
 
 function splitRandomTeams(playerKeys, sizeA, sizeB, seedVal) {
@@ -3596,6 +3742,23 @@ function computeVoicePolicy(roomStatus, roomMode, activePlayerKey, myKey, peerKe
   return { allowHearPeer: true, allowSendToPeer: true };
 }
 
+function getUserTeamInRoom(room, userKey) {
+  if (!room || !userKey) return "";
+  if (Array.isArray(room.teamA) && room.teamA.includes(userKey)) return "A";
+  if (Array.isArray(room.teamB) && room.teamB.includes(userKey)) return "B";
+  return "";
+}
+
+function canSeeArenaChatMsg(msg, myTeam, isAdminOrSpec) {
+  if (!msg) return false;
+  if (!msg.scope || msg.scope === "all") return true;
+  if (msg.scope === "team") {
+    if (isAdminOrSpec) return true;
+    return !!myTeam && msg.team === myTeam;
+  }
+  return true;
+}
+
 // ==================== OPEN / CLOSE ARENA VIEW ====================
 function openArena() {
   if (isProctorLocked()) {
@@ -3619,9 +3782,11 @@ function openArena() {
   if (arenaRoomCode) {
     document.getElementById("arenaHub").classList.add("hidden");
     document.getElementById("arenaRoomStage").classList.remove("hidden");
+    document.getElementById("arenaChatWrap").classList.remove("hidden");
   } else {
     document.getElementById("arenaHub").classList.remove("hidden");
     document.getElementById("arenaRoomStage").classList.add("hidden");
+    document.getElementById("arenaChatWrap").classList.add("hidden");
     arenaRefreshRoomList();
     if (arenaHubPollHandle) clearInterval(arenaHubPollHandle);
     arenaHubPollHandle = setInterval(() => {
@@ -3660,9 +3825,9 @@ function renderArenaSubjectCheckboxes() {
   arenaSelectedSubjOrder = arenaSelectedSubjOrder.filter(k => list.includes(k));
   box.innerHTML = list.map(k => {
     const s = SUBJECTS[k];
-    const mcqCnt = s.bank.filter(q => q.part === 1).length;
+    const totalCnt = s.bank.length;
     const checked = arenaSelectedSubjOrder.includes(k);
-    return `<label class="chk-pill"><input type="checkbox" class="ar-subj-chk" value="${k}" ${checked ? "checked" : ""} onchange="onArenaSubjToggle('${k}', this.checked)"> ${icons[k]} ${s.name} (${mcqCnt} TN)</label>`;
+    return `<label class="chk-pill"><input type="checkbox" class="ar-subj-chk" value="${k}" ${checked ? "checked" : ""} onchange="onArenaSubjToggle('${k}', this.checked)"> ${icons[k]} ${s.name} (${totalCnt} câu)</label>`;
   }).join("");
   updateArenaSubjOrderPreview();
 }
@@ -3732,19 +3897,22 @@ async function arenaCreateRoom() {
   const mode = (document.querySelector('input[name="arMode"]:checked') || {}).value || "team";
   const sizeA = Math.max(1, Math.min(20, parseInt((document.getElementById("arSizeA") || {}).value, 10) || 2));
   const sizeB = Math.max(1, Math.min(20, parseInt((document.getElementById("arSizeB") || {}).value, 10) || 2));
-  const secPerQ = parseInt((document.getElementById("arSecPerQ") || {}).value, 10) || 30;
-  const perSubj = parseInt((document.getElementById("arPerSubj") || {}).value, 10) || 6;
-  const orderMode = (document.querySelector('input[name="arOrder"]:checked') || {}).value || "shuffle";
+  const secVal = parseInt((document.getElementById("arSecPerQ") || {}).value, 10);
+  const secPerQ = isNaN(secVal) ? 60 : secVal;
+  const perSubj = parseInt((document.getElementById("arPerSubj") || {}).value, 10) || 9999;
+  const orderMode = (document.querySelector('input[name="arOrder"]:checked') || {}).value || "sequential";
   const hostPlays = !!(document.getElementById("arHostPlays") || {}).checked;
+  const allowedParts = Array.from(document.querySelectorAll(".ar-part-chk:checked")).map(c => parseInt(c.value, 10));
   const domChecked = Array.from(document.querySelectorAll(".ar-subj-chk:checked")).map(c => c.value);
   const selectedSubjs = arenaSelectedSubjOrder.filter(k => domChecked.includes(k));
   domChecked.forEach(k => { if (!selectedSubjs.includes(k)) selectedSubjs.push(k); });
 
   if (!selectedSubjs.length) { alert("Vui lòng tích chọn ít nhất 1 môn học!"); return; }
+  if (!allowedParts.length) { alert("Vui lòng tích chọn ít nhất 1 dạng câu hỏi (Phần 1/2/3/4)!"); return; }
 
   const seed = Math.floor(100000 + Math.random() * 900000);
   const code = String(seed);
-  const qList = buildArenaQuestionList(selectedSubjs, perSubj, orderMode, seed);
+  const qList = buildArenaQuestionList(selectedSubjs, perSubj, orderMode, seed, allowedParts);
   if (!qList.length) { alert("Không tìm thấy câu hỏi phù hợp!"); return; }
 
   const players = {};
@@ -3853,12 +4021,15 @@ async function arenaJoinRoom(code) {
   arenaRoomCode = code;
   arenaRoomData = await fbGet("/lop11_arena/" + code);
   arenaLastRenderedSig = "";
+  arenaChatList = []; arenaLastChatSig = "";
   lbPlayIdx = 0; lbAnswered = {};
 
   document.getElementById("arenaHub").classList.add("hidden");
   document.getElementById("arenaRoomStage").classList.remove("hidden");
+  document.getElementById("arenaChatWrap").classList.remove("hidden");
   startArenaSyncLoop();
   renderArenaRoom();
+  await arenaPollChat();
 }
 
 async function arenaLeaveRoom(keepOpenForAdmin) {
@@ -3879,7 +4050,9 @@ async function arenaLeaveRoom(keepOpenForAdmin) {
   arenaRoomCode = null;
   arenaRoomData = null;
   arenaLastRenderedSig = "";
+  arenaChatList = []; arenaLastChatSig = "";
   document.getElementById("arenaRoomStage").classList.add("hidden");
+  document.getElementById("arenaChatWrap").classList.add("hidden");
   document.getElementById("arenaHub").classList.remove("hidden");
   arenaRefreshRoomList();
 }
@@ -3890,8 +4063,109 @@ async function arenaDeleteRoom(code) {
   await fbDelete("/lop11_arena/" + code);
   await fbDelete("/lop11_arena_index/" + code);
   await fbDelete("/lop11_arena_rtc/" + code);
+  await fbDelete("/lop11_arena_chat/" + code);
   showToast(`🗑️ Đã xóa phòng ${code}.`);
   arenaRefreshRoomList();
+}
+
+async function arenaPollChat() {
+  if (!arenaRoomCode) return;
+  const raw = await fbGet("/lop11_arena_chat/" + arenaRoomCode);
+  const arr = raw && typeof raw === "object"
+    ? Object.values(raw).filter(m => m && m.text).sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-80)
+    : [];
+  arenaChatList = arr;
+  renderArenaChatBox();
+}
+
+function escapeHtmlSafe(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderArenaChatBox() {
+  const r = arenaRoomData;
+  const wrap = document.getElementById("arenaChatWrap");
+  if (!wrap || !r || !currentSession) return;
+
+  const myKey = currentSession.key;
+  const myTeam = getUserTeamInRoom(r, myKey);
+  const isAdmSpec = !!(currentSession.isAdmin || (r.spectators && r.spectators[myKey]));
+  const activeKey = (r.status === "playing" && r.mode === "team" && !r.turnReveal)
+    ? getTurnInfo(r.teamA, r.teamB, r.turnIdx).playerKey : null;
+  const isMeActive = (activeKey === myKey);
+
+  // Enable/disable "Team only" option depending on whether user is in a team
+  const sel = document.getElementById("arenaChatScope");
+  const optTeam = document.getElementById("optChatTeamOnly");
+  if (optTeam && sel) {
+    if (r.mode === "team" && myTeam) {
+      optTeam.disabled = false;
+      optTeam.textContent = myTeam === "A" ? "🔵 Chỉ Đội A của mình thấy" : "⚫ Chỉ Đội B của mình thấy";
+    } else {
+      optTeam.disabled = true;
+      optTeam.textContent = "🔒 Chỉ đội của mình (khả dụng sau khi chia đội)";
+      if (sel.value === "team") sel.value = "all";
+    }
+  }
+
+  // Hide chat from active player while answering (anti-coaching!)
+  const lockBox = document.getElementById("arenaChatLockedBox");
+  const openBox = document.getElementById("arenaChatOpenBox");
+  if (lockBox) lockBox.classList.toggle("hidden", !isMeActive);
+  if (openBox) openBox.classList.toggle("hidden", isMeActive);
+  if (isMeActive) return;
+
+  const visible = arenaChatList.filter(m => canSeeArenaChatMsg(m, myTeam, isAdmSpec));
+  const cSig = JSON.stringify(visible.map(m => m.id)) + "|" + myTeam;
+  if (cSig === arenaLastChatSig) return;
+  arenaLastChatSig = cSig;
+
+  const box = document.getElementById("arenaChatMsgs");
+  if (!box) return;
+  if (!visible.length) {
+    box.innerHTML = `<div style="color:var(--muted);text-align:center;font-size:12.8px;margin:auto">Chưa có tin nhắn nào. Hãy gửi lời chào!</div>`;
+    return;
+  }
+  box.innerHTML = visible.map(m => {
+    const isTeamMsg = m.scope === "team";
+    const cls = "chat-msg" + (isTeamMsg ? (m.team === "B" ? " team-b-only" : " team-only") : "");
+    const tag = isTeamMsg
+      ? `<span class="chat-scope-tag ${m.team === 'B' ? 'teamB' : 'teamA'}">🔒 Riêng Đội ${m.team}</span>`
+      : `<span class="chat-scope-tag all">🌐 Tất cả</span>`;
+    return `<div class="${cls}">
+      <div class="chat-meta">${tag}<b>${escapeHtmlSafe(m.senderName)}</b><span style="color:var(--muted)">${escapeHtmlSafe(m.timeStr || "")}</span></div>
+      <div>${escapeHtmlSafe(m.text)}</div>
+    </div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function arenaSendChat() {
+  const r = arenaRoomData;
+  const inp = document.getElementById("arenaChatInput");
+  if (!r || !currentSession || !inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+
+  const myKey = currentSession.key;
+  const myTeam = getUserTeamInRoom(r, myKey);
+  const sel = document.getElementById("arenaChatScope");
+  const wantTeam = sel && sel.value === "team" && r.mode === "team" && !!myTeam;
+  const id = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const msg = {
+    id,
+    senderKey: myKey,
+    senderName: currentSession.name,
+    scope: wantTeam ? "team" : "all",
+    team: wantTeam ? myTeam : "",
+    text,
+    timeStr: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+    at: Date.now()
+  };
+  inp.value = "";
+  arenaChatList.push(msg);
+  renderArenaChatBox();
+  await fbPut(`/lop11_arena_chat/${r.code}/${id}`, msg);
 }
 
 function startArenaSyncLoop() {
@@ -3913,6 +4187,7 @@ function startArenaSyncLoop() {
     syncArenaVoicePeers();
     updateVoiceIsolation();
     renderArenaRoom();
+    await arenaPollChat();
   }, 1100);
 
   arenaTurnTickHandle = setInterval(() => {
@@ -3983,17 +4258,141 @@ function lookupArenaQuestion(ref) {
   return s.bank.find(q => q.id === ref.qid) || null;
 }
 
-async function arenaSubmitTeamAnswer(optIdx) {
+function ensureArenaDraftReset(draftId) {
+  if (arenaDraftKey !== draftId) {
+    arenaDraftKey = draftId;
+    arenaDraftTF = {};
+    arenaDraftShort = "";
+    arenaDraftEssay = {};
+  }
+}
+
+function arenaSetDraftTF(idx, val) {
+  arenaDraftTF[idx] = val;
+  arenaLastRenderedSig = "";
+  renderArenaRoom();
+}
+
+function arenaSetDraftEssayChoice(fIdx, chIdx, qId, subjKey) {
+  const s = SUBJECTS[subjKey];
+  const q = s && s.bank.find(x => x.id === qId);
+  if (!q || !q.fields || !q.fields[fIdx] || !q.fields[fIdx].choices) return;
+  arenaDraftEssay[fIdx] = q.fields[fIdx].choices[chIdx];
+  arenaLastRenderedSig = "";
+  renderArenaRoom();
+}
+
+function renderArenaQuestionBody(q, subjObj, canInteract, revObj, submitFnName, isLb) {
+  if (!q) return "";
+  const letters = ["A", "B", "C", "D"], tfLetters = ["a)", "b)", "c)", "d)"];
+  const showRev = !!revObj;
+
+  if (q.part === 1) {
+    return `<div class="opts-grid ${q.opts.some(o => o.length > 44) ? 'single-col' : ''}">` +
+      q.opts.map((opt, idx) => {
+        let cls = "opt-item";
+        if (showRev) {
+          cls += " locked";
+          if (idx === q.ans) cls += " correct";
+          else if (idx === revObj.chosen) cls += " wrong";
+        } else if (!canInteract) cls += " locked";
+        const click = (!showRev && canInteract) ? `onclick="${submitFnName}(${idx})"` : "";
+        return `<div class="${cls}" ${click}><div class="opt-key">${letters[idx]}</div><div class="opt-text">${opt}</div></div>`;
+      }).join("") + `</div>`;
+  }
+
+  if (q.part === 2) {
+    const chosenMap = showRev ? (revObj.payload || {}) : arenaDraftTF;
+    const rows = q.stmts.map((st, idx) => {
+      const val = chosenMap[idx];
+      let rowCls = "tf-row", tCls = "tf-btn", fCls = "tf-btn";
+      if (showRev) {
+        const ok = val === st.a; rowCls += ok ? " ok" : " err";
+        if (st.a === true) tCls += " ans-ok"; else fCls += " ans-ok";
+        if (val === true && !ok) tCls += " ans-err";
+        if (val === false && !ok) fCls += " ans-err";
+      } else { if (val === true) tCls += " sel-t"; if (val === false) fCls += " sel-f"; }
+      const dis = (showRev || !canInteract) ? "disabled" : "";
+      return `<div class="${rowCls}"><div><div class="tf-text"><span class="tf-letter">${tfLetters[idx]}</span>${st.t}</div>${showRev ? `<div class="tf-note"><b>Đáp án: ${st.a ? "Đúng" : "Sai"}</b></div>` : ""}</div><div class="tf-btns"><button class="${tCls}" ${dis} onclick="arenaSetDraftTF(${idx},true)">Đúng</button><button class="${fCls}" ${dis} onclick="arenaSetDraftTF(${idx},false)">Sai</button></div></div>`;
+    }).join("");
+    const btn = (!showRev && canInteract) ? `<div style="margin-top:12px"><button class="btn btn-primary" onclick="${submitFnName}('draft')">✓ Chốt đáp án 4 ý Đúng / Sai</button></div>` : "";
+    return `<div class="tf-list">${rows}</div>${btn}`;
+  }
+
+  if (q.part === 3) {
+    const curVal = showRev ? (revObj.payload || "") : arenaDraftShort;
+    const inpId = "ar_inp_p3";
+    const inpCls = "short-input" + (showRev ? (revObj.ok ? " ok" : " err") : "");
+    const guide = subjObj && subjObj.p3Guide ? `<div class="essay-guide" style="margin-bottom:8px">${subjObj.p3Guide}</div>` : "";
+    const symBar = (subjObj && subjObj.isMath && canInteract && !showRev)
+      ? `<div class="math-sym-bar"><span>Chèn nhanh kí tự:</span>` +
+        [["/","/"],["-","−"],["pi","π"],["sqrt(","√("],["+vc","+∞"],["-vc","−∞"]].map(([ins,lbl]) =>
+          `<button type="button" class="math-sym-btn" onclick="insertMathSym('${inpId}','${ins}')">${lbl}</button>`
+        ).join("") + `</div>` : "";
+    const dis = (showRev || !canInteract) ? "disabled" : "";
+    const btn = (!showRev && canInteract) ? `<button class="btn btn-primary" onclick="${submitFnName}('draft')">✓ Nộp đáp số</button>` : "";
+    const std = showRev ? `<span class="pill pill-blue">Chuẩn: <b>${q.primaryAns || q.ans[0]}${q.unit ? " " + q.unit : ""}</b></span>` : "";
+    return `${guide}<div class="short-wrap"><input id="${inpId}" class="${inpCls}" type="text" placeholder="${canInteract ? 'Nhập đáp số...' : 'Chờ người đang đến lượt nhập...'}" value="${String(curVal).replace(/"/g,'&quot;')}" ${dis} oninput="arenaDraftShort=this.value" onkeydown="if(event.key==='Enter') ${submitFnName}('draft')">${q.unit ? `<span class="short-unit">(${q.unit})</span>` : ""}${btn}${std}</div>${symBar}`;
+  }
+
+  if (q.part === 4) {
+    const vals = showRev ? (revObj.payload || {}) : arenaDraftEssay;
+    const guide = subjObj && subjObj.p4Guide ? `<div class="essay-guide">${subjObj.p4Guide}</div>` : "";
+    const rows = (q.fields || []).map((f, fIdx) => {
+      const cur = vals[fIdx] !== undefined ? vals[fIdx] : "";
+      let ctrlHtml = "", symBar = "";
+      const dis = (showRev || !canInteract) ? "disabled" : "";
+      if (f.type === "choice") {
+        ctrlHtml = `<div class="tf-btns" style="flex-wrap:wrap">` + f.choices.map((ch, chIdx) => {
+          let bCls = "tf-btn";
+          if (showRev) { if (f.ans.includes(ch)) bCls += " ans-ok"; else if (cur === ch) bCls += " ans-err"; }
+          else if (cur === ch) bCls += " sel-t";
+          return `<button class="${bCls}" ${dis} onclick="arenaSetDraftEssayChoice(${fIdx},${chIdx},'${q.id}','${subjObj.key}')">${ch}</button>`;
+        }).join("") + `</div>`;
+      } else {
+        const inpId = `ar_inp_p4_${fIdx}`;
+        ctrlHtml = `<input id="${inpId}" class="short-input" style="width:170px" type="text" placeholder="${canInteract ? 'Nhập đáp án...' : 'Đang chờ...'}" value="${String(cur).replace(/"/g,'&quot;')}" ${dis} oninput="arenaDraftEssay[${fIdx}]=this.value">${f.unit ? `<span class="short-unit">(${f.unit})</span>` : ""}`;
+        if (subjObj && subjObj.isMath && canInteract && !showRev) {
+          symBar = `<div class="math-sym-bar"><span>Chèn nhanh:</span>` +
+            [["/","/"],["-","−"],["pi","π"],["sqrt(","√("],["+vc","+∞"],["-vc","−∞"]].map(([ins,lbl]) =>
+              `<button type="button" class="math-sym-btn" onclick="insertMathSym('${inpId}','${ins}')">${lbl}</button>`
+            ).join("") + `</div>`;
+        }
+      }
+      const std = showRev ? `<span class="pill pill-blue">Chuẩn: <b>${f.primaryAns}${f.unit ? " " + f.unit : ""}</b></span>` : "";
+      return `<div class="ef-row"><div class="ef-top"><div class="ef-label">${f.label}</div><div class="ef-ctrl">${ctrlHtml}${std}</div></div>${symBar}${f.hint ? `<div class="ef-hint">💡 ${f.hint}</div>` : ""}</div>`;
+    }).join("");
+    const btn = (!showRev && canInteract) ? `<div style="margin-top:10px"><button class="btn btn-primary" onclick="${submitFnName}('draft')">✓ Nộp đáp án Tự luận</button></div>` : "";
+    return `${guide}<div class="essay-fields">${rows}</div>${btn}`;
+  }
+  return "";
+}
+
+async function arenaSubmitTeamAnswer(arg) {
   const r = arenaRoomData;
   if (!r || r.status !== "playing" || r.mode !== "team" || r.turnReveal || arenaAdvancingLock) return;
   const turn = getTurnInfo(r.teamA, r.teamB, r.turnIdx);
   const myKey = currentSession ? currentSession.key : "";
-  if (turn.playerKey !== myKey && optIdx !== -1) return;
+  const isTimeout = (arg === -1);
+  if (turn.playerKey !== myKey && !isTimeout) return;
 
   arenaAdvancingLock = true;
   const ref = r.questions[r.turnIdx];
   const q = lookupArenaQuestion(ref);
-  const ok = (optIdx >= 0 && q && optIdx === q.ans);
+
+  let payload = arg;
+  if (arg === "draft" && q) {
+    if (q.part === 2) payload = Object.assign({}, arenaDraftTF);
+    else if (q.part === 3) payload = arenaDraftShort;
+    else if (q.part === 4) payload = Object.assign({}, arenaDraftEssay);
+  } else if (isTimeout && q && q.part > 1) {
+    payload = (turn.playerKey === myKey)
+      ? (q.part === 2 ? Object.assign({}, arenaDraftTF) : (q.part === 3 ? arenaDraftShort : Object.assign({}, arenaDraftEssay)))
+      : null;
+  }
+
+  const ev = isTimeout && q && q.part === 1 ? { ok: false, status: "err", ratio: 0, correctText: ["A","B","C","D"][q.ans] } : evaluateArenaAnswer(q, payload);
+  const ok = ev.ok;
 
   const newStreaks = { A: (r.streaks && r.streaks.A) || 0, B: (r.streaks && r.streaks.B) || 0 };
   const newBestStreaks = { A: (r.bestStreaks && r.bestStreaks.A) || 0, B: (r.bestStreaks && r.bestStreaks.B) || 0 };
@@ -4007,7 +4406,8 @@ async function arenaSubmitTeamAnswer(optIdx) {
   }
   const curTeamTier = getStreakTier(newStreaks[turn.team]);
   const bonusPts = ok ? curTeamTier.bonus : 0;
-  const pts = ok ? (100 + bonusPts) : 0;
+  const basePts = Math.round((ev.ratio || 0) * 100);
+  const pts = basePts + bonusPts;
   const milestoneUp = ok && curTeamTier.tier > prevTeamTier && curTeamTier.tier >= 3;
 
   const newScores = { A: (r.scores && r.scores.A) || 0, B: (r.scores && r.scores.B) || 0 };
@@ -4025,25 +4425,29 @@ async function arenaSubmitTeamAnswer(optIdx) {
     playerKey: turn.playerKey,
     playerName: pObj.name || turn.playerKey,
     team: turn.team,
-    chosen: optIdx,
-    correctAns: q ? q.ans : -1,
+    chosen: q && q.part === 1 ? (typeof payload === "number" ? payload : -1) : -2,
+    payload: q && q.part > 1 ? payload : null,
+    correctAns: q && q.part === 1 ? q.ans : -1,
+    correctText: ev.correctText,
+    status: ev.status,
+    isTimeout,
     ok, pts, bonusPts,
     teamStreak: newStreaks[turn.team],
     milestoneName: milestoneUp ? curTeamTier.name : "",
     at: Date.now()
   };
 
-  playTone(ok);
+  playTone(ok || ev.status === "part");
   await fbPatch(`/lop11_arena/${r.code}`, { scores: newScores, streaks: newStreaks, bestStreaks: newBestStreaks, turnReveal: reveal });
   await fbPatch(`/lop11_arena/${r.code}/players/${turn.playerKey}`, {
     score: pNewScore, correct: pNewCorrect, done: pNewDone, streak: pNewStreak, bestStreak: pNewBestStreak
   });
 
-  // Advance to next question after 2.4s reveal
+  // Advance to next question after 2.8s reveal
   setTimeout(async () => {
     await arenaAdvanceTurn(r.code, r.turnIdx);
     arenaAdvancingLock = false;
-  }, 2400);
+  }, 2800);
 }
 
 async function arenaAdvanceTurn(code, fromIdx) {
@@ -4071,13 +4475,14 @@ function checkArenaTurnTimeout() {
   if (!canDrive) return;
 
   if (r.turnReveal) {
-    if (Date.now() - (r.turnReveal.at || 0) > 3200) {
+    if (Date.now() - (r.turnReveal.at || 0) > 3600) {
       arenaAdvanceTurn(r.code, r.turnIdx);
     }
     return;
   }
+  if (!r.secPerQ || r.secPerQ <= 0) return;
   const elapsed = (Date.now() - r.turnStartedAt) / 1000;
-  if (elapsed >= (r.secPerQ || 30) + 1) {
+  if (elapsed >= r.secPerQ + 1) {
     arenaSubmitTeamAnswer(-1);
   }
 }
@@ -4087,13 +4492,14 @@ function updateArenaTurnTimerUI() {
   const r = arenaRoomData;
   if (!el || !r || r.status !== "playing" || r.mode !== "team") return;
   if (r.turnReveal) { el.textContent = "Đang chuyển..."; el.classList.remove("low"); return; }
-  const rem = Math.max(0, Math.ceil((r.secPerQ || 30) - (Date.now() - (r.turnStartedAt || Date.now())) / 1000));
+  if (!r.secPerQ || r.secPerQ <= 0) { el.textContent = "∞"; el.classList.remove("low"); return; }
+  const rem = Math.max(0, Math.ceil(r.secPerQ - (Date.now() - (r.turnStartedAt || Date.now())) / 1000));
   el.textContent = rem + "s";
   el.classList.toggle("low", rem <= 5);
 }
 
-// Leaderboard mode answering
-async function arenaSubmitLbAnswer(optIdx) {
+// Leaderboard mode answering (supports ALL 4 parts!)
+async function arenaSubmitLbAnswer(arg) {
   const r = arenaRoomData;
   if (!r || !currentSession || r.mode !== "leaderboard") return;
   const myKey = currentSession.key;
@@ -4102,16 +4508,29 @@ async function arenaSubmitLbAnswer(optIdx) {
   const ref = r.questions[lbPlayIdx];
   const q = lookupArenaQuestion(ref);
   if (!q) return;
-  const ok = (optIdx === q.ans);
-  lbAnswered[lbPlayIdx] = { chosen: optIdx, ok };
-  playTone(ok);
+
+  let payload = arg;
+  if (arg === "draft") {
+    if (q.part === 2) payload = Object.assign({}, arenaDraftTF);
+    else if (q.part === 3) payload = arenaDraftShort;
+    else if (q.part === 4) payload = Object.assign({}, arenaDraftEssay);
+  }
+
+  const ev = evaluateArenaAnswer(q, payload);
+  const ok = ev.ok;
+  lbAnswered[lbPlayIdx] = {
+    chosen: q.part === 1 ? payload : -2,
+    payload: q.part > 1 ? payload : null,
+    ok, status: ev.status, correctText: ev.correctText, ratio: ev.ratio
+  };
+  playTone(ok || ev.status === "part");
 
   const curP = r.players[myKey];
   const doneCnt = Object.keys(lbAnswered).length;
   const correctCnt = Object.values(lbAnswered).filter(x => x.ok).length;
   const newStreak = ok ? ((curP.streak || 0) + 1) : 0;
   const newBestStreak = Math.max(curP.bestStreak || 0, newStreak);
-  const addPts = ok ? (100 + getStreakTier(newStreak).bonus) : 0;
+  const addPts = Math.round((ev.ratio || 0) * 100) + (ok ? getStreakTier(newStreak).bonus : 0);
   const newScore = (curP.score || 0) + addPts;
   const finMs = doneCnt >= r.questions.length ? (Date.now() - (r.turnStartedAt || Date.now())) : 0;
 
@@ -4462,29 +4881,21 @@ function renderArenaRoom() {
       </div>`;
     }).join("");
 
+    ensureArenaDraftReset(r.code + ":T:" + r.turnIdx);
     const rev = r.turnReveal;
-    const optsHtml = q ? `<div class="opts-grid ${q.opts.some(o => o.length > 44) ? 'single-col' : ''}">` +
-      q.opts.map((opt, idx) => {
-        let cls = "opt-item";
-        if (rev) {
-          cls += " locked";
-          if (idx === rev.correctAns) cls += " correct";
-          else if (idx === rev.chosen) cls += " wrong";
-        } else if (!isMeActive) {
-          cls += " locked";
-        }
-        const click = (!rev && isMeActive) ? `onclick="arenaSubmitTeamAnswer(${idx})"` : "";
-        return `<div class="${cls}" ${click}><div class="opt-key">${letters[idx]}</div><div class="opt-text">${opt}</div></div>`;
-      }).join("") + `</div>` : "";
+    const partNames = { 1: "Trắc nghiệm", 2: "Đúng / Sai", 3: "Trả lời ngắn", 4: "Tự luận" };
+    const bodyQHtml = renderArenaQuestionBody(q, subjObj, isMeActive, rev, "arenaSubmitTeamAnswer", false);
 
     const imgHtml = (q && q.img && subjObj && subjObj.images && subjObj.images[q.img])
       ? `<div class="q-img-wrap"><img src="${subjObj.images[q.img]}" alt="Hình minh họa"></div>` : "";
 
     const revBanner = rev ? `
-      <div class="qz-feedback ${rev.ok ? 'ok' : 'err'}" style="margin-top:12px">
+      <div class="qz-feedback ${rev.ok ? 'ok' : (rev.status === 'part' ? 'part' : 'err')}" style="margin-top:12px">
         <span>${rev.ok
           ? `✓ CHÍNH XÁC! ${rev.playerName} mang về <b>+${rev.pts}đ</b>${rev.bonusPts ? ` (gồm +${rev.bonusPts}đ thưởng chuỗi)` : ""} cho Đội ${rev.team}! ${rev.milestoneName ? `🎉 <b>LÊN MỐC LỬA ${rev.milestoneName.toUpperCase()} (Chuỗi ${rev.teamStreak})!</b>` : ""}`
-          : (rev.chosen === -1 ? `⏱️ Hết giờ! Đáp án đúng là ${letters[rev.correctAns]} (Đội ${rev.team} mất chuỗi).` : `✕ Chưa đúng! Đáp án đúng là ${letters[rev.correctAns]} (Đội ${rev.team} mất chuỗi).`)} Đang chuyển lượt...</span>
+          : (rev.status === "part"
+            ? `◐ Đúng một phần (+${rev.pts}đ cho Đội ${rev.team}, mất chuỗi). Đáp án chuẩn: <b>${rev.correctText}</b>.`
+            : (rev.isTimeout ? `⏱️ Hết giờ! Đáp án đúng là <b>${rev.correctText}</b> (Đội ${rev.team} mất chuỗi).` : `✕ Chưa đúng! Đáp án đúng là <b>${rev.correctText}</b> (Đội ${rev.team} mất chuỗi).`))} Đang chuyển lượt...</span>
       </div>` : "";
 
     const strA = (r.streaks && r.streaks.A) || 0, strB = (r.streaks && r.streaks.B) || 0;
@@ -4539,13 +4950,14 @@ function renderArenaRoom() {
       ${justSwitchedSubj ? `<div class="auth-msg info" style="display:block">📚 Đã hoàn thành môn trước — Tự động chuyển sang môn: <b>${subjObj.name}</b>!</div>` : ""}
 
       <div class="arena-card">
-        <div class="arena-subj-banner">📘 Môn: ${subjObj ? subjObj.name : ref.subj}${subjStepTxt} • Tổng: ${r.turnIdx + 1}/${r.questions.length}</div>
+        <div class="arena-subj-banner">📘 Môn: ${subjObj ? subjObj.name : ref.subj} • ${q ? partNames[q.part] : ""}${subjStepTxt} • Tổng: ${r.turnIdx + 1}/${r.questions.length}</div>
         <div class="q-stem">${q ? q.q : ""}</div>
         ${imgHtml}
-        ${optsHtml}
+        ${bodyQHtml}
         ${revBanner}
       </div>`;
     updateArenaTurnTimerUI();
+    renderArenaChatBox();
     return;
   }
 
@@ -4571,24 +4983,18 @@ function renderArenaRoom() {
         <p style="font-size:13px;color:var(--muted);margin-top:8px">Theo dõi thứ hạng trực tiếp ở Bảng thành tích bên phải.</p>
       </div>`;
     } else if (q) {
-      const optsHtml = `<div class="opts-grid ${q.opts.some(o => o.length > 44) ? 'single-col' : ''}">` +
-        q.opts.map((opt, idx) => {
-          let cls = "opt-item";
-          if (ansState) {
-            cls += " locked";
-            if (idx === q.ans) cls += " correct";
-            else if (idx === ansState.chosen) cls += " wrong";
-          }
-          return `<div class="${cls}" ${ansState ? "" : `onclick="arenaSubmitLbAnswer(${idx})"`}><div class="opt-key">${letters[idx]}</div><div class="opt-text">${opt}</div></div>`;
-        }).join("") + `</div>`;
+      ensureArenaDraftReset(r.code + ":LB:" + lbPlayIdx);
+      const partNames = { 1: "Trắc nghiệm", 2: "Đúng / Sai", 3: "Trả lời ngắn", 4: "Tự luận" };
+      const bodyLbHtml = renderArenaQuestionBody(q, subjObj, true, ansState, "arenaSubmitLbAnswer", true);
       const imgHtml = (q.img && subjObj && subjObj.images && subjObj.images[q.img]) ? `<div class="q-img-wrap"><img src="${subjObj.images[q.img]}" alt="Hình minh họa"></div>` : "";
+      const subjStep = (ref.subjIdx && ref.subjTotal) ? ` (${ref.subjIdx}/${ref.subjTotal})` : "";
       playHtml = `
         <div class="arena-card">
-          <div class="arena-subj-banner">📘 ${subjObj.name} • Câu ${lbPlayIdx + 1} / ${r.questions.length}</div>
+          <div class="arena-subj-banner">📘 ${subjObj.name}${subjStep} • ${partNames[q.part]} • Tổng: ${lbPlayIdx + 1} / ${r.questions.length}</div>
           <div class="q-stem">${q.q}</div>
           ${imgHtml}
-          ${optsHtml}
-          ${ansState ? `<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:${ansState.ok?'var(--ok)':'var(--err)'}">${ansState.ok ? '✓ Chính xác (+100đ)!' : '✕ Chưa đúng! Đáp án: ' + letters[q.ans]}</span>${lbPlayIdx < r.questions.length - 1 ? `<button class="btn btn-primary" onclick="arenaLbNext()">Câu tiếp theo →</button>` : ""}</div>` : ""}
+          ${bodyLbHtml}
+          ${ansState ? `<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-weight:700;color:${ansState.ok?'var(--ok)':(ansState.status==='part'?'var(--flag)':'var(--err)')}">${ansState.ok ? '✓ Chính xác!' : (ansState.status==='part' ? '◐ Đúng một phần! Chuẩn: ' + ansState.correctText : '✕ Chưa đúng! Chuẩn: ' + ansState.correctText)}</span>${lbPlayIdx < r.questions.length - 1 ? `<button class="btn btn-primary" onclick="arenaLbNext()">Câu tiếp theo →</button>` : ""}</div>` : ""}
         </div>`;
     }
 

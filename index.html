@@ -1264,8 +1264,9 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         </div>
 
         <div class="cfg-group">
-          <label class="cfg-lbl">3. Chọn các môn thi (tích 1 hoặc nhiều môn):</label>
+          <label class="cfg-lbl">3. Chọn các môn thi (tích theo thứ tự bạn muốn thi):</label>
           <div class="cfg-row" id="arSubjChecks"></div>
+          <div id="arSubjOrderPreview" style="font-size:12.2px;color:var(--primary);font-weight:600;margin-top:6px"></div>
           <div class="cfg-row" style="margin-top:8px">
             <span style="font-size:13px;color:var(--muted)">Số câu mỗi môn:</span>
             <select id="arPerSubj" class="cfg-select">
@@ -1280,10 +1281,11 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         </div>
 
         <div class="cfg-group">
-          <label class="cfg-lbl">4. Thứ tự môn thi (khi chọn từ 2 môn trở lên):</label>
-          <div class="cfg-row">
-            <label class="chk-pill"><input type="radio" name="arOrder" value="shuffle" checked> 🔀 Trộn lẫn tất cả các môn</label>
-            <label class="chk-pill"><input type="radio" name="arOrder" value="sequential"> 📚 Không trộn (hết môn này tự chuyển môn kế tiếp)</label>
+          <label class="cfg-lbl">4. Thứ tự môn &amp; câu hỏi:</label>
+          <div class="cfg-row" style="flex-direction:column;align-items:flex-start;gap:6px">
+            <label class="chk-pill"><input type="radio" name="arOrder" value="shuffle" checked> 🔀 Trộn lẫn tất cả các môn với nhau</label>
+            <label class="chk-pill"><input type="radio" name="arOrder" value="sequential"> 📚 Không trộn (đúng thứ tự câu từng môn — hết môn này mới chuyển sang môn tiếp theo)</label>
+            <label class="chk-pill"><input type="radio" name="arOrder" value="seq_shuffle_inner"> 🎯 Hết môn này mới qua môn tiếp theo (chỉ đảo câu bên trong từng môn, KHÔNG trộn lẫn môn)</label>
           </div>
         </div>
 
@@ -3493,6 +3495,8 @@ async function fbDelete(path) {
 }
 
 // ==================== ARENA PURE LOGIC (UNIT TESTABLE) ====================
+let arenaSelectedSubjOrder = [];
+
 function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal) {
   const rng = mulberry32(Number(seedVal) || 777);
   const seen = new Set();
@@ -3502,10 +3506,12 @@ function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal) {
     const sObj = SUBJECTS[sk];
     if (!sObj || !Array.isArray(sObj.bank)) continue;
     const mcqs = sObj.bank.filter(q => q.part === 1 && !seen.has(sk + ":" + q.id));
-    const picked = seededShuffle(mcqs, rng).slice(0, Math.min(perSubj, mcqs.length));
-    const refs = picked.map(q => {
+    // Strictly preserve original question order when orderMode === "sequential" (Không trộn)!
+    const sourceList = (orderMode === "sequential") ? mcqs : seededShuffle(mcqs, rng);
+    const picked = sourceList.slice(0, Math.min(perSubj, sourceList.length));
+    const refs = picked.map((q, idx) => {
       seen.add(sk + ":" + q.id);
-      return { subj: sk, qid: q.id };
+      return { subj: sk, qid: q.id, subjIdx: idx + 1, subjTotal: picked.length };
     });
     orderedSubjBlocks.push(refs);
   }
@@ -3514,7 +3520,8 @@ function buildArenaQuestionList(subjKeys, perSubj, orderMode, seedVal) {
   if (orderMode === "shuffle") {
     flat = seededShuffle(orderedSubjBlocks.flat(), rng);
   } else {
-    // Sequential: finish all questions of subject 1, then subject 2, etc.
+    // Both "sequential" (no shuffle at all) and "seq_shuffle_inner" (shuffle only inside each subject)
+    // strictly finish all questions of subject 1 before moving to subject 2!
     orderedSubjBlocks.forEach(blk => flat.push(...blk));
   }
   return flat;
@@ -3649,11 +3656,31 @@ function renderArenaSubjectCheckboxes() {
   if (!box) return;
   const list = ["toan", "vl", "hh", "sinh", "en", "tin"].filter(k => canAccessSubject(k));
   const icons = { toan: "📐", vl: "⚡", hh: "🧪", sinh: "🧬", en: "🇬🇧", tin: "💻" };
-  box.innerHTML = list.map((k, idx) => {
+  if (!arenaSelectedSubjOrder.length) arenaSelectedSubjOrder = list.slice(0, 2);
+  arenaSelectedSubjOrder = arenaSelectedSubjOrder.filter(k => list.includes(k));
+  box.innerHTML = list.map(k => {
     const s = SUBJECTS[k];
     const mcqCnt = s.bank.filter(q => q.part === 1).length;
-    return `<label class="chk-pill"><input type="checkbox" class="ar-subj-chk" value="${k}" ${idx < 2 ? "checked" : ""}> ${icons[k]} ${s.name} (${mcqCnt} TN)</label>`;
+    const checked = arenaSelectedSubjOrder.includes(k);
+    return `<label class="chk-pill"><input type="checkbox" class="ar-subj-chk" value="${k}" ${checked ? "checked" : ""} onchange="onArenaSubjToggle('${k}', this.checked)"> ${icons[k]} ${s.name} (${mcqCnt} TN)</label>`;
   }).join("");
+  updateArenaSubjOrderPreview();
+}
+
+function onArenaSubjToggle(k, isChecked) {
+  arenaSelectedSubjOrder = arenaSelectedSubjOrder.filter(x => x !== k);
+  if (isChecked) arenaSelectedSubjOrder.push(k);
+  updateArenaSubjOrderPreview();
+}
+
+function updateArenaSubjOrderPreview() {
+  const el = document.getElementById("arSubjOrderPreview");
+  if (!el) return;
+  if (!arenaSelectedSubjOrder.length) {
+    el.textContent = "⚠️ Chưa chọn môn nào.";
+    return;
+  }
+  el.textContent = "Thứ tự môn đã chọn: " + arenaSelectedSubjOrder.map((k, i) => `${i + 1}. ${SUBJECTS[k].name}`).join(" → ");
 }
 
 // ==================== ROOM CREATION, LISTING & JOINING ====================
@@ -3687,7 +3714,7 @@ async function arenaRefreshRoomList() {
             <span class="pill">👥 ${r.playerCount || 0}${r.mode === "team" ? "/" + (r.sizeA + r.sizeB) : ""}</span>
           </div>
           <div style="font-size:12.5px;color:var(--muted)">
-            Chủ phòng: <b>${r.hostName}</b> • Môn: <b>${subjsTxt}</b> (${r.orderMode === "shuffle" ? "Trộn" : "Lần lượt"})
+            Chủ phòng: <b>${r.hostName}</b> • Môn: <b>${subjsTxt}</b> (${r.orderMode === "shuffle" ? "Trộn lẫn môn" : (r.orderMode === "seq_shuffle_inner" ? "Hết môn chuyển (đảo câu trong môn)" : "Không trộn – đúng thứ tự")})
           </div>
         </div>
         <div style="display:flex;gap:6px">
@@ -3709,7 +3736,9 @@ async function arenaCreateRoom() {
   const perSubj = parseInt((document.getElementById("arPerSubj") || {}).value, 10) || 6;
   const orderMode = (document.querySelector('input[name="arOrder"]:checked') || {}).value || "shuffle";
   const hostPlays = !!(document.getElementById("arHostPlays") || {}).checked;
-  const selectedSubjs = Array.from(document.querySelectorAll(".ar-subj-chk:checked")).map(c => c.value);
+  const domChecked = Array.from(document.querySelectorAll(".ar-subj-chk:checked")).map(c => c.value);
+  const selectedSubjs = arenaSelectedSubjOrder.filter(k => domChecked.includes(k));
+  domChecked.forEach(k => { if (!selectedSubjs.includes(k)) selectedSubjs.push(k); });
 
   if (!selectedSubjs.length) { alert("Vui lòng tích chọn ít nhất 1 môn học!"); return; }
 
@@ -4367,7 +4396,7 @@ function renderArenaRoom() {
             ${r.mode === "team" ? `⚔️ Đấu đội luân phiên (${r.sizeA} vs ${r.sizeB})` : "🏆 Sân chơi Tập thể — Bảng thành tích"}
           </div>
           <div style="font-size:12.8px;color:var(--muted)">
-            Chủ phòng: <b>${r.hostName}</b> • Môn: <b>${subjsTxt}</b> • ${(r.questions||[]).length} câu (${r.orderMode === "shuffle" ? "Trộn môn" : "Hết môn tự chuyển"})
+            Chủ phòng: <b>${r.hostName}</b> • Môn: <b>${subjsTxt}</b> • ${(r.questions||[]).length} câu (${r.orderMode === "shuffle" ? "Trộn lẫn môn" : (r.orderMode === "seq_shuffle_inner" ? "Hết môn tự chuyển (đảo câu trong môn)" : "Không trộn – đúng thứ tự")})
           </div>
         </div>
       </div>
@@ -4416,9 +4445,12 @@ function renderArenaRoom() {
     const actPlayer = (r.players && r.players[turn.playerKey]) || { name: turn.playerKey };
     const letters = ["A", "B", "C", "D"];
 
-    // Detect sequential subject switch!
+    // Detect sequential subject switch & compute per-subject progress!
     const prevRef = r.turnIdx > 0 ? r.questions[r.turnIdx - 1] : null;
-    const justSwitchedSubj = (r.orderMode === "sequential" && prevRef && prevRef.subj !== ref.subj);
+    const isSeqMode = (r.orderMode === "sequential" || r.orderMode === "seq_shuffle_inner");
+    const justSwitchedSubj = (isSeqMode && prevRef && prevRef.subj !== ref.subj);
+    const subjStepTxt = (isSeqMode && ref.subjIdx && ref.subjTotal)
+      ? ` — Câu ${ref.subjIdx}/${ref.subjTotal} của môn này` : "";
 
     const renderTeamList = (keys, teamId) => keys.map((k, idx) => {
       const p = (r.players && r.players[k]) || { name: k, score: 0, correct: 0, streak: 0 };
@@ -4507,7 +4539,7 @@ function renderArenaRoom() {
       ${justSwitchedSubj ? `<div class="auth-msg info" style="display:block">📚 Đã hoàn thành môn trước — Tự động chuyển sang môn: <b>${subjObj.name}</b>!</div>` : ""}
 
       <div class="arena-card">
-        <div class="arena-subj-banner">📘 Môn: ${subjObj ? subjObj.name : ref.subj} • Câu ${r.turnIdx + 1}/${r.questions.length}</div>
+        <div class="arena-subj-banner">📘 Môn: ${subjObj ? subjObj.name : ref.subj}${subjStepTxt} • Tổng: ${r.turnIdx + 1}/${r.questions.length}</div>
         <div class="q-stem">${q ? q.q : ""}</div>
         ${imgHtml}
         ${optsHtml}

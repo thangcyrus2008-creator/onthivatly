@@ -969,6 +969,101 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 }
 @media print { #arenaView, #arenaMemeOverlay { display: none !important; } }
 
+
+/* ===== ACHIEVEMENT LEADERBOARD & STUDY-TIME TRACKER ===== */
+.lb-wrap { max-width: 1180px; margin: 22px auto 52px; padding: 0 18px; }
+.lb-hero {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 5px solid var(--primary); border-radius: 14px;
+  padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.lb-hero h1 { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.lb-hero p { font-size: 13.5px; color: var(--muted); max-width: 660px; line-height: 1.5; }
+.lb-my-card {
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+  border: 1.5px solid var(--primary-border); border-radius: 13px;
+  padding: 14px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: center;
+}
+.lb-my-stat {
+  background: #fff; border: 1px solid var(--border); border-radius: 9px;
+  padding: 9px 11px; text-align: center;
+}
+.lb-my-stat .v { font-size: 18px; font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; }
+.lb-my-stat .k { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.lb-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.lb-main-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--border); padding-bottom: 10px;
+}
+.lb-mtab {
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-weight: 700; font-size: 13.8px; padding: 8px 15px; border-radius: 9px;
+  cursor: pointer; transition: all .14s;
+}
+.lb-mtab:hover { border-color: var(--primary-border); color: var(--primary); }
+.lb-mtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.lb-subj-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.lb-stab {
+  border: 1px solid var(--border-strong); background: #fff; color: var(--text);
+  font-weight: 700; font-size: 12.8px; padding: 6px 12px; border-radius: 999px;
+  cursor: pointer; transition: all .14s;
+}
+.lb-stab:hover { border-color: var(--primary); color: var(--primary); }
+.lb-stab.active { background: #0F172A; color: #fff; border-color: #0F172A; }
+.lb-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 12px;
+}
+.lb-tbl-wrap {
+  max-height: 540px; overflow: auto; border: 1px solid var(--border); border-radius: 10px;
+}
+.lb-tbl { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+.lb-tbl th, .lb-tbl td {
+  padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
+}
+.lb-tbl th {
+  position: sticky; top: 0; background: #F1F5F9; color: #0F172A;
+  font-weight: 800; font-size: 12.4px; z-index: 2;
+}
+.lb-tbl tr.lb-me {
+  background: #EFF6FF !important; font-weight: 700;
+}
+.lb-tbl tr.lb-top1 td:first-child { color: #B45309; font-size: 16px; }
+.lb-tbl tr.lb-top2 td:first-child { color: #475569; font-size: 15.5px; }
+.lb-tbl tr.lb-top3 td:first-child { color: #9A3412; font-size: 15px; }
+.lb-tbl tr:hover { background: #F8FAFC; }
+.lb-podium {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+}
+.lb-pod {
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 14px;
+  text-align: center; background: var(--surface-2);
+}
+.lb-pod.p1 { background: linear-gradient(180deg, #FEF9C3 0%, #FFFFFF 100%); border-color: #F59E0B; }
+.lb-pod.p2 { background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%); border-color: #94A3B8; }
+.lb-pod.p3 { background: linear-gradient(180deg, #FFEDD5 0%, #FFFFFF 100%); border-color: #F97316; }
+.lb-pod .medal { font-size: 26px; line-height: 1; margin-bottom: 5px; }
+.lb-pod .nm { font-size: 14.5px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.lb-pod .sc { font-size: 19px; font-weight: 900; color: var(--primary); }
+.lb-pod .tm { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lb-live-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+}
+@media (max-width: 900px) {
+  .lb-my-card { grid-template-columns: repeat(2, 1fr); }
+  .lb-podium { grid-template-columns: 1fr; }
+}
+@media print { #leaderboardView { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1052,6 +1147,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <button class="subj-btn" id="navEN" onclick="openSubject('en')">🇬🇧 Tiếng Anh 11 (107)</button>
         <button class="subj-btn hidden" id="navTIN" onclick="openSubject('tin')">💻 Tin học 11 (52)</button>
         <button class="subj-btn" id="navARENA" style="border-color:#60A5FA;background:rgba(37,99,235,.32);color:#fff" onclick="openArena()">⚔️ Đấu trường</button>
+        <button class="subj-btn" id="navLB" style="border-color:#FBBF24;background:rgba(217,119,6,.32);color:#fff" onclick="openLeaderboard('total')">🏆 Thành tích</button>
       </div>
       <div class="user-chip" id="authUserBar"></div>
     </div>
@@ -1250,7 +1346,10 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
       <div style="font-size:15.5px;font-weight:800;color:var(--primary)">⚔️ Đấu trường Trực tuyến — Thi cặp 1v1, 1v2, 2v2, Chia 2 đội &amp; Mở Mic nói chuyện</div>
       <div style="font-size:13.2px;color:var(--muted);margin-top:3px">Ai cũng có thể tạo phòng nhận mã 6 chữ số • Chọn nhiều môn (trộn hoặc lần lượt) • Tự động khóa âm thanh người đang trả lời để chống nhắc bài!</div>
     </div>
-    <button class="btn btn-primary" style="padding:10px 18px;font-size:14px" onclick="openArena()">⚔️ Vào Đấu trường ngay →</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" style="padding:10px 15px;font-size:13.8px" onclick="openLeaderboard('total')">🏆 Bảng thành tích &amp; TG học</button>
+      <button class="btn btn-primary" style="padding:10px 18px;font-size:14px" onclick="openArena()">⚔️ Vào Đấu trường ngay →</button>
+    </div>
   </div>
 
   <div class="hub-feats">
@@ -1321,6 +1420,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <input type="text" id="arenaJoinCode" class="arena-code-input" maxlength="6" placeholder="Mã 6 số"
                onkeydown="if(event.key==='Enter') arenaJoinByCode()">
         <button class="btn btn-primary" style="padding:11px 16px" onclick="arenaJoinByCode()">🚀 Vào phòng</button>
+        <button class="btn" style="padding:11px 14px" onclick="openLeaderboard('arena')">🏆 BXH Đấu trường</button>
       </div>
     </div>
 
@@ -1463,6 +1563,59 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
     <div class="arena-meme-hint">(Bấm bất kì đâu để đóng nhanh)</div>
   </div>
 </div>
+
+
+<!-- ==================== LEADERBOARD & STUDY-TIME VIEW ==================== -->
+<section id="leaderboardView" class="lb-wrap hidden">
+  <div class="lb-hero">
+    <div>
+      <h1>🏆 Bảng Thành Tích &amp; Thời Gian Học — Lớp 11</h1>
+      <p>Tự động cộng dồn <b>thời gian học</b> và <b>điểm số cao nhất</b> theo thời gian thực khi bạn ôn tập Azota, Quizizz hoặc thi đấu Đấu trường. Đồng bộ trực tiếp cho cả lớp qua Cloud!</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="lb-live-pill" id="lbLiveBadge">⏱️ Đang đếm giờ tự động</span>
+      <button class="btn btn-sm btn-primary" onclick="refreshLeaderboard(true)">🔄 Làm mới</button>
+      <button class="btn btn-sm" onclick="openHome()">← Về chọn môn</button>
+    </div>
+  </div>
+
+  <!-- PERSONAL SUMMARY STRIP -->
+  <div class="lb-my-card" id="lbMySummary"></div>
+
+  <div class="lb-card">
+    <div class="lb-main-tabs" role="tablist">
+      <button class="lb-mtab active" id="lbTabBtnTotal" onclick="switchLbTab('total')">📊 Bảng Tổng (Học + Đấu trường)</button>
+      <button class="lb-mtab" id="lbTabBtnSubject" onclick="switchLbTab('subject')">📚 Bảng Theo Từng Môn</button>
+      <button class="lb-mtab" id="lbTabBtnArena" onclick="switchLbTab('arena')">⚔️ Bảng Riêng Đấu Trường</button>
+    </div>
+
+    <!-- Subject filter pills (shown only in "subject" tab) -->
+    <div class="lb-subj-tabs hidden" id="lbSubjTabs"></div>
+
+    <div class="lb-toolbar">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="text" id="lbSearchInput" class="cfg-input" style="width:230px" placeholder="Tìm tên học sinh..."
+               oninput="lbSearchText=this.value; renderLeaderboardTable()">
+        <label class="chk-pill" style="font-size:12.5px">
+          <input type="checkbox" id="lbShowAllChk" onchange="lbOnlyActive=!this.checked; renderLeaderboardTable()">
+          Hiện cả bạn chưa có dữ liệu
+        </label>
+      </div>
+      <div id="lbSortNote" style="font-size:12.2px;color:var(--muted)"></div>
+    </div>
+
+    <!-- Top 3 Podium -->
+    <div class="lb-podium" id="lbPodium"></div>
+
+    <!-- Main Table -->
+    <div class="lb-tbl-wrap">
+      <table class="lb-tbl">
+        <thead id="lbThead"></thead>
+        <tbody id="lbTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
 
 <!-- MODAL: CONFIG & SHUFFLE -->
@@ -1818,7 +1971,7 @@ function updateSubjectVisibility() {
 }
 
 function updateTopSubjNav() {
-  const map = { home: "navHome", toan: "navTOAN", vl: "navVL", hh: "navHH", sinh: "navSINH", en: "navEN", tin: "navTIN", arena: "navARENA" };
+  const map = { home: "navHome", toan: "navTOAN", vl: "navVL", hh: "navHH", sinh: "navSINH", en: "navEN", tin: "navTIN", arena: "navARENA", leaderboard: "navLB" };
   Object.entries(map).forEach(([k, id]) => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("active", currentView === k);
@@ -1832,6 +1985,8 @@ function openHome() {
     return;
   }
   if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
+  if (typeof hideLeaderboardViewIfOpen === "function") hideLeaderboardViewIfOpen();
+  if (typeof flushStatsNow === "function") flushStatsNow(false);
   if (activeSubj) saveState();
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   currentView = "home";
@@ -1851,6 +2006,8 @@ function openSubject(key, forcedMode) {
     return;
   }
   if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
+  if (typeof hideLeaderboardViewIfOpen === "function") hideLeaderboardViewIfOpen();
+  if (typeof flushStatsNow === "function") flushStatsNow(false);
   if (currentView === key && !forcedMode) return;
   if (isProctorLocked()) {
     showToast("🛡️ Đang bật Thi nghiêm túc — hãy nộp bài hoặc tắt chế độ nghiêm túc trước khi đổi môn!");
@@ -2334,6 +2491,9 @@ function recordHistory(modeLabel) {
     dur: formatTime(state.elapsedSec), violations: state.violations || 0
   });
   saveJSON(k.history, hist.slice(0, 30));
+  if (typeof statsRecordSubjectAttempt === "function") {
+    statsRecordSubjectAttempt(activeSubj.key, tot.score10, tot.objCorrect, tot.objTotal, state.elapsedSec, modeLabel);
+  }
 }
 
 // ==================== RENDERING ====================
@@ -3188,6 +3348,7 @@ function enterAppAfterAuth(welcomeHtml) {
   if (gate) gate.classList.add("hidden");
   renderUserHeaderChip();
   if (typeof updateSubjectVisibility === "function") updateSubjectVisibility();
+  if (typeof initStatsTracking === "function") initStatsTracking();
   if (welcomeHtml) {
     const plain = welcomeHtml.replace(/<[^>]+>/g, "");
     showToast(plain);
@@ -3210,9 +3371,11 @@ function renderUserHeaderChip() {
 
 function logoutAuth() {
   if (isProctorLocked()) { showToast("🛡️ Không thể đăng xuất khi đang bật Thi nghiêm túc!"); return; }
+  if (typeof stopStatsTrackingOnLogout === "function") stopStatsTrackingOnLogout();
   if (typeof arenaRoomCode !== "undefined" && arenaRoomCode && typeof arenaLeaveRoom === "function") arenaLeaveRoom(false);
   if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
-  if (currentView === "tin" || currentView === "arena") openHome();
+  if (typeof hideLeaderboardViewIfOpen === "function") hideLeaderboardViewIfOpen();
+  if (currentView === "tin" || currentView === "arena" || currentView === "leaderboard") openHome();
   currentSession = null;
   try { localStorage.removeItem(AUTH_SESSION_LS_KEY); } catch(e) {}
   if (typeof updateSubjectVisibility === "function") updateSubjectVisibility();
@@ -4188,6 +4351,8 @@ function openArena() {
     return;
   }
   if (activeSubj) saveState();
+  if (typeof flushStatsNow === "function") flushStatsNow(false);
+  if (typeof hideLeaderboardViewIfOpen === "function") hideLeaderboardViewIfOpen();
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   currentView = "arena";
   activeSubj = null;
@@ -5464,6 +5629,7 @@ function renderArenaRoom() {
   }
 
   // ===== CASE 4: FINISHED =====
+  if (typeof statsRecordArenaMatch === "function") statsRecordArenaMatch(r);
   const sA = (r.scores && r.scores.A) || 0, sB = (r.scores && r.scores.B) || 0;
   const bA = (r.bestStreaks && r.bestStreaks.A) || 0, bB = (r.bestStreaks && r.bestStreaks.B) || 0;
   let winTxt = "🏆 KẾT QUẢ BẢNG THÀNH TÍCH";
@@ -5492,10 +5658,668 @@ function renderArenaRoom() {
         <tbody>${rankRows}</tbody>
       </table>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-soft" onclick="openLeaderboard('arena')">🏆 Xem BXH Đấu trường</button>
         <button class="btn btn-primary" onclick="arenaLeaveRoom(false)">← Về sảnh Đấu trường</button>
       </div>
     </div>`;
 }
+
+
+// ==================== STUDY-TIME & LEADERBOARD ENGINE (/lop11_stats) ====================
+const STATS_LS_KEY = "lop11_stats_local_v1";
+const STATS_ROOMS_LS_KEY = "lop11_stats_rooms_v1";
+const STATS_SUBJ_KEYS = ["toan", "vl", "hh", "sinh", "en", "tin"];
+
+let statsAllDB = {};          // { [userKey]: studentStatsRecord }
+let statsMyRec = null;        // cached local copy of current user's record
+let statsPendingStudy = {};   // { [subjKey]: seconds }
+let statsPendingArena = 0;    // seconds
+let statsTickHandle = null;
+let statsFlushHandle = null;
+let statsInitializedFor = "";
+let statsRecordedRooms = {};  // { [roomCode]: true }
+let lbActiveTab = "total";    // "total" | "subject" | "arena"
+let lbActiveSubj = "toan";
+let lbSearchText = "";
+let lbOnlyActive = true;
+
+function buildDefaultStatsEntry(key, name) {
+  return {
+    key: key || "",
+    name: name || key || "",
+    updatedAt: 0,
+    totalStudySec: 0,
+    arenaSec: 0,
+    subjects: {},
+    arena: {
+      points: 0,
+      matches: 0,
+      wins: 0,
+      correct: 0,
+      done: 0,
+      bestStreak: 0
+    }
+  };
+}
+
+function formatDurationVN(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  if (s === 0) return "0s";
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}g ${String(m).padStart(2, "0")}p`;
+  if (m > 0) return `${m}p ${String(r).padStart(2, "0")}s`;
+  return `${r}s`;
+}
+
+function computeStudentTotals(rec, visibleSubjKeys) {
+  const r = rec || buildDefaultStatsEntry("", "");
+  const keys = Array.isArray(visibleSubjKeys) && visibleSubjKeys.length ? visibleSubjKeys : ["toan", "vl", "hh", "sinh", "en"];
+  const subs = r.subjects || {};
+  let studySec = 0;
+  let studyPts = 0;       // bestScore (0..10) * 10 per subject => max 100 pts/subj
+  let studyScoreSum = 0;  // sum of bestScore (0..10)
+  let subjDoneCount = 0;
+  let correctTotal = 0;
+  let attemptsTotal = 0;
+
+  keys.forEach(sk => {
+    const sr = subs[sk];
+    if (!sr) return;
+    studySec += Number(sr.studySec) || 0;
+    const att = Number(sr.attempts) || 0;
+    attemptsTotal += att;
+    correctTotal += Number(sr.bestCorrect) || 0;
+    const best = Math.max(0, Math.min(10, Number(sr.bestScore) || 0));
+    if (att > 0 || best > 0) {
+      subjDoneCount++;
+      studyScoreSum += best;
+      studyPts += Math.round(best * 10);
+    }
+  });
+
+  // Also include studySec from any non-visible subject so user's total tracked time isn't dropped
+  if (Number(r.totalStudySec) > studySec) studySec = Number(r.totalStudySec) || studySec;
+
+  const ar = r.arena || {};
+  const arenaPts = Number(ar.points) || 0;
+  const arenaSec = Number(r.arenaSec) || 0;
+  const arenaMatches = Number(ar.matches) || 0;
+  const arenaWins = Number(ar.wins) || 0;
+  const arenaCorrect = Number(ar.correct) || 0;
+  const arenaDone = Number(ar.done) || 0;
+  const arenaBestStreak = Number(ar.bestStreak) || 0;
+  const arenaWinRate = arenaMatches > 0 ? Math.round((arenaWins / arenaMatches) * 100) : 0;
+
+  const totalScore = studyPts + arenaPts;
+  const totalSec = studySec + arenaSec;
+  const hasActivity = (totalSec > 0 || attemptsTotal > 0 || totalScore > 0 || arenaMatches > 0);
+
+  return {
+    key: r.key, name: r.name,
+    studySec, arenaSec, totalSec,
+    studyPts, studyScoreSum, subjDoneCount,
+    correctTotal, attemptsTotal,
+    arenaPts, arenaMatches, arenaWins, arenaWinRate, arenaCorrect, arenaDone, arenaBestStreak,
+    totalScore, hasActivity, updatedAt: r.updatedAt || 0
+  };
+}
+
+function sortLeaderboardRows(rows, tab, subjKey) {
+  const arr = rows.slice();
+  if (tab === "arena") {
+    return arr.sort((a, b) =>
+      (b.arenaPts - a.arenaPts) ||
+      (b.arenaWins - a.arenaWins) ||
+      (b.arenaBestStreak - a.arenaBestStreak) ||
+      (b.arenaSec - a.arenaSec) ||
+      a.name.localeCompare(b.name, "vi")
+    );
+  }
+  if (tab === "subject") {
+    return arr.sort((a, b) =>
+      (b.bestScore - a.bestScore) ||
+      (b.bestCorrect - a.bestCorrect) ||
+      (b.studySec - a.studySec) ||
+      (b.attempts - a.attempts) ||
+      a.name.localeCompare(b.name, "vi")
+    );
+  }
+  // total
+  return arr.sort((a, b) =>
+    (b.totalScore - a.totalScore) ||
+    (b.studyPts - a.studyPts) ||
+    (b.totalSec - a.totalSec) ||
+    (b.attemptsTotal - a.attemptsTotal) ||
+    a.name.localeCompare(b.name, "vi")
+  );
+}
+
+function statsLoadLocalCache() {
+  const saved = loadJSON(STATS_LS_KEY, null);
+  if (saved && typeof saved === "object") statsAllDB = saved;
+  const rms = loadJSON(STATS_ROOMS_LS_KEY, null);
+  if (rms && typeof rms === "object") statsRecordedRooms = rms;
+}
+
+function statsSaveLocalCache() {
+  saveJSON(STATS_LS_KEY, statsAllDB);
+  saveJSON(STATS_ROOMS_LS_KEY, statsRecordedRooms);
+}
+
+function parseDurStrToSec(durStr) {
+  if (!durStr) return 0;
+  const parts = String(durStr).trim().split(":").map(x => parseInt(x, 10) || 0);
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+
+function ensureMyStatsRec() {
+  if (!currentSession) return null;
+  if (!statsMyRec || statsMyRec.key !== currentSession.key) {
+    const existing = statsAllDB[currentSession.key];
+    statsMyRec = existing
+      ? JSON.parse(JSON.stringify(existing))
+      : buildDefaultStatsEntry(currentSession.key, currentSession.name);
+    statsMyRec.key = currentSession.key;
+    statsMyRec.name = currentSession.name;
+    if (!statsMyRec.subjects) statsMyRec.subjects = {};
+    if (!statsMyRec.arena) statsMyRec.arena = { points: 0, matches: 0, wins: 0, correct: 0, done: 0, bestStreak: 0 };
+  }
+  return statsMyRec;
+}
+
+function seedStatsFromLocalHistory() {
+  const rec = ensureMyStatsRec();
+  if (!rec) return false;
+  let changed = false;
+  STATS_SUBJ_KEYS.forEach(sk => {
+    const subj = SUBJECTS[sk];
+    if (!subj) return;
+    const hist = loadJSON(lsKeys(subj).history, []);
+    if (!Array.isArray(hist) || !hist.length) return;
+    const cur = rec.subjects[sk] || { bestScore: 0, lastScore: 0, bestCorrect: 0, totalQ: subj.bank.length, attempts: 0, studySec: 0, lastAt: "" };
+    if ((cur.attempts || 0) === 0) {
+      const bestH = hist.reduce((acc, h) => (Number(h.score10) || 0) > (Number(acc.score10) || 0) ? h : acc, hist[0]);
+      const sumSec = hist.reduce((s, h) => s + parseDurStrToSec(h.dur), 0);
+      cur.bestScore = Number((Number(bestH.score10) || 0).toFixed(2));
+      cur.lastScore = Number((Number(hist[0].score10) || 0).toFixed(2));
+      cur.bestCorrect = Number(bestH.objCorrect) || 0;
+      cur.totalQ = Number(bestH.objTotal) || subj.bank.length;
+      cur.attempts = hist.length;
+      cur.studySec = Math.max(Number(cur.studySec) || 0, sumSec);
+      cur.lastAt = hist[0].at || "";
+      rec.subjects[sk] = cur;
+      changed = true;
+    }
+  });
+  if (changed) {
+    rec.totalStudySec = Object.values(rec.subjects).reduce((s, x) => s + (Number(x.studySec) || 0), 0);
+    rec.updatedAt = Date.now();
+    statsAllDB[rec.key] = JSON.parse(JSON.stringify(rec));
+    statsSaveLocalCache();
+  }
+  return changed;
+}
+
+async function initStatsTracking() {
+  if (!currentSession) return;
+  if (statsInitializedFor === currentSession.key) return;
+  statsInitializedFor = currentSession.key;
+  statsLoadLocalCache();
+
+  // Pull existing cloud stats for current user first so we never overwrite prior cloud records!
+  const remoteMine = await fbGet("/lop11_stats/" + currentSession.key);
+  if (remoteMine && typeof remoteMine === "object") {
+    statsMyRec = Object.assign(buildDefaultStatsEntry(currentSession.key, currentSession.name), remoteMine);
+    if (!statsMyRec.subjects) statsMyRec.subjects = {};
+    if (!statsMyRec.arena) statsMyRec.arena = { points: 0, matches: 0, wins: 0, correct: 0, done: 0, bestStreak: 0 };
+    statsAllDB[currentSession.key] = JSON.parse(JSON.stringify(statsMyRec));
+  } else {
+    ensureMyStatsRec();
+  }
+
+  const seeded = seedStatsFromLocalHistory();
+  if (seeded || !remoteMine) {
+    await flushStatsNow(true);
+  }
+
+  if (statsTickHandle) clearInterval(statsTickHandle);
+  statsTickHandle = setInterval(() => {
+    if (!currentSession || (typeof document !== "undefined" && document.hidden)) return;
+    if (STATS_SUBJ_KEYS.includes(currentView)) {
+      statsPendingStudy[currentView] = (statsPendingStudy[currentView] || 0) + 1;
+    } else if (currentView === "arena" && typeof arenaRoomCode !== "undefined" && arenaRoomCode && typeof arenaRoomData !== "undefined" && arenaRoomData && arenaRoomData.status === "playing") {
+      statsPendingArena += 1;
+    }
+  }, 1000);
+
+  if (statsFlushHandle) clearInterval(statsFlushHandle);
+  statsFlushHandle = setInterval(() => { flushStatsNow(false); }, 25000);
+}
+
+function stopStatsTrackingOnLogout() {
+  flushStatsNow(false);
+  if (statsTickHandle) { clearInterval(statsTickHandle); statsTickHandle = null; }
+  if (statsFlushHandle) { clearInterval(statsFlushHandle); statsFlushHandle = null; }
+  statsInitializedFor = "";
+  statsMyRec = null;
+  statsPendingStudy = {};
+  statsPendingArena = 0;
+}
+
+function absorbPendingTimeIntoRec() {
+  const rec = ensureMyStatsRec();
+  if (!rec) return false;
+  let dirty = false;
+  Object.entries(statsPendingStudy).forEach(([sk, sec]) => {
+    if (!sec || sec <= 0) return;
+    if (!rec.subjects[sk]) {
+      const sObj = SUBJECTS[sk];
+      rec.subjects[sk] = { bestScore: 0, lastScore: 0, bestCorrect: 0, totalQ: sObj ? sObj.bank.length : 0, attempts: 0, studySec: 0, lastAt: "" };
+    }
+    rec.subjects[sk].studySec = (Number(rec.subjects[sk].studySec) || 0) + sec;
+    rec.subjects[sk].lastAt = nowVnStr();
+    statsPendingStudy[sk] = 0;
+    dirty = true;
+  });
+  if (statsPendingArena > 0) {
+    rec.arenaSec = (Number(rec.arenaSec) || 0) + statsPendingArena;
+    statsPendingArena = 0;
+    dirty = true;
+  }
+  if (dirty) {
+    rec.totalStudySec = Object.values(rec.subjects).reduce((s, x) => s + (Number(x.studySec) || 0), 0);
+    rec.updatedAt = Date.now();
+    statsAllDB[rec.key] = JSON.parse(JSON.stringify(rec));
+    statsSaveLocalCache();
+  }
+  return dirty;
+}
+
+async function flushStatsNow(forcePush, useKeepalive) {
+  if (!currentSession) return false;
+  const dirty = absorbPendingTimeIntoRec();
+  if (!dirty && !forcePush) return false;
+  const rec = ensureMyStatsRec();
+  if (!rec) return false;
+  rec.updatedAt = Date.now();
+  statsAllDB[rec.key] = JSON.parse(JSON.stringify(rec));
+  statsSaveLocalCache();
+
+  const base = arenaBaseUrl();
+  if (!base || typeof fetch !== "function") return false;
+  try {
+    const r = await fetch(base + "/lop11_stats/" + rec.key + ".json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(rec),
+      keepalive: !!useKeepalive
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
+async function statsRecordSubjectAttempt(subjKey, score10, objCorrect, objTotal, elapsedSec, modeLabel) {
+  if (!currentSession || !subjKey) return;
+  const rec = ensureMyStatsRec();
+  absorbPendingTimeIntoRec();
+  if (!rec.subjects[subjKey]) {
+    rec.subjects[subjKey] = { bestScore: 0, lastScore: 0, bestCorrect: 0, totalQ: objTotal || 0, attempts: 0, studySec: 0, lastAt: "" };
+  }
+  const s = rec.subjects[subjKey];
+  const sc = Number((Math.max(0, Math.min(10, Number(score10) || 0))).toFixed(2));
+  s.attempts = (Number(s.attempts) || 0) + 1;
+  s.lastScore = sc;
+  s.lastMode = modeLabel || "";
+  s.lastAt = nowVnStr();
+  s.totalQ = Number(objTotal) || s.totalQ || 0;
+  if (sc >= (Number(s.bestScore) || 0)) {
+    s.bestScore = sc;
+    s.bestCorrect = Math.max(Number(s.bestCorrect) || 0, Number(objCorrect) || 0);
+  }
+  // Ensure recorded studySec is at least elapsedSec if first attempt
+  if (Number(elapsedSec) > 0 && (Number(s.studySec) || 0) < Number(elapsedSec)) {
+    s.studySec = Number(elapsedSec);
+  }
+  rec.totalStudySec = Object.values(rec.subjects).reduce((sum, x) => sum + (Number(x.studySec) || 0), 0);
+  await flushStatsNow(true);
+}
+
+async function statsRecordArenaMatch(room) {
+  if (!currentSession || !room || !room.code || room.status !== "finished") return;
+  if (statsRecordedRooms[room.code]) return;
+  const myKey = currentSession.key;
+  const me = room.players && room.players[myKey];
+  if (!me) return;
+
+  statsRecordedRooms[room.code] = true;
+  statsSaveLocalCache();
+
+  const rec = ensureMyStatsRec();
+  absorbPendingTimeIntoRec();
+  if (!rec.arena) rec.arena = { points: 0, matches: 0, wins: 0, correct: 0, done: 0, bestStreak: 0 };
+
+  let won = false;
+  if (room.mode === "team") {
+    const sA = (room.scores && room.scores.A) || 0;
+    const sB = (room.scores && room.scores.B) || 0;
+    const myTeam = (room.teamA || []).includes(myKey) ? "A" : ((room.teamB || []).includes(myKey) ? "B" : "");
+    if (myTeam === "A" && sA > sB) won = true;
+    else if (myTeam === "B" && sB > sA) won = true;
+  } else {
+    const ranked = Object.values(room.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+    if (ranked.length && ranked[0].key === myKey && (me.score || 0) > 0) won = true;
+  }
+
+  rec.arena.points = (Number(rec.arena.points) || 0) + (Number(me.score) || 0);
+  rec.arena.matches = (Number(rec.arena.matches) || 0) + 1;
+  rec.arena.wins = (Number(rec.arena.wins) || 0) + (won ? 1 : 0);
+  rec.arena.correct = (Number(rec.arena.correct) || 0) + (Number(me.correct) || 0);
+  rec.arena.done = (Number(rec.arena.done) || 0) + (Number(me.done) || 0);
+  rec.arena.bestStreak = Math.max(Number(rec.arena.bestStreak) || 0, Number(me.bestStreak) || 0);
+  await flushStatsNow(true);
+}
+
+// ==================== OPEN / RENDER LEADERBOARD VIEW ====================
+function hideLeaderboardViewIfOpen() {
+  const el = document.getElementById("leaderboardView");
+  if (el) el.classList.add("hidden");
+}
+
+async function openLeaderboard(initialTab) {
+  if (isProctorLocked()) {
+    showToast("🛡️ Đang bật Thi nghiêm túc — hãy nộp bài hoặc tắt chế độ nghiêm túc trước khi xem Bảng thành tích!");
+    playTone(false);
+    return;
+  }
+  if (activeSubj) saveState();
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  await flushStatsNow(false);
+  if (typeof hideArenaViewIfOpen === "function") hideArenaViewIfOpen();
+  currentView = "leaderboard";
+  activeSubj = null;
+
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("appTopbar").classList.add("hidden");
+  document.getElementById("leaderboardView").classList.remove("hidden");
+  document.title = "🏆 Bảng thành tích & Thời gian học — Lớp 11";
+  updateTopSubjNav();
+
+  if (initialTab === "total" || initialTab === "subject" || initialTab === "arena") {
+    lbActiveTab = initialTab;
+  }
+  renderLbSubjTabs();
+  syncLbTabButtons();
+  await refreshLeaderboard(false);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchLbTab(tab) {
+  lbActiveTab = tab;
+  syncLbTabButtons();
+  renderLbSubjTabs();
+  renderLeaderboardTable();
+}
+
+function selectLbSubj(sk) {
+  lbActiveSubj = sk;
+  renderLbSubjTabs();
+  renderLeaderboardTable();
+}
+
+function syncLbTabButtons() {
+  document.getElementById("lbTabBtnTotal").classList.toggle("active", lbActiveTab === "total");
+  document.getElementById("lbTabBtnSubject").classList.toggle("active", lbActiveTab === "subject");
+  document.getElementById("lbTabBtnArena").classList.toggle("active", lbActiveTab === "arena");
+  document.getElementById("lbSubjTabs").classList.toggle("hidden", lbActiveTab !== "subject");
+}
+
+function renderLbSubjTabs() {
+  const box = document.getElementById("lbSubjTabs");
+  if (!box) return;
+  const icons = { toan: "📐", vl: "⚡", hh: "🧪", sinh: "🧬", en: "🇬🇧", tin: "💻" };
+  const avail = STATS_SUBJ_KEYS.filter(k => canAccessSubject(k));
+  if (!avail.includes(lbActiveSubj)) lbActiveSubj = avail[0] || "toan";
+  box.innerHTML = avail.map(k => {
+    const s = SUBJECTS[k];
+    return `<button class="lb-stab ${lbActiveSubj === k ? 'active' : ''}" onclick="selectLbSubj('${k}')">${icons[k]} ${s.name}</button>`;
+  }).join("");
+}
+
+async function refreshLeaderboard(showMsg) {
+  await flushStatsNow(false);
+  const remote = await fbGet("/lop11_stats");
+  if (remote && typeof remote === "object") {
+    statsAllDB = remote;
+    if (currentSession && statsMyRec) {
+      // Keep local fresher copy if remote lags slightly
+      const remMine = statsAllDB[currentSession.key];
+      if (!remMine || (statsMyRec.updatedAt || 0) >= (remMine.updatedAt || 0)) {
+        statsAllDB[currentSession.key] = JSON.parse(JSON.stringify(statsMyRec));
+      } else {
+        statsMyRec = JSON.parse(JSON.stringify(remMine));
+      }
+    }
+    statsSaveLocalCache();
+  }
+  renderLeaderboardTable();
+  if (showMsg) showToast("🔄 Đã cập nhật Bảng thành tích mới nhất!");
+}
+
+function getAllKnownStudentsMap() {
+  const map = {};
+  if (authDB && authDB.users) {
+    Object.values(authDB.users).forEach(u => {
+      if (u && u.key) map[u.key] = buildDefaultStatsEntry(u.key, u.name);
+    });
+  }
+  Object.entries(statsAllDB || {}).forEach(([k, rec]) => {
+    if (rec && typeof rec === "object") {
+      map[k] = Object.assign(buildDefaultStatsEntry(k, rec.name || (map[k] && map[k].name) || k), rec);
+    }
+  });
+  return map;
+}
+
+function renderMedal(rank) {
+  if (rank === 1) return "🥇";
+  if (rank === 2) return "🥈";
+  if (rank === 3) return "🥉";
+  return "#" + rank;
+}
+
+function renderLeaderboardTable() {
+  const visibleSubjs = STATS_SUBJ_KEYS.filter(k => canAccessSubject(k));
+  const stuMap = getAllKnownStudentsMap();
+  const qNorm = normNameKey(lbSearchText);
+  const myKey = currentSession ? currentSession.key : "";
+
+  // Compute personal summary card first
+  const myBox = document.getElementById("lbMySummary");
+  if (myBox && myKey) {
+    const myTot = computeStudentTotals(stuMap[myKey], visibleSubjs);
+    const allForRank = sortLeaderboardRows(
+      Object.values(stuMap).map(r => computeStudentTotals(r, visibleSubjs)),
+      "total"
+    );
+    const myRank = allForRank.findIndex(x => x.key === myKey) + 1;
+    myBox.innerHTML = `
+      <div class="lb-my-stat"><div class="v">${myRank ? "#" + myRank : "—"}</div><div class="k">Hạng tổng của bạn</div></div>
+      <div class="lb-my-stat"><div class="v">${myTot.totalScore.toLocaleString("vi-VN")}</div><div class="k">Tổng điểm (Học + ĐT)</div></div>
+      <div class="lb-my-stat"><div class="v">${myTot.studyPts} / ${visibleSubjs.length * 100}</div><div class="k">Điểm ôn ${myTot.subjDoneCount}/${visibleSubjs.length} môn</div></div>
+      <div class="lb-my-stat"><div class="v">${myTot.arenaPts.toLocaleString("vi-VN")} đ</div><div class="k">Điểm Đấu trường (${myTot.arenaWins} thắng)</div></div>
+      <div class="lb-my-stat"><div class="v">${formatDurationVN(myTot.totalSec)}</div><div class="k">Tổng thời gian học</div></div>
+    `;
+  }
+
+  let rows = [];
+  let theadHtml = "";
+  let sortNote = "";
+
+  if (lbActiveTab === "total") {
+    rows = sortLeaderboardRows(
+      Object.values(stuMap).map(r => computeStudentTotals(r, visibleSubjs)),
+      "total"
+    );
+    sortNote = `Điểm học = Tổng điểm cao nhất các môn ×10 (tối đa ${visibleSubjs.length * 100}đ) • Tổng điểm = Điểm học + Điểm Đấu trường`;
+    theadHtml = `<tr>
+      <th style="width:64px">Hạng</th>
+      <th>Học sinh</th>
+      <th>Tổng điểm</th>
+      <th>Điểm học (${visibleSubjs.length} môn)</th>
+      <th>Điểm Đấu trường</th>
+      <th>Môn đã làm</th>
+      <th>TG học ôn</th>
+      <th>TG Đấu trường</th>
+      <th>Tổng thời gian</th>
+    </tr>`;
+  } else if (lbActiveTab === "subject") {
+    const sk = lbActiveSubj;
+    const subj = SUBJECTS[sk];
+    const maxQ = subj ? subj.bank.length : 0;
+    rows = sortLeaderboardRows(
+      Object.values(stuMap).map(r => {
+        const sr = (r.subjects && r.subjects[sk]) || {};
+        const att = Number(sr.attempts) || 0;
+        const sec = Number(sr.studySec) || 0;
+        const best = Number(sr.bestScore) || 0;
+        return {
+          key: r.key, name: r.name,
+          bestScore: best, lastScore: Number(sr.lastScore) || 0,
+          bestCorrect: Number(sr.bestCorrect) || 0, totalQ: Number(sr.totalQ) || maxQ,
+          attempts: att, studySec: sec, lastAt: sr.lastAt || "",
+          hasActivity: (att > 0 || sec > 0 || best > 0)
+        };
+      }),
+      "subject", sk
+    );
+    sortNote = `Xếp hạng môn ${subj ? subj.name : sk}: Điểm cao nhất (/10) → Số câu đúng → Thời gian ôn`;
+    theadHtml = `<tr>
+      <th style="width:64px">Hạng</th>
+      <th>Học sinh</th>
+      <th>Cao nhất (/10)</th>
+      <th>Gần nhất (/10)</th>
+      <th>Đúng tốt nhất</th>
+      <th>Số lượt nộp</th>
+      <th>Thời gian ôn</th>
+      <th>Lần cuối</th>
+    </tr>`;
+  } else {
+    rows = sortLeaderboardRows(
+      Object.values(stuMap).map(r => {
+        const t = computeStudentTotals(r, visibleSubjs);
+        return Object.assign({}, t, { hasActivity: (t.arenaMatches > 0 || t.arenaPts > 0 || t.arenaSec > 0) });
+      }),
+      "arena"
+    );
+    sortNote = `Xếp hạng riêng Đấu trường: Tổng điểm trận → Số trận thắng → Chuỗi cao nhất → Thời gian thi đấu`;
+    theadHtml = `<tr>
+      <th style="width:64px">Hạng</th>
+      <th>Học sinh</th>
+      <th>Điểm Đấu trường</th>
+      <th>Trận thắng / Tổng</th>
+      <th>Tỉ lệ thắng</th>
+      <th>Đúng / Lượt</th>
+      <th>Chuỗi cao nhất</th>
+      <th>TG thi đấu</th>
+    </tr>`;
+  }
+
+  // Filter active / search
+  const rankedWithPos = rows.map((row, idx) => Object.assign({}, row, { rank: idx + 1 }));
+  const filtered = rankedWithPos.filter(r => {
+    if (lbOnlyActive && !r.hasActivity && r.key !== myKey) return false;
+    if (qNorm && !normNameKey(r.name).includes(qNorm)) return false;
+    return true;
+  });
+
+  // Top 3 podium (based on active students only)
+  const podEl = document.getElementById("lbPodium");
+  const topActive = rankedWithPos.filter(r => r.hasActivity).slice(0, 3);
+  if (podEl) {
+    if (!topActive.length) {
+      podEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:16px;background:var(--surface-2);border:1px dashed var(--border);border-radius:10px">Chưa có dữ liệu điểm ở bảng này. Hãy làm bài hoặc thi Đấu trường để lên Top 1!</div>`;
+    } else {
+      podEl.innerHTML = topActive.map((p, i) => {
+        const medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : "🥉");
+        const scTxt = lbActiveTab === "subject"
+          ? `${p.bestScore.toFixed(2)} / 10`
+          : (lbActiveTab === "arena" ? `${p.arenaPts.toLocaleString("vi-VN")} đ` : `${p.totalScore.toLocaleString("vi-VN")} đ`);
+        const tmTxt = lbActiveTab === "subject"
+          ? `⏱️ ${formatDurationVN(p.studySec)} • ${p.attempts} lượt`
+          : (lbActiveTab === "arena" ? `🏆 ${p.arenaWins}/${p.arenaMatches} thắng • ⏱️ ${formatDurationVN(p.arenaSec)}` : `⏱️ ${formatDurationVN(p.totalSec)} • ${p.subjDoneCount} môn`);
+        return `<div class="lb-pod p${i + 1}">
+          <div class="medal">${medal}</div>
+          <div class="nm">${escapeHtmlSafe(p.name)}</div>
+          <div class="sc">${scTxt}</div>
+          <div class="tm">${tmTxt}</div>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  document.getElementById("lbSortNote").textContent = sortNote;
+  document.getElementById("lbThead").innerHTML = theadHtml;
+
+  const tbody = document.getElementById("lbTbody");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:26px">Không có học sinh nào khớp bộ lọc hiện tại.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(r => {
+    const cls = (r.key === myKey ? "lb-me " : "") + (r.hasActivity && r.rank <= 3 ? `lb-top${r.rank}` : "");
+    const meTag = r.key === myKey ? ` <span class="adm-tag adm">Bạn</span>` : "";
+    const rankCell = r.hasActivity ? renderMedal(r.rank) : "—";
+
+    if (lbActiveTab === "total") {
+      return `<tr class="${cls}">
+        <td><b>${rankCell}</b></td>
+        <td><b>${escapeHtmlSafe(r.name)}</b>${meTag}</td>
+        <td style="color:var(--primary);font-weight:900">${r.totalScore.toLocaleString("vi-VN")}</td>
+        <td><b>${r.studyPts}</b> <span style="color:var(--muted);font-size:11.8px">(${r.studyScoreSum.toFixed(1)}đ)</span></td>
+        <td><b>${r.arenaPts.toLocaleString("vi-VN")}</b></td>
+        <td>${r.subjDoneCount}/${visibleSubjs.length} môn</td>
+        <td>${formatDurationVN(r.studySec)}</td>
+        <td>${formatDurationVN(r.arenaSec)}</td>
+        <td style="font-weight:800;color:#0F172A">${formatDurationVN(r.totalSec)}</td>
+      </tr>`;
+    }
+    if (lbActiveTab === "subject") {
+      return `<tr class="${cls}">
+        <td><b>${rankCell}</b></td>
+        <td><b>${escapeHtmlSafe(r.name)}</b>${meTag}</td>
+        <td style="color:var(--primary);font-weight:900">${r.attempts > 0 || r.bestScore > 0 ? r.bestScore.toFixed(2) : "—"}</td>
+        <td>${r.attempts > 0 || r.lastScore > 0 ? r.lastScore.toFixed(2) : "—"}</td>
+        <td>${r.attempts > 0 ? `${r.bestCorrect}/${r.totalQ}` : "—"}</td>
+        <td>${r.attempts}</td>
+        <td style="font-weight:700">${formatDurationVN(r.studySec)}</td>
+        <td style="font-size:12px;color:var(--muted)">${escapeHtmlSafe(r.lastAt || "—")}</td>
+      </tr>`;
+    }
+    // arena
+    const stBadge = typeof renderStreakBadge === "function" ? renderStreakBadge(r.arenaBestStreak, true) : r.arenaBestStreak;
+    return `<tr class="${cls}">
+      <td><b>${rankCell}</b></td>
+      <td><b>${escapeHtmlSafe(r.name)}</b>${meTag}</td>
+      <td style="color:var(--primary);font-weight:900">${r.arenaPts.toLocaleString("vi-VN")} đ</td>
+      <td><b>${r.arenaWins}</b> / ${r.arenaMatches}</td>
+      <td>${r.arenaMatches > 0 ? r.arenaWinRate + "%" : "—"}</td>
+      <td>${r.arenaCorrect} / ${r.arenaDone}</td>
+      <td>${stBadge}</td>
+      <td style="font-weight:700">${formatDurationVN(r.arenaSec)}</td>
+    </tr>`;
+  }).join("");
+}
+
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushStatsNow(false, true); });
+}
+window.addEventListener("beforeunload", () => { flushStatsNow(false, true); });
 
 
 // ==================== INIT ====================

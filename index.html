@@ -1064,6 +1064,97 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 }
 @media print { #leaderboardView { display: none !important; } }
 
+
+/* ===== FLOATING CASIO fx-580 / 880 BUBBLE & EMBEDDED WINDOW (CalcES) ===== */
+.fx-fab {
+  position: fixed; right: 16px; bottom: 22px; z-index: 540;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(145deg, #2B2F36 0%, #0F172A 100%);
+  color: #FFFFFF; border: 2.5px solid #60A5FA;
+  box-shadow: 0 10px 26px rgba(15,23,42,.42), 0 0 0 4px rgba(59,130,246,.16);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; padding: 0; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: box-shadow .18s, transform .14s;
+}
+.fx-fab.snapping { transition: left .22s cubic-bezier(.22,.9,.32,1), top .22s cubic-bezier(.22,.9,.32,1), box-shadow .18s; }
+.fx-fab:active { cursor: grabbing; transform: scale(.95); }
+.fx-fab:hover { box-shadow: 0 12px 30px rgba(29,78,216,.48), 0 0 0 5px rgba(59,130,246,.24); }
+.fx-fab.hidden { display: none !important; }
+.fx-fab-icon { font-size: 20px; line-height: 1; }
+.fx-fab-txt { font-size: 9px; font-weight: 900; letter-spacing: .3px; color: #93C5FD; margin-top: 1px; line-height: 1; }
+
+.fx-win {
+  position: fixed; right: 18px; bottom: 86px; z-index: 560;
+  width: 396px; height: min(670px, calc(100dvh - 102px));
+  min-width: 300px; min-height: 420px;
+  max-width: calc(100vw - 12px); max-height: calc(100dvh - 16px);
+  display: flex; flex-direction: column;
+  border-radius: 18px; overflow: hidden;
+  background: #0F172A;
+  border: 2px solid #334155;
+  box-shadow: 0 22px 54px rgba(15,23,42,.55);
+  resize: both;
+  user-select: none; -webkit-user-select: none;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.fx-win.hidden { display: none !important; }
+
+.fx-drag {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px;
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+  border-bottom: 1px solid #334155;
+  color: #F8FAFC; cursor: grab; touch-action: none;
+}
+.fx-drag:active { cursor: grabbing; }
+.fx-title {
+  font-size: 12.5px; font-weight: 800; letter-spacing: .2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fx-win-btns { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.fx-win-btn {
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08);
+  color: #E2E8F0; font-size: 12px; font-weight: 800; line-height: 1;
+  width: 24px; height: 24px; border-radius: 6px;
+  display: grid; place-items: center; cursor: pointer; text-decoration: none;
+}
+.fx-win-btn:hover { background: rgba(59,130,246,.45); border-color: #60A5FA; color: #fff; }
+
+.fx-frame-wrap {
+  position: relative; flex: 1; width: 100%; background: #1E293B; overflow: hidden;
+}
+.fx-frame {
+  width: 100%; height: 100%; border: 0; display: block; background: #FFFFFF;
+}
+.fx-loading {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: #0F172A; color: #CBD5E1; font-size: 13px; text-align: center; padding: 16px;
+  pointer-events: none;
+}
+.fx-loading.hidden { display: none !important; }
+.fx-frame-wrap.fx-dragging .fx-frame { pointer-events: none; }
+
+@media (max-width: 640px) {
+  .fx-win {
+    left: 50% !important; right: auto !important; top: auto !important; bottom: 6px !important;
+    transform: translateX(-50%);
+    width: calc(100vw - 8px) !important;
+    height: 82dvh !important;
+    max-height: 88dvh;
+    border-radius: 16px;
+    resize: none;
+  }
+  .fx-win.fx-mobile-free {
+    transform: none !important;
+    bottom: auto !important;
+  }
+  .fx-fab { width: 54px; height: 54px; right: 10px; bottom: 16px; }
+}
+@media print { .fx-win, .fx-fab { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1173,6 +1264,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <button class="btn" id="btnProctor" onclick="handleProctorBtn()" title="Bật/tắt chế độ chống thoát màn hình &amp; chống gian lận kiểu Azota">🛡️ Chống gian lận</button>
         <button class="btn btn-soft" onclick="quickShuffle()" title="Sinh mã đề đảo mới ngay lập tức">🔀 Đảo đề mới</button>
         <button class="btn" onclick="openModal('modalConfig')">⚙️ Cấu hình đề</button>
+        <button class="btn" id="btnFxTop" onclick="toggleFxCalc()" title="Mở máy tính Casio fx-580VN X">🖩 Casio 580</button>
         <button class="btn" id="btnFormulaTop" onclick="openFormulaSafe()">📐 Công thức</button>
         <button class="btn" onclick="openHistory()">📊 Lịch sử</button>
         <button class="btn btn-icon" id="btnSound" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊</button>
@@ -1618,6 +1710,37 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 </section>
 
 
+<!-- ==================== FLOATING CASIO fx-580 / 880 BUBBLE (CalcES) ==================== -->
+<button id="fxFab" class="fx-fab hidden" title="Bấm để mở máy tính Casio 580/880 • Kéo để di chuyển bong bóng">
+  <span class="fx-fab-icon">🖩</span>
+  <span class="fx-fab-txt">fx-580</span>
+</button>
+
+<div id="fxCalcWin" class="fx-win hidden" tabindex="-1">
+  <div class="fx-drag" id="fxDragBar" title="Kéo để di chuyển cửa sổ máy tính">
+    <div class="fx-title">🖩 Casio 580VN X / 880BTG</div>
+    <div class="fx-win-btns">
+      <button type="button" class="fx-win-btn" onclick="fxReloadFrame()" title="Tải lại máy tính">↻</button>
+      <a class="fx-win-btn" href="https://mathda.com/calculator/vi" target="_blank" rel="noopener noreferrer" title="Mở trong tab mới">↗</a>
+      <button type="button" class="fx-win-btn" onclick="toggleFxCalc(false)" title="Thu gọn về bong bóng">–</button>
+    </div>
+  </div>
+  <div class="fx-frame-wrap" id="fxFrameWrap">
+    <div class="fx-loading" id="fxLoading">
+      <div style="font-size:24px">🖩</div>
+      <div><b>Đang tải giả lập Casio 580VN X / 880BTG...</b></div>
+      <div style="font-size:11.5px;color:#94A3B8">Nếu mạng chậm hoặc không hiện, bấm nút <b>↗</b> ở góc trên để mở tab mới.</div>
+    </div>
+    <iframe id="fxCalcFrame" class="fx-frame"
+            data-src="https://mathda.com/calculator/vi"
+            title="Giả lập máy tính Casio 580VN X & 880BTG"
+            allow="clipboard-read; clipboard-write"
+            referrerpolicy="no-referrer-when-downgrade"
+            onload="fxOnFrameLoad()"></iframe>
+  </div>
+</div>
+
+
 <!-- MODAL: CONFIG & SHUFFLE -->
 <div class="modal-backdrop" id="modalConfig" onclick="backdropClose(event,'modalConfig')">
   <div class="modal">
@@ -1976,6 +2099,7 @@ function updateTopSubjNav() {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("active", currentView === k);
   });
+  if (typeof updateFxVisibility === "function") updateFxVisibility();
 }
 
 function openHome() {
@@ -6320,6 +6444,177 @@ if (typeof document !== "undefined" && document.addEventListener) {
   document.addEventListener("visibilitychange", () => { if (document.hidden) flushStatsNow(false, true); });
 }
 window.addEventListener("beforeunload", () => { flushStatsNow(false, true); });
+
+
+// ==================== FLOATING CASIO fx-580 / 880 (CalcES EMBED) ====================
+const FX_CALC_SUBJS = new Set(["toan", "vl", "hh", "sinh", "arena"]);
+const FX_CALC_URL = "https://mathda.com/calculator/vi";
+const FX_BUBBLE_POS_LS = "lop11_fx_bubble_pos_v1";
+let fxFrameLoadedOnce = false;
+
+function fxClampPos(x, y, w, h, vw, vh, margin) {
+  const m = (typeof margin === "number") ? margin : 6;
+  return {
+    x: Math.round(Math.max(m, Math.min(Math.max(m, vw - w - m), x))),
+    y: Math.round(Math.max(m, Math.min(Math.max(m, vh - h - m), y)))
+  };
+}
+
+function fxSnapBubbleX(centerX, w, vw, margin) {
+  const m = (typeof margin === "number") ? margin : 10;
+  return (centerX < vw / 2) ? m : Math.max(m, vw - w - m);
+}
+
+function fxEnsureFrameSrc() {
+  const f = document.getElementById("fxCalcFrame");
+  if (!f) return;
+  if (!f.src || f.src === "about:blank") {
+    const ld = document.getElementById("fxLoading");
+    if (ld) ld.classList.remove("hidden");
+    f.src = f.getAttribute("data-src") || FX_CALC_URL;
+  }
+}
+
+function fxOnFrameLoad() {
+  const f = document.getElementById("fxCalcFrame");
+  if (!f || !f.src || f.src === "about:blank") return;
+  fxFrameLoadedOnce = true;
+  const ld = document.getElementById("fxLoading");
+  if (ld) ld.classList.add("hidden");
+}
+
+function fxReloadFrame() {
+  const f = document.getElementById("fxCalcFrame");
+  const ld = document.getElementById("fxLoading");
+  if (ld) ld.classList.remove("hidden");
+  if (f) {
+    fxFrameLoadedOnce = false;
+    f.src = FX_CALC_URL;
+  }
+}
+
+function updateFxVisibility() {
+  const show = FX_CALC_SUBJS.has(currentView);
+  const fab = document.getElementById("fxFab");
+  const topBtn = document.getElementById("btnFxTop");
+  const win = document.getElementById("fxCalcWin");
+  if (fab) fab.classList.toggle("hidden", !show);
+  if (topBtn) topBtn.classList.toggle("hidden", !show);
+  if (show) initFxBubbleOnce();
+  if (!show && win) win.classList.add("hidden");
+}
+
+function toggleFxCalc(forceState) {
+  const win = document.getElementById("fxCalcWin");
+  if (!win) return;
+  const open = (typeof forceState === "boolean") ? forceState : win.classList.contains("hidden");
+  win.classList.toggle("hidden", !open);
+  if (open) {
+    fxEnsureFrameSrc();
+    initFxDragOnce();
+    if (window.innerWidth <= 640) {
+      win.classList.remove("fx-mobile-free");
+      win.style.left = ""; win.style.top = ""; win.style.right = ""; win.style.bottom = "";
+    }
+  }
+}
+
+// ---- Draggable Floating Bubble (Edge-Snapping Messenger Style on PC & Mobile!) ----
+let fxBubbleInited = false;
+function initFxBubbleOnce() {
+  if (fxBubbleInited) return;
+  fxBubbleInited = true;
+  const fab = document.getElementById("fxFab");
+  if (!fab || typeof fab.addEventListener !== "function") return;
+
+  const applyPos = (x, y, snap) => {
+    const bw = fab.offsetWidth || 58, bh = fab.offsetHeight || 58;
+    const c = fxClampPos(x, y, bw, bh, window.innerWidth, window.innerHeight, 8);
+    const fx = snap ? fxSnapBubbleX(c.x + bw / 2, bw, window.innerWidth, 10) : c.x;
+    fab.style.right = "auto"; fab.style.bottom = "auto";
+    fab.style.left = fx + "px"; fab.style.top = c.y + "px";
+    return { x: fx, y: c.y };
+  };
+
+  try {
+    const sv = loadJSON(FX_BUBBLE_POS_LS, null);
+    if (sv && typeof sv.x === "number" && typeof sv.y === "number") applyPos(sv.x, sv.y, true);
+  } catch(e) {}
+
+  let down = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  const onStart = (cx, cy) => {
+    down = true; moved = false; fab.classList.remove("snapping");
+    const r = fab.getBoundingClientRect(); sx = cx; sy = cy; ox = r.left; oy = r.top;
+  };
+  const onMove = (cx, cy, ev) => {
+    if (!down) return;
+    const dx = cx - sx, dy = cy - sy;
+    if (Math.hypot(dx, dy) > 7) moved = true;
+    if (moved) { if (ev && ev.cancelable) ev.preventDefault(); applyPos(ox + dx, oy + dy, false); }
+  };
+  const onEnd = () => {
+    if (!down) return; down = false;
+    if (!moved) { toggleFxCalc(); return; }
+    const r = fab.getBoundingClientRect();
+    fab.classList.add("snapping");
+    saveJSON(FX_BUBBLE_POS_LS, applyPos(r.left, r.top, true));
+    setTimeout(() => fab.classList.remove("snapping"), 260);
+  };
+
+  fab.addEventListener("mousedown", e => { if (e.button === 0) onStart(e.clientX, e.clientY); });
+  window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY, e));
+  window.addEventListener("mouseup", onEnd);
+  fab.addEventListener("touchstart", e => { if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if (down && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
+  window.addEventListener("touchend", onEnd);
+
+  window.addEventListener("resize", () => {
+    if (!fab.classList.contains("hidden") && fab.style.left) {
+      const r = fab.getBoundingClientRect(); applyPos(r.left, r.top, true);
+    }
+    const win = document.getElementById("fxCalcWin");
+    if (win && !win.classList.contains("hidden") && win.style.left && window.innerWidth > 640) {
+      const r = win.getBoundingClientRect();
+      const c = fxClampPos(r.left, r.top, win.offsetWidth || 396, 80, window.innerWidth, window.innerHeight, 6);
+      win.style.left = c.x + "px"; win.style.top = c.y + "px";
+    }
+  });
+}
+
+// ---- Draggable Floating Window (PC & Mobile; temporarily disables iframe pointer events while dragging) ----
+let fxDragInited = false;
+function initFxDragOnce() {
+  if (fxDragInited) return; fxDragInited = true;
+  const bar = document.getElementById("fxDragBar");
+  const win = document.getElementById("fxCalcWin");
+  const wrap = document.getElementById("fxFrameWrap");
+  if (!bar || !win || typeof bar.addEventListener !== "function") return;
+  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  const start = (cx, cy) => {
+    dragging = true;
+    if (wrap) wrap.classList.add("fx-dragging");
+    const r = win.getBoundingClientRect(); sx = cx; sy = cy; ox = r.left; oy = r.top;
+    if (window.innerWidth <= 640) win.classList.add("fx-mobile-free");
+    win.style.right = "auto"; win.style.bottom = "auto";
+    win.style.left = ox + "px"; win.style.top = oy + "px";
+  };
+  const move = (cx, cy) => {
+    if (!dragging) return;
+    const c = fxClampPos(ox + (cx - sx), oy + (cy - sy), win.offsetWidth || 396, 80, window.innerWidth, window.innerHeight, 4);
+    win.style.left = c.x + "px"; win.style.top = c.y + "px";
+  };
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (wrap) wrap.classList.remove("fx-dragging");
+  };
+  bar.addEventListener("mousedown", e => { if (!e.target.closest("button,a")) start(e.clientX, e.clientY); });
+  window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
+  window.addEventListener("mouseup", end);
+  bar.addEventListener("touchstart", e => { if (!e.target.closest("button,a") && e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if (dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchend", end);
+}
 
 
 // ==================== INIT ====================

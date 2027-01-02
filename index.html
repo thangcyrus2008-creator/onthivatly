@@ -540,9 +540,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 .toast-bar.show { opacity: 1; }
 
 
-:root { --font-scale: 1; }
-
-/* ===== FONT-SIZE SCALER (A- / 100% / A+) ===== */
+/* ===== FONT-SIZE SCALER BUTTONS (A- / 100% / A+) ===== */
 .font-ctrl {
   display: inline-flex; align-items: center; gap: 3px;
   background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18);
@@ -561,31 +559,6 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
   font-variant-numeric: tabular-nums;
 }
 .font-ctrl-val:hover { background: rgba(59,130,246,.22); color: #fff; }
-
-/* Scale readable content smoothly without breaking fixed widgets or header layout */
-.q-stem { font-size: calc(15.2px * var(--font-scale, 1)); }
-.opt-text { font-size: calc(14.5px * var(--font-scale, 1)); }
-.opt-key { font-size: calc(13px * var(--font-scale, 1)); }
-.tf-text { font-size: calc(14.5px * var(--font-scale, 1)); }
-.tf-note { font-size: calc(13px * var(--font-scale, 1)); }
-.tf-btn { font-size: calc(13px * var(--font-scale, 1)); }
-.exp-box { font-size: calc(14px * var(--font-scale, 1)); }
-.ef-label { font-size: calc(14px * var(--font-scale, 1)); }
-.ef-hint { font-size: calc(12px * var(--font-scale, 1)); }
-.essay-guide { font-size: calc(13px * var(--font-scale, 1)); }
-.short-input { font-size: calc(15px * var(--font-scale, 1)); }
-.passage-box { font-size: calc(14px * var(--font-scale, 1)); }
-.part-banner h2 { font-size: calc(17px * var(--font-scale, 1)); }
-.part-banner p { font-size: calc(13.2px * var(--font-scale, 1)); }
-.qz-feedback { font-size: calc(14px * var(--font-scale, 1)); }
-.hub-hero h1 { font-size: calc(22px * var(--font-scale, 1)); }
-.hub-hero p { font-size: calc(14px * var(--font-scale, 1)); }
-.hc-title { font-size: calc(18.5px * var(--font-scale, 1)); }
-.hc-desc { font-size: calc(13.5px * var(--font-scale, 1)); }
-.hc-part { font-size: calc(12.4px * var(--font-scale, 1)); }
-.ftable { font-size: calc(13.5px * var(--font-scale, 1)); }
-.lb-tbl { font-size: calc(13.2px * var(--font-scale, 1)); }
-.chat-msg { font-size: calc(13.2px * var(--font-scale, 1)); }
 
 /* ===== UNIFIED TOP SUBJECT BAR & HOME HUB ===== */
 .sticky-shell {
@@ -1201,6 +1174,51 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
   .fx-fab { width: 54px; height: 54px; right: 10px; bottom: 16px; }
 }
 @media print { .fx-win, .fx-fab { display: none !important; } }
+
+
+/* ===== FINAL-CASCADE FONT-SIZE SCALER (MUST STAY LAST) ===== */
+:root { --font-scale: 1; }
+
+/* Home Hub */
+.hub-hero h1 { font-size: calc(22px * var(--font-scale, 1)); }
+.hub-hero p { font-size: calc(14px * var(--font-scale, 1)); }
+.hub-stat .n { font-size: calc(20px * var(--font-scale, 1)); }
+.hub-stat .l { font-size: calc(12px * var(--font-scale, 1)); }
+.hc-title { font-size: calc(18.5px * var(--font-scale, 1)); }
+.hc-desc { font-size: calc(13.5px * var(--font-scale, 1)); }
+.hc-part { font-size: calc(12.4px * var(--font-scale, 1)); }
+.hc-prog { font-size: calc(13px * var(--font-scale, 1)); }
+.hc-prog-meta { font-size: calc(12px * var(--font-scale, 1)); }
+.hub-feat-item { font-size: calc(13px * var(--font-scale, 1)); }
+
+/* Study Views (Azota & Quizizz) */
+.part-banner h2 { font-size: calc(17px * var(--font-scale, 1)); }
+.part-banner p { font-size: calc(13.2px * var(--font-scale, 1)); }
+.q-stem { font-size: calc(15.2px * var(--font-scale, 1)); line-height: 1.58; }
+.opt-text { font-size: calc(14.5px * var(--font-scale, 1)); line-height: 1.5; }
+.opt-key { font-size: calc(13px * var(--font-scale, 1)); }
+.tf-text { font-size: calc(14.5px * var(--font-scale, 1)); line-height: 1.52; }
+.tf-note { font-size: calc(13px * var(--font-scale, 1)); }
+.tf-btn { font-size: calc(13px * var(--font-scale, 1)); }
+.exp-box { font-size: calc(14px * var(--font-scale, 1)); line-height: 1.58; }
+.ef-label { font-size: calc(14px * var(--font-scale, 1)); }
+.ef-hint { font-size: calc(12px * var(--font-scale, 1)); }
+.essay-guide { font-size: calc(13px * var(--font-scale, 1)); }
+.short-input { font-size: calc(15px * var(--font-scale, 1)); }
+.passage-box { font-size: calc(14px * var(--font-scale, 1)); }
+.passage-title { font-size: calc(13px * var(--font-scale, 1)); }
+.qz-feedback { font-size: calc(14px * var(--font-scale, 1)); }
+.ftable { font-size: calc(13.5px * var(--font-scale, 1)); }
+
+/* Arena & Leaderboard */
+.arena-hero h1, .lb-hero h1 { font-size: calc(21px * var(--font-scale, 1)); }
+.arena-hero p, .lb-hero p { font-size: calc(13.6px * var(--font-scale, 1)); }
+.team-member { font-size: calc(13.5px * var(--font-scale, 1)); }
+.chat-msg { font-size: calc(13.2px * var(--font-scale, 1)); }
+.arena-chat-input { font-size: calc(13.8px * var(--font-scale, 1)); }
+.lb-tbl, .adm-tbl { font-size: calc(13.2px * var(--font-scale, 1)); }
+.lb-pod .nm { font-size: calc(14.5px * var(--font-scale, 1)); }
+.lb-pod .tm { font-size: calc(12px * var(--font-scale, 1)); }
 
 </style>
 </head>

@@ -540,25 +540,78 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 .toast-bar.show { opacity: 1; }
 
 
-/* ===== FONT-SIZE SCALER BUTTONS (A- / 100% / A+) ===== */
-.font-ctrl {
-  display: inline-flex; align-items: center; gap: 3px;
-  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18);
-  border-radius: 7px; padding: 2px 4px; flex-shrink: 0;
+/* ===== FLOATING ZOOM BUBBLE (BROWSER-STYLE PAGE ZOOM 25% -> 200%) ===== */
+.zoom-fab {
+  position: fixed; left: 16px; bottom: 22px; z-index: 540;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(145deg, #1D4ED8 0%, #0F172A 100%);
+  color: #FFFFFF; border: 2.5px solid #93C5FD;
+  box-shadow: 0 10px 26px rgba(15,23,42,.38), 0 0 0 4px rgba(59,130,246,.16);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; padding: 0; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: box-shadow .18s, transform .14s;
 }
-.font-ctrl-btn {
-  border: none; background: transparent; color: #E2E8F0;
-  font-weight: 800; font-size: 12.5px; padding: 3px 7px; border-radius: 5px;
-  cursor: pointer; line-height: 1.1; transition: all .14s;
+.zoom-fab.snapping { transition: left .22s cubic-bezier(.22,.9,.32,1), top .22s cubic-bezier(.22,.9,.32,1), box-shadow .18s; }
+.zoom-fab:active { cursor: grabbing; transform: scale(.94); }
+.zoom-fab:hover { box-shadow: 0 12px 30px rgba(29,78,216,.5), 0 0 0 5px rgba(59,130,246,.26); }
+.zoom-fab-icon { font-size: 16px; font-weight: 900; line-height: 1; letter-spacing: -.3px; }
+.zoom-fab-pct { font-size: 9.5px; font-weight: 800; color: #BFDBFE; margin-top: 2px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.zoom-pop {
+  position: fixed; left: 16px; bottom: 86px; z-index: 555;
+  width: 248px; max-width: calc(100vw - 24px);
+  background: #0F172A; color: #F8FAFC;
+  border: 1.5px solid #334155; border-radius: 16px;
+  padding: 12px 13px;
+  box-shadow: 0 18px 44px rgba(15,23,42,.52);
+  font-family: "Segoe UI", Arial, sans-serif;
 }
-.font-ctrl-btn:hover { background: rgba(255,255,255,.18); color: #fff; }
-.font-ctrl-val {
-  font-size: 11.5px; font-weight: 700; color: #93C5FD;
-  min-width: 38px; text-align: center; cursor: pointer;
-  border: none; background: transparent; padding: 3px 2px; border-radius: 4px;
-  font-variant-numeric: tabular-nums;
+.zoom-pop.hidden { display: none !important; }
+.zoom-pop-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; font-weight: 800; margin-bottom: 10px;
 }
-.font-ctrl-val:hover { background: rgba(59,130,246,.22); color: #fff; }
+.zoom-pop-close {
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08);
+  color: #E2E8F0; border-radius: 6px; width: 22px; height: 22px;
+  font-size: 11px; font-weight: 800; cursor: pointer; display: grid; place-items: center;
+}
+.zoom-pop-close:hover { background: rgba(239,68,68,.45); border-color: #FCA5A5; }
+.zoom-row {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 10px;
+}
+.zoom-step-btn {
+  width: 36px; height: 34px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.2); background: #1E293B; color: #fff;
+  font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer;
+}
+.zoom-step-btn:hover { background: #2563EB; border-color: #60A5FA; }
+.zoom-val-btn {
+  flex: 1; height: 34px; border-radius: 8px;
+  border: 1px solid #3B82F6; background: rgba(59,130,246,.16); color: #BFDBFE;
+  font-size: 14px; font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.zoom-val-btn:hover { background: rgba(59,130,246,.32); color: #fff; }
+.zoom-slider {
+  width: 100%; accent-color: #3B82F6; cursor: pointer; margin-bottom: 9px;
+}
+.zoom-presets {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+}
+.zoom-preset-btn {
+  border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06);
+  color: #E2E8F0; font-size: 11.5px; font-weight: 700;
+  border-radius: 6px; padding: 4px 0; cursor: pointer;
+}
+.zoom-preset-btn:hover { background: rgba(59,130,246,.35); border-color: #60A5FA; color: #fff; }
+.zoom-preset-btn.active { background: #2563EB; border-color: #93C5FD; color: #fff; }
+@media (max-width: 640px) {
+  .zoom-fab { width: 50px; height: 50px; left: 10px; bottom: 16px; }
+  .zoom-fab-icon { font-size: 14.5px; }
+  .zoom-fab-pct { font-size: 9px; }
+}
+@media print { .zoom-fab, .zoom-pop { display: none !important; } }
 
 /* ===== UNIFIED TOP SUBJECT BAR & HOME HUB ===== */
 .sticky-shell {
@@ -1176,49 +1229,11 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 @media print { .fx-win, .fx-fab { display: none !important; } }
 
 
-/* ===== FINAL-CASCADE FONT-SIZE SCALER (MUST STAY LAST) ===== */
-:root { --font-scale: 1; }
-
-/* Home Hub */
-.hub-hero h1 { font-size: calc(22px * var(--font-scale, 1)); }
-.hub-hero p { font-size: calc(14px * var(--font-scale, 1)); }
-.hub-stat .n { font-size: calc(20px * var(--font-scale, 1)); }
-.hub-stat .l { font-size: calc(12px * var(--font-scale, 1)); }
-.hc-title { font-size: calc(18.5px * var(--font-scale, 1)); }
-.hc-desc { font-size: calc(13.5px * var(--font-scale, 1)); }
-.hc-part { font-size: calc(12.4px * var(--font-scale, 1)); }
-.hc-prog { font-size: calc(13px * var(--font-scale, 1)); }
-.hc-prog-meta { font-size: calc(12px * var(--font-scale, 1)); }
-.hub-feat-item { font-size: calc(13px * var(--font-scale, 1)); }
-
-/* Study Views (Azota & Quizizz) */
-.part-banner h2 { font-size: calc(17px * var(--font-scale, 1)); }
-.part-banner p { font-size: calc(13.2px * var(--font-scale, 1)); }
-.q-stem { font-size: calc(15.2px * var(--font-scale, 1)); line-height: 1.58; }
-.opt-text { font-size: calc(14.5px * var(--font-scale, 1)); line-height: 1.5; }
-.opt-key { font-size: calc(13px * var(--font-scale, 1)); }
-.tf-text { font-size: calc(14.5px * var(--font-scale, 1)); line-height: 1.52; }
-.tf-note { font-size: calc(13px * var(--font-scale, 1)); }
-.tf-btn { font-size: calc(13px * var(--font-scale, 1)); }
-.exp-box { font-size: calc(14px * var(--font-scale, 1)); line-height: 1.58; }
-.ef-label { font-size: calc(14px * var(--font-scale, 1)); }
-.ef-hint { font-size: calc(12px * var(--font-scale, 1)); }
-.essay-guide { font-size: calc(13px * var(--font-scale, 1)); }
-.short-input { font-size: calc(15px * var(--font-scale, 1)); }
-.passage-box { font-size: calc(14px * var(--font-scale, 1)); }
-.passage-title { font-size: calc(13px * var(--font-scale, 1)); }
-.qz-feedback { font-size: calc(14px * var(--font-scale, 1)); }
-.ftable { font-size: calc(13.5px * var(--font-scale, 1)); }
-
-/* Arena & Leaderboard */
-.arena-hero h1, .lb-hero h1 { font-size: calc(21px * var(--font-scale, 1)); }
-.arena-hero p, .lb-hero p { font-size: calc(13.6px * var(--font-scale, 1)); }
-.team-member { font-size: calc(13.5px * var(--font-scale, 1)); }
-.chat-msg { font-size: calc(13.2px * var(--font-scale, 1)); }
-.arena-chat-input { font-size: calc(13.8px * var(--font-scale, 1)); }
-.lb-tbl, .adm-tbl { font-size: calc(13.2px * var(--font-scale, 1)); }
-.lb-pod .nm { font-size: calc(14.5px * var(--font-scale, 1)); }
-.lb-pod .tm { font-size: calc(12px * var(--font-scale, 1)); }
+/* ===== FINAL-CASCADE BROWSER-STYLE PAGE ZOOM (MUST STAY LAST) ===== */
+:root { --page-zoom: 1; }
+#homeView, #appView, #arenaView, #leaderboardView {
+  zoom: var(--page-zoom, 1);
+}
 
 </style>
 </head>
@@ -1305,14 +1320,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
         <button class="subj-btn" id="navARENA" style="border-color:#60A5FA;background:rgba(37,99,235,.32);color:#fff" onclick="openArena()">⚔️ Đấu trường</button>
         <button class="subj-btn" id="navLB" style="border-color:#FBBF24;background:rgba(217,119,6,.32);color:#fff" onclick="openLeaderboard('total')">🏆 Thành tích</button>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <div class="font-ctrl" role="group" aria-label="Điều chỉnh cỡ chữ">
-          <button type="button" class="font-ctrl-btn" onclick="adjustFontScale(-0.1)" title="Giảm cỡ chữ">A−</button>
-          <button type="button" class="font-ctrl-val" id="fontScaleVal" onclick="resetFontScale()" title="Bấm để về mặc định 100%">100%</button>
-          <button type="button" class="font-ctrl-btn" onclick="adjustFontScale(0.1)" title="Tăng cỡ chữ">A+</button>
-        </div>
-        <div class="user-chip" id="authUserBar"></div>
-      </div>
+      <div class="user-chip" id="authUserBar"></div>
     </div>
   </nav>
 
@@ -1812,6 +1820,33 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
   </div>
 </div>
 
+
+<!-- FLOATING PAGE ZOOM BUBBLE (25% -> 200%, BROWSER-STYLE ZOOM) -->
+<button type="button" id="zoomFab" class="zoom-fab" title="Bấm để thu phóng trang (25%–200%) • Kéo để di chuyển bong bóng">
+  <span class="zoom-fab-icon">Aa</span>
+  <span class="zoom-fab-pct" id="zoomFabPct">100%</span>
+</button>
+<div id="zoomPop" class="zoom-pop hidden" role="dialog" aria-label="Thu phóng trang">
+  <div class="zoom-pop-head">
+    <span>🔍 Thu phóng trang</span>
+    <button type="button" class="zoom-pop-close" onclick="toggleZoomPop(false)" title="Đóng">✕</button>
+  </div>
+  <div class="zoom-row">
+    <button type="button" class="zoom-step-btn" onclick="adjustFontScale(-0.1)" title="Thu nhỏ (−10%)">−</button>
+    <button type="button" class="zoom-val-btn" id="fontScaleVal" onclick="resetFontScale()" title="Bấm để về mặc định 100%">100%</button>
+    <button type="button" class="zoom-step-btn" onclick="adjustFontScale(0.1)" title="Phóng to (+10%)">+</button>
+  </div>
+  <input type="range" id="zoomSlider" class="zoom-slider" min="25" max="200" step="5" value="100"
+         oninput="applyFontScale(Number(this.value) / 100)">
+  <div class="zoom-presets" id="zoomPresets">
+    <button type="button" class="zoom-preset-btn" data-z="0.25" onclick="applyFontScale(0.25)">25%</button>
+    <button type="button" class="zoom-preset-btn" data-z="0.5" onclick="applyFontScale(0.5)">50%</button>
+    <button type="button" class="zoom-preset-btn" data-z="0.75" onclick="applyFontScale(0.75)">75%</button>
+    <button type="button" class="zoom-preset-btn" data-z="1" onclick="applyFontScale(1)">100%</button>
+    <button type="button" class="zoom-preset-btn" data-z="1.25" onclick="applyFontScale(1.25)">125%</button>
+    <button type="button" class="zoom-preset-btn" data-z="1.5" onclick="applyFontScale(1.5)">150%</button>
+  </div>
+</div>
 
 <!-- MODAL: CONFIG & SHUFFLE -->
 <div class="modal-backdrop" id="modalConfig" onclick="backdropClose(event,'modalConfig')">
@@ -6689,10 +6724,11 @@ function initFxDragOnce() {
 }
 
 
-// ==================== GLOBAL FONT-SIZE SCALER ====================
+// ==================== FLOATING BROWSER-STYLE PAGE ZOOM BUBBLE (25% -> 200%) ====================
 const FONT_SCALE_LS_KEY = "lop11_font_scale_v1";
-const FONT_SCALE_MIN = 0.75;
-const FONT_SCALE_MAX = 1.60;
+const ZOOM_BUBBLE_POS_LS = "lop11_zoom_bubble_pos_v1";
+const FONT_SCALE_MIN = 0.25;
+const FONT_SCALE_MAX = 2.00;
 let currentFontScale = 1;
 
 function clampFontScale(v) {
@@ -6703,23 +6739,132 @@ function clampFontScale(v) {
 
 function applyFontScale(v) {
   currentFontScale = clampFontScale(v);
+  const pct = Math.round(currentFontScale * 100);
   if (typeof document !== "undefined" && document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
-    document.documentElement.style.setProperty("--font-scale", String(currentFontScale));
+    document.documentElement.style.setProperty("--page-zoom", String(currentFontScale));
   }
   const el = document.getElementById("fontScaleVal");
-  if (el) el.textContent = Math.round(currentFontScale * 100) + "%";
+  if (el) el.textContent = pct + "%";
+  const fp = document.getElementById("zoomFabPct");
+  if (fp) fp.textContent = pct + "%";
+  const sl = document.getElementById("zoomSlider");
+  if (sl) sl.value = String(pct);
+  if (typeof document !== "undefined" && document.querySelectorAll) {
+    document.querySelectorAll(".zoom-preset-btn").forEach(b => {
+      const zv = Number(b.getAttribute ? b.getAttribute("data-z") : 0);
+      if (b.classList) b.classList.toggle("active", Math.abs(zv - currentFontScale) < 0.01);
+    });
+  }
   try { localStorage.setItem(FONT_SCALE_LS_KEY, String(currentFontScale)); } catch(e) {}
   return currentFontScale;
 }
 
 function adjustFontScale(delta) {
   const next = applyFontScale(currentFontScale + delta);
-  if (typeof showToast === "function") showToast(`🔤 Cỡ chữ: ${Math.round(next * 100)}%`);
+  if (typeof showToast === "function") showToast(`🔍 Thu phóng trang: ${Math.round(next * 100)}%`);
 }
 
 function resetFontScale() {
   applyFontScale(1);
-  if (typeof showToast === "function") showToast("🔤 Đã đưa cỡ chữ về mặc định 100%");
+  if (typeof showToast === "function") showToast("🔍 Đã đưa thu phóng về mặc định 100%");
+}
+
+function positionZoomPop() {
+  const fab = document.getElementById("zoomFab");
+  const pop = document.getElementById("zoomPop");
+  if (!fab || !pop || typeof fab.getBoundingClientRect !== "function") return;
+  const r = fab.getBoundingClientRect();
+  const pw = pop.offsetWidth || 248, ph = pop.offsetHeight || 175;
+  const vw = window.innerWidth || 1200, vh = window.innerHeight || 800;
+  let left = r.left + r.width / 2 < vw / 2 ? r.left : (r.right - pw);
+  left = Math.max(8, Math.min(vw - pw - 8, left));
+  let top = r.top - ph - 10;
+  if (top < 8) top = Math.min(vh - ph - 8, r.bottom + 10);
+  pop.style.right = "auto"; pop.style.bottom = "auto";
+  pop.style.left = Math.round(left) + "px";
+  pop.style.top = Math.round(top) + "px";
+}
+
+function toggleZoomPop(forceState) {
+  const pop = document.getElementById("zoomPop");
+  if (!pop) return;
+  const open = (typeof forceState === "boolean") ? forceState : pop.classList.contains("hidden");
+  pop.classList.toggle("hidden", !open);
+  if (open) positionZoomPop();
+}
+
+let zoomBubbleInited = false;
+function initZoomBubbleOnce() {
+  if (zoomBubbleInited) return;
+  zoomBubbleInited = true;
+  const fab = document.getElementById("zoomFab");
+  if (!fab || typeof fab.addEventListener !== "function") return;
+
+  const clampZ = (x, y, snap) => {
+    const bw = fab.offsetWidth || 54, bh = fab.offsetHeight || 54;
+    const vw = window.innerWidth || 1200, vh = window.innerHeight || 800;
+    const m = 8;
+    const cy = Math.round(Math.max(m, Math.min(vh - bh - m, y)));
+    let cx = Math.round(Math.max(m, Math.min(vw - bw - m, x)));
+    if (snap) cx = (cx + bw / 2 < vw / 2) ? 10 : Math.max(10, vw - bw - 10);
+    fab.style.right = "auto"; fab.style.bottom = "auto";
+    fab.style.left = cx + "px"; fab.style.top = cy + "px";
+    return { x: cx, y: cy };
+  };
+
+  try {
+    const sv = loadJSON(ZOOM_BUBBLE_POS_LS, null);
+    if (sv && typeof sv.x === "number" && typeof sv.y === "number") clampZ(sv.x, sv.y, true);
+  } catch(e) {}
+
+  let down = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  const onStart = (cx, cy) => {
+    down = true; moved = false; fab.classList.remove("snapping");
+    const r = fab.getBoundingClientRect(); sx = cx; sy = cy; ox = r.left; oy = r.top;
+  };
+  const onMove = (cx, cy, ev) => {
+    if (!down) return;
+    const dx = cx - sx, dy = cy - sy;
+    if (Math.hypot(dx, dy) > 7) moved = true;
+    if (moved) {
+      if (ev && ev.cancelable) ev.preventDefault();
+      clampZ(ox + dx, oy + dy, false);
+      const pop = document.getElementById("zoomPop");
+      if (pop && !pop.classList.contains("hidden")) positionZoomPop();
+    }
+  };
+  const onEnd = () => {
+    if (!down) return; down = false;
+    if (!moved) { toggleZoomPop(); return; }
+    const r = fab.getBoundingClientRect();
+    fab.classList.add("snapping");
+    saveJSON(ZOOM_BUBBLE_POS_LS, clampZ(r.left, r.top, true));
+    setTimeout(() => {
+      fab.classList.remove("snapping");
+      const pop = document.getElementById("zoomPop");
+      if (pop && !pop.classList.contains("hidden")) positionZoomPop();
+    }, 240);
+  };
+
+  fab.addEventListener("mousedown", e => { if (e.button === 0) onStart(e.clientX, e.clientY); });
+  window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY, e));
+  window.addEventListener("mouseup", onEnd);
+  fab.addEventListener("touchstart", e => { if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if (down && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
+  window.addEventListener("touchend", onEnd);
+  document.addEventListener("mousedown", e => {
+    const pop = document.getElementById("zoomPop");
+    if (!pop || pop.classList.contains("hidden")) return;
+    if (e.target && e.target.closest && !e.target.closest("#zoomPop,#zoomFab")) toggleZoomPop(false);
+  });
+  window.addEventListener("resize", () => {
+    if (fab.style.left) {
+      const r = fab.getBoundingClientRect();
+      clampZ(r.left, r.top, true);
+    }
+    const pop = document.getElementById("zoomPop");
+    if (pop && !pop.classList.contains("hidden")) positionZoomPop();
+  });
 }
 
 function initFontScale() {
@@ -6729,6 +6874,7 @@ function initFontScale() {
     if (raw) saved = parseFloat(raw) || 1;
   } catch(e) {}
   applyFontScale(saved);
+  initZoomBubbleOnce();
 }
 
 // ==================== INIT ====================

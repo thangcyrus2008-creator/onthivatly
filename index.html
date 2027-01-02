@@ -637,6 +637,32 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 .topbar { position: static; top: auto; }
 .azota-side { top: 122px; }
 
+/* Collapsible Top Header Arrow Tab (▲ fold up / ▼ expand) */
+.hdr-toggle-row {
+  display: flex; justify-content: center;
+  height: 0; pointer-events: none; position: relative; z-index: 121;
+}
+.hdr-toggle-tab {
+  pointer-events: auto;
+  border: 1px solid #334155; border-top: none;
+  background: #0F172A; color: #E2E8F0;
+  font-size: 11px; font-weight: 800; line-height: 1;
+  padding: 4px 18px 5px;
+  border-radius: 0 0 11px 11px;
+  box-shadow: 0 4px 12px rgba(15,23,42,.26);
+  cursor: pointer; transition: background .14s, color .14s, padding .14s;
+  height: 21px; display: inline-flex; align-items: center; gap: 5px;
+}
+.hdr-toggle-tab:hover { background: #1D4ED8; border-color: #60A5FA; color: #fff; }
+body.hdr-collapsed .subj-bar,
+body.hdr-collapsed #appTopbar { display: none !important; }
+body.hdr-collapsed .azota-side { top: 28px; }
+body.hdr-collapsed .hdr-toggle-tab {
+  background: #1D4ED8; border-color: #60A5FA; color: #fff;
+  padding: 5px 16px 6px; height: 24px;
+}
+@media print { .hdr-toggle-row { display: none !important; } }
+
 /* Home Hub */
 .hub-wrap { max-width: 1220px; margin: 26px auto 48px; padding: 0 18px; }
 .hub-hero {
@@ -1231,7 +1257,7 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
 
 /* ===== FINAL-CASCADE BROWSER-STYLE PAGE ZOOM (MUST STAY LAST) ===== */
 :root { --page-zoom: 1; }
-#homeView, #appView, #arenaView, #leaderboardView {
+.subj-bar, #appTopbar, #homeView, #appView, #arenaView, #leaderboardView, .modal-backdrop .modal {
   zoom: var(--page-zoom, 1);
 }
 
@@ -1351,6 +1377,11 @@ body.proctor-on input, body.proctor-on textarea { user-select: text; -webkit-use
       </div>
     </div>
   </header>
+
+  <!-- COLLAPSE / EXPAND ARROW TAB FOR TOP BAR (▲ / ▼) -->
+  <div class="hdr-toggle-row">
+    <button type="button" id="hdrToggleTab" class="hdr-toggle-tab" onclick="toggleTopHeader()" title="Thu gọn thanh menu lên trên">▲</button>
+  </div>
 </div>
 
 <!-- ==================== HOME HUB VIEW ==================== -->
@@ -6877,8 +6908,37 @@ function initFontScale() {
   initZoomBubbleOnce();
 }
 
+// ==================== COLLAPSIBLE TOP HEADER (▲ / ▼) ====================
+const HDR_COLLAPSED_LS_KEY = "lop11_hdr_collapsed_v1";
+let topHeaderCollapsed = false;
+
+function applyTopHeaderState(collapsed) {
+  topHeaderCollapsed = !!collapsed;
+  if (typeof document !== "undefined" && document.body && document.body.classList) {
+    document.body.classList.toggle("hdr-collapsed", topHeaderCollapsed);
+  }
+  const tab = document.getElementById("hdrToggleTab");
+  if (tab) {
+    tab.textContent = topHeaderCollapsed ? "▼ Menu" : "▲";
+    tab.title = topHeaderCollapsed ? "Mở lại thanh menu phía trên" : "Thu gọn thanh menu lên trên";
+  }
+  try { localStorage.setItem(HDR_COLLAPSED_LS_KEY, topHeaderCollapsed ? "1" : "0"); } catch(e) {}
+  return topHeaderCollapsed;
+}
+
+function toggleTopHeader() {
+  applyTopHeaderState(!topHeaderCollapsed);
+}
+
+function initTopHeaderState() {
+  let saved = false;
+  try { saved = localStorage.getItem(HDR_COLLAPSED_LS_KEY) === "1"; } catch(e) {}
+  applyTopHeaderState(saved);
+}
+
 // ==================== INIT ====================
 (function init() {
+  initTopHeaderState();
   initFontScale();
   renderHubStats();
   updateTopSubjNav();
